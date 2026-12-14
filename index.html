@@ -3995,6 +3995,49 @@
           if (!continentsQuiz) {
             labeledCountryIds.add(currentCountry.id);
             renderLabels();
+            focusOnCountry(currentCountry);
+          }
+        }
+
+        // Zoom gently towards a revealed country so it is easy to spot; small countries get
+        // more zoom, big ones barely any. The view resets when the next question starts.
+        function focusOnCountry(country) {
+          hintLayer.selectAll("*").remove();
+          const main = mainLandmass(country);
+          const [x, y] = path.centroid(main);
+          if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+          const size = Math.max(10, Math.sqrt(path.area(main)) * 1.6);
+          focusOnPoint(x, y, Math.min(3, Math.max(1.2, height * 0.35 / size)));
+          hintZoomActive = true;
+          bringMapIntoView();
+        }
+
+        // The biggest single piece of a country, so overseas islands (e.g. French Guiana for
+        // France, Alaska for the US) don't pull the zoom off to sea.
+        function mainLandmass(country) {
+          const polygons = [];
+          (function collect(geometry) {
+            if (!geometry) return;
+            if (geometry.type === "Polygon") polygons.push(geometry.coordinates);
+            else if (geometry.type === "MultiPolygon") polygons.push(...geometry.coordinates);
+            else if (geometry.type === "GeometryCollection") geometry.geometries.forEach(collect);
+          })(country.geometry);
+          if (polygons.length < 2) return country;
+          let best = country;
+          let bestArea = -1;
+          polygons.forEach(coordinates => {
+            const piece = { type: "Feature", geometry: { type: "Polygon", coordinates } };
+            const area = path.area(piece);
+            if (area > bestArea) { bestArea = area; best = piece; }
+          });
+          return best;
+        }
+
+        // On phones the map sits above the quiz card; bring it back into view.
+        function bringMapIntoView() {
+          const mapBox = svg.node().getBoundingClientRect();
+          if (mapBox.top < 0 || mapBox.bottom > window.innerHeight) {
+            svg.node().scrollIntoView({ behavior: motionDuration(1) ? "smooth" : "auto", block: "center" });
           }
         }
 
@@ -4021,11 +4064,7 @@
           setFeedback("Search inside the circle; it marks a broad region.", "idle");
           focusOnPoint(hintX, hintY, hintScale);
           hintZoomActive = true;
-          // On phones the map sits above the quiz card; bring it back into view.
-          const mapBox = svg.node().getBoundingClientRect();
-          if (mapBox.top < 0 || mapBox.bottom > window.innerHeight) {
-            svg.node().scrollIntoView({ behavior: motionDuration(1) ? "smooth" : "auto", block: "center" });
-          }
+          bringMapIntoView();
         }
 
         // Pan and zoom so a map point sits in the centre of the view.

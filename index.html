@@ -4,7 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eef3f4">
-  <title>GeoStudyHub</title>
+  <title>GeoStudyHub – Free Geography Quizzes: World Map, Flags &amp; Oceans</title>
+  <meta name="description" content="Learn world geography for free. Find countries on an interactive world map, quiz yourself by continent, identify flags, and explore oceans, seas, lakes and rivers.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://geostudyhub.com/">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GeoStudyHub">
+  <meta property="og:url" content="https://geostudyhub.com/">
+  <meta property="og:title" content="GeoStudyHub – Free Geography Quizzes: World Map, Flags &amp; Oceans">
+  <meta property="og:description" content="Find countries on an interactive world map, test yourself on flags, and explore the world's oceans, seas, lakes and rivers. Free, no sign-up.">
+  <meta property="og:image" content="https://geostudyhub.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GeoStudyHub logo: a light bulb with a globe inside, next to the words Free geography quizzes and games">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GeoStudyHub – Free Geography Quizzes: World Map, Flags &amp; Oceans">
+  <meta name="twitter:description" content="Find countries on an interactive world map, test yourself on flags, and explore oceans, seas, lakes and rivers. Free, no sign-up.">
+  <meta name="twitter:image" content="https://geostudyhub.com/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://geostudyhub.com/#website",
+        "url": "https://geostudyhub.com/",
+        "name": "GeoStudyHub",
+        "description": "Free interactive geography quizzes for countries, continents, flags and bodies of water.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "GeoStudyHub",
+        "url": "https://geostudyhub.com/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "educationalUse": ["Quiz", "Self-study"],
+        "teaches": ["World countries", "Continents", "Country capitals", "World flags", "Oceans, seas, lakes and rivers"],
+        "image": "https://geostudyhub.com/og-image.png",
+        "isPartOf": { "@id": "https://geostudyhub.com/#website" }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://flagcdn.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -317,6 +371,42 @@
       cursor: default;
     }
 
+    .hero-copy {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      max-width: 620px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .about {
+      margin-top: 28px;
+      padding: 20px 22px;
+      border: 1px solid rgb(35 63 72 / 7%);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .about h2 {
+      margin: 0 0 6px;
+      color: var(--ink);
+      font-family: Manrope, sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -.35px;
+    }
+
+    .about p { margin: 0 0 8px; }
+    .about ul { margin: 0; padding-left: 18px; }
+    .about li + li { margin-top: 4px; }
+    .about strong { color: var(--ink); }
+
     .footer {
       margin: 31px 0 0;
       color: #8a989c;
@@ -349,14 +439,16 @@
       box-shadow: 0 0 0 3px #55a6a020;
     }
 
-    .game-view main { padding-top: 28px; }
+    .game-view main { padding-top: 16px; }
 
+    /* Compact title row so the quiz and the whole map fit on one screen. */
     .game-view .intro {
       display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 20px;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 16px;
+      row-gap: 2px;
+      margin-bottom: 14px;
     }
 
     .game-view .eyebrow {
@@ -367,17 +459,17 @@
     }
 
     .game-view h1 {
-      margin-bottom: 8px;
-      font-size: clamp(30px, 4vw, 42px);
+      margin-bottom: 0;
+      font-size: 28px;
       font-weight: 700;
-      letter-spacing: -2px;
-      line-height: 1.15;
+      letter-spacing: -1px;
+      line-height: 1.2;
     }
 
     .game-view .intro-copy {
       margin-bottom: 0;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1.6;
     }
 
@@ -473,7 +565,7 @@
     .map-card {
       position: relative;
       display: flex;
-      min-height: 520px;
+      height: clamp(470px, calc(100vh - 176px), 760px);
       flex-direction: column;
       overflow: hidden;
     }
@@ -552,7 +644,7 @@
       display: block;
       width: 100%;
       height: 100%;
-      min-height: 435px;
+      min-height: 0;
       cursor: default;
       touch-action: none;
     }
@@ -573,6 +665,28 @@
     .country.is-correct, .country.is-revealed, .country.is-solved { fill: #55a6a0; }
     .country.is-revealed { stroke: #285d70; stroke-width: 1.5px; }
     .country.is-learn-selected { fill: #55a6a0; stroke: #285d70; stroke-width: 1.5px; }
+
+    /* Land that isn't part of the quiz (e.g. Greenland, Western Sahara) */
+    .map-territory {
+      fill: var(--map-land);
+      stroke: var(--map-stroke);
+      stroke-width: .7px;
+      opacity: .6;
+      pointer-events: none;
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* Land outside the continent being studied: faint context only. */
+    .map-territory.map-neighbor { fill: #edf3f3; opacity: 1; }
+    .map-territory.is-info { pointer-events: auto; cursor: help; }
+    :root[data-theme="dark"] .map-territory.map-neighbor { fill: #1d2d34; }
+
+    /* Tap targets for countries too small to click on the map */
+    .country-marker-group { cursor: pointer; }
+    .marker-hit { fill: transparent; stroke: none; pointer-events: all; }
+    .country-marker { stroke: #6f9ca3; stroke-width: 1px; }
+    .country-marker:not(.is-wrong):not(.is-correct):not(.is-revealed):not(.is-solved):not(.is-learn-selected) { fill: #c3d8d9; }
+    .country-marker-group:hover .country-marker:not(.is-wrong):not(.is-correct):not(.is-revealed):not(.is-solved):not(.is-learn-selected) { fill: #a9c8c8; stroke: #285d70; }
 
     .map-hint-circle {
       fill: rgba(86, 157, 173, .14);
@@ -759,6 +873,44 @@
     .stat-value { margin-bottom: 3px; font-family: Manrope, sans-serif; font-size: 23px; font-weight: 800; letter-spacing: -.7px; line-height: 1.1; }
     .stat-label { color: #8b9495; font-size: 10px; }
 
+    /* Capitals */
+    .capitals-mode-grid { max-width: 1080px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .capital-scope { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+    .capital-scope select { min-height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+    .capital-choices { margin: 12px 0 10px; }
+    .capital-card .tries { margin-top: 0; }
+    .map-capital { fill: #f6f1e6; stroke: #8a5a17; stroke-width: 1.4px; vector-effect: non-scaling-stroke; pointer-events: none; }
+    .map-capital.is-target { fill: #d29a45; stroke: #6b430f; }
+    .map-capital-group { cursor: pointer; }
+    .map-capital-group:hover .map-capital, .map-capital.is-selected { fill: #d29a45; }
+    .capital-label { fill: #6b430f; font-family: "DM Sans", sans-serif; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-linejoin: round; pointer-events: none; }
+    .country.is-target { fill: #f0d7a8; stroke: #a8722a; stroke-width: 1.4px; }
+    :root[data-theme="dark"] .map-capital { fill: #1b2a32; stroke: #f0c77e; }
+    :root[data-theme="dark"] .map-capital.is-target, :root[data-theme="dark"] .map-capital.is-selected { fill: #f0c77e; }
+    :root[data-theme="dark"] .capital-label { fill: #f0c77e; stroke: #1b2a32; }
+    :root[data-theme="dark"] .country.is-target { fill: #7a5a2c; stroke: #f0c77e; }
+
+    /* Round progress, results and personal bests */
+    .round-progress { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+    .round-progress-track { flex: 1; height: 6px; overflow: hidden; border-radius: 99px; background: var(--blue-soft); }
+    .round-progress-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--game-green); transition: width .35s ease; }
+    .round-progress-text { color: var(--muted); font-size: 11px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .round-results { padding: 6px 0 2px; text-align: center; }
+    .results-icon { font-size: 34px; line-height: 1; }
+    .results-title { margin: 10px 0 4px; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -.6px; }
+    .results-summary { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .results-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .results-stat { padding: 11px 8px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
+    .results-stat .stat-value { font-size: 20px; }
+    .results-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 14px; }
+    .results-badges:empty { display: none; }
+    .new-best { padding: 4px 10px; border-radius: 99px; background: #fff2dc; color: #8a5a17; font-size: 11px; font-weight: 700; }
+    .results-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .results-actions .flag-action { text-decoration: none; }
+    .best-line { margin: 13px 0 0; padding-top: 11px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .best-line strong { color: var(--ink); }
+    :root[data-theme="dark"] .new-best { background: #4a3a1f; color: #f0c77e; }
+
     .how-to { display: flex; align-items: flex-start; gap: 11px; padding: 0 5px; color: #808b8e; font-size: 11px; line-height: 1.6; }
     .how-to svg { flex: 0 0 auto; margin-top: 1px; color: #9caa9e; }
     .how-to strong { color: #596a6f; font-weight: 600; }
@@ -910,6 +1062,9 @@
     .flags-error { align-content: center; }
 
     .flag-question-area { padding: 20px; }
+    .flag-quiz-content > .round-progress { margin: 0; padding: 16px 20px 0; }
+    .flag-quiz-content > .round-results { padding: 20px; }
+    .flag-quiz-content > .round-progress + .round-results + .flag-question-area { padding-top: 14px; }
     .flag-question-label { margin: 0 0 12px; color: #52616a; font-family: Manrope, sans-serif; font-size: 16px; font-weight: 800; text-align: center; }
 
     .flag-image-frame {
@@ -1066,6 +1221,7 @@
     .water-footer { margin: 20px 0 0; color: #9aa09e; font-size: 10px; text-align: center; }
 
     @media (max-width: 1000px) {
+      .capitals-mode-grid { max-width: 560px; grid-template-columns: 1fr; }
       .study-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -1079,8 +1235,7 @@
       .map-mode-card { padding: 22px; }
       .game-layout { grid-template-columns: 270px minmax(0, 1fr); gap: 14px; }
       .quiz-card { padding-right: 18px; padding-left: 18px; }
-      .map-card { min-height: 485px; }
-      #world-map { min-height: 400px; }
+      .map-card { height: clamp(460px, calc(100vh - 176px), 640px); }
       .map-toolbar { padding-right: 12px; padding-left: 12px; }
       .map-hint { display: none; }
       .flags-view .page-shell { padding-right: 32px; padding-left: 32px; }
@@ -1106,10 +1261,10 @@
       .study-card { padding: 19px; }
       .game-view .page-shell { padding: 0 14px 35px; }
       .game-view .topbar { height: 69px; }
-      .game-view main { padding-top: 24px; }
-      .game-view .intro { align-items: flex-start; display: block; margin-bottom: 22px; }
+      .game-view main { padding-top: 16px; }
+      .game-view .intro { align-items: flex-start; display: block; margin-bottom: 14px; }
       .game-view .intro-copy { max-width: 390px; font-size: 13px; }
-      .game-view h1 { font-size: 33px; }
+      .game-view h1 { font-size: 26px; }
       .map-mode-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
       .map-mode-card { min-height: 0; padding: 20px; }
       .map-mode-icon { width: 42px; height: 42px; margin-bottom: 15px; }
@@ -1118,7 +1273,7 @@
       .game-layout { grid-template-columns: 1fr; }
       .map-card { grid-column: 1; grid-row: 1; }
       .side-column { grid-column: 1; grid-row: 2; }
-      .map-card { min-height: 320px; border-radius: 13px; }
+      .map-card { height: auto; min-height: 320px; border-radius: 13px; }
       .map-toolbar { min-height: 48px; padding: 0 14px; }
       .map-hint { font-size: 10px; }
       .map-hint { display: none; }
@@ -1140,6 +1295,8 @@
       .flags-tabs { width: 100%; }
       .flags-tabs a { flex: 1; justify-content: center; }
       .flag-question-area { padding: 14px; }
+      .flag-quiz-content > .round-progress { padding: 12px 14px 0; }
+      .flag-quiz-content > .round-results { padding: 14px; }
       .flag-image-frame { min-height: 205px; padding: 14px; }
       .flags-loading, .flags-error, .flags-empty-state { min-height: 330px; padding: 20px; }
       .flags-info { padding: 18px; }
@@ -1221,6 +1378,8 @@
     :root[data-theme="dark"] .water-feature--river.is-selected { fill: none; stroke: #f0bd64; }
     :root[data-theme="dark"] .country-label { fill: #eef5f5; stroke: #1b2a32; }
     :root[data-theme="dark"] .country.is-learn-selected { fill: #d29a45; stroke: #f0c77e; }
+    :root[data-theme="dark"] .country-marker { stroke: #8fb9c0; }
+    :root[data-theme="dark"] .country-marker:not(.is-wrong):not(.is-correct):not(.is-revealed):not(.is-solved):not(.is-learn-selected) { fill: #4d6a71; }
     :root[data-theme="dark"] .map-loading { background: var(--surface); color: var(--muted); }
     :root[data-theme="dark"] .zoom-button,
     :root[data-theme="dark"] .theme-toggle { border-color: var(--line); background: #22343c; color: var(--ink); }
@@ -1284,6 +1443,33 @@
     :root[data-theme="dark"] .flag-continent-count { color: var(--muted) !important; }
     :root[data-theme="dark"] .label-toggle { color: var(--muted); }
     :root[data-theme="dark"] .spinner { border-color: #354850; border-top-color: var(--game-green); }
+    .feedback-open { padding: 0; border: 0; background: none; color: var(--game-green-dark); cursor: pointer; font: inherit; font-weight: 700; }
+    .footer .feedback-open { margin-top: 8px; }
+    .feedback-open:hover { text-decoration: underline; }
+    .feedback-open:focus-visible { outline: 3px solid #9dcbd0; outline-offset: 2px; border-radius: 3px; }
+    .footer-sep { margin: 0 6px; }
+    :root[data-theme="dark"] .feedback-open { color: #a6d0d9; }
+    .feedback-dialog { width: min(440px, calc(100% - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 70px rgb(0 0 0 / 25%); }
+    .feedback-dialog::backdrop { background: rgb(16 30 38 / 45%); }
+    .feedback-form { display: grid; gap: 14px; padding: 22px; }
+    .feedback-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .feedback-head h2 { margin: 0; font-size: 20px; letter-spacing: -.5px; }
+    .feedback-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .feedback-close { width: 32px; height: 32px; flex: none; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; }
+    .feedback-field { display: grid; gap: 5px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
+    .feedback-field select, .feedback-field textarea, .feedback-field input { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+    .feedback-field textarea { min-height: 120px; resize: vertical; }
+    .feedback-field select:focus, .feedback-field textarea:focus, .feedback-field input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+    .feedback-optional { font-weight: 500; text-transform: none; letter-spacing: 0; }
+    .feedback-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .feedback-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .feedback-status { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .feedback-status.is-error { color: #b4503f; }
+    .feedback-status.is-ok { color: var(--game-green-dark); font-weight: 700; }
+    :root[data-theme="dark"] .feedback-status.is-error { color: #f09a8a; }
+    :root[data-theme="dark"] .feedback-status.is-ok { color: #a6d0d9; }
+    .feedback-send { min-height: 40px; padding: 0 18px; border: 0; border-radius: 9px; background: var(--game-green); color: #fff; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; }
+    .feedback-send:disabled { opacity: .6; cursor: default; }
   </style>
   <script>
     (() => {
@@ -1302,6 +1488,9 @@
   </script>
 </head>
 <body>
+  <noscript>
+    <p style="margin:0;padding:12px 16px;background:#fff2dc;color:#1d3442;font:14px/1.5 sans-serif;text-align:center">GeoStudyHub's maps and quizzes need JavaScript. Please turn it on in your browser to play.</p>
+  </noscript>
   <div class="shell" id="home-view">
     <header class="topbar">
       <a class="brand" href="#home" aria-label="GeoStudyHub home">
@@ -1325,8 +1514,9 @@
 
     <main>
       <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow">Curiosity has no borders</p>
+        <p class="eyebrow">Free geography quizzes &amp; games</p>
         <h1 id="page-title">Where would you like to explore?</h1>
+        <p class="hero-copy">Learn the countries of the world on an interactive map, test yourself on flags, and explore oceans, seas, lakes, and rivers. Free to play, no sign-up needed.</p>
       </section>
 
       <section aria-labelledby="study-heading">
@@ -1349,7 +1539,7 @@
             <p class="subsection-label">Study by map</p>
             <ul class="subsection-list">
               <li><a class="available" href="#map-start">Countries <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
-              <li><span class="coming-soon" aria-disabled="true">Capitals · coming soon</span></li>
+              <li><a class="available" href="#capitals">Capitals <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></li>
             </ul>
           </article>
 
@@ -1371,7 +1561,7 @@
               <li><a class="available" href="#continent-north-america">North America</a></li>
               <li><a class="available" href="#continent-south-america">South America</a></li>
               <li><a class="available" href="#continent-oceania">Oceania</a></li>
-              <li><a class="available" href="#continent-antarctica">Antarctica</a></li>
+              <li><a class="available" href="#continents">All 7 continents</a></li>
             </ul>
           </article>
 
@@ -1413,7 +1603,19 @@
         </div>
       </section>
 
-      <p class="footer">One world, plenty to discover.</p>
+      <section class="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About GeoStudyHub</h2>
+        <p>GeoStudyHub is a free place to practice world geography. Each mode is quick to start and works on phones, tablets, and computers.</p>
+        <ul>
+          <li><strong>World map quiz:</strong> find all 197 countries on an interactive map, or switch to Learn mode to see each country's name, capital, and flag.</li>
+          <li><strong>Continent quizzes:</strong> practice one region at a time (Africa, Asia, Europe, North America, South America, or Oceania), or find all seven continents, Antarctica included.</li>
+          <li><strong>Capitals:</strong> learn every country's capital city on the map, then quiz yourself both ways: name the capital, or name the country.</li>
+          <li><strong>Flag quiz:</strong> identify the flags of every country, or narrow it down by continent.</li>
+          <li><strong>Bodies of water:</strong> explore the five oceans, plus the world's major seas, lakes, and rivers.</li>
+        </ul>
+      </section>
+
+      <p class="footer">One world, plenty to discover.<br><button type="button" class="feedback-open">Send feedback</button></p>
     </main>
   </div>
 
@@ -1467,7 +1669,72 @@
           </article>
         </section>
 
-        <p class="footer-note"><a class="back-home" href="#home">← Back to study menu</a></p>
+        <p class="footer-note"><a class="back-home" href="#home">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button></p>
+      </main>
+    </div>
+  </div>
+
+  <div class="game-view map-mode-view" id="capitals-mode-view" hidden>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Back to GeoStudyHub menu">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"></path></svg>
+          </span>
+          GeoStudyHub
+        </a>
+        <div class="topbar-tools">
+          <div class="topbar-note"><span class="online-dot" aria-hidden="true"></span>Capital cities</div>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+            <span class="theme-label">Dark mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="capitals-mode-title">
+          <div>
+            <p class="eyebrow">World Map · Capitals</p>
+            <h1 id="capitals-mode-title">Capital cities of the world</h1>
+            <p class="intro-copy">Explore all 197 capitals on the map, then test yourself in either direction.</p>
+          </div>
+        </section>
+
+        <section class="map-mode-grid capitals-mode-grid" aria-label="Choose a Capitals study mode">
+          <article class="map-mode-card">
+            <div class="map-mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"></path><path d="M4 6h13M8 9h8m-8 3h7"></path></svg>
+            </div>
+            <p class="map-mode-kicker">Explore and learn</p>
+            <h2>Learn</h2>
+            <p>Every capital is marked on the map. Click one to see the city, its country, and the flag.</p>
+            <a class="map-mode-action" href="#capitals-learn">Start learning</a>
+          </article>
+
+          <article class="map-mode-card">
+            <div class="map-mode-icon quiz-mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>
+            </div>
+            <p class="map-mode-kicker">Quiz · Country → capital</p>
+            <h2>Name the capital</h2>
+            <p>We highlight a country on the map. Pick its capital city from four choices.</p>
+            <a class="map-mode-action" href="#capital-quiz">Start quiz</a>
+          </article>
+
+          <article class="map-mode-card">
+            <div class="map-mode-icon quiz-mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 8.5 4l7 2.5L21 4v13.5L15.5 20l-7-2.5L3 20V6.5Z"></path><path d="M8.5 4v13.5M15.5 6.5V20"></path></svg>
+            </div>
+            <p class="map-mode-kicker">Quiz · Capital → country</p>
+            <h2>Name the country</h2>
+            <p>We show a capital city on the map. Pick the country it belongs to from four choices.</p>
+            <a class="map-mode-action" href="#capital-country-quiz">Start quiz</a>
+          </article>
+        </section>
+
+        <p class="footer-note"><a class="back-home" href="#home">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button></p>
       </main>
     </div>
   </div>
@@ -1495,11 +1762,7 @@
         <section class="intro" aria-labelledby="game-title">
           <div>
             <h1 id="game-title">World Explorer</h1>
-            <p class="intro-copy" id="game-description">A little map practice goes a long way. Find each country, one click at a time.</p>
-          </div>
-          <div class="round-pill" id="round-pill">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path></svg>
-            A fresh challenge every round
+            <p class="intro-copy" id="game-description">Find each country, one click at a time.</p>
           </div>
         </section>
 
@@ -1533,6 +1796,12 @@
                 <span class="section-label" id="question-label">Find this country</span>
                 <span class="question-number" id="question-number">Question 1</span>
               </div>
+              <div class="round-progress" aria-live="polite">
+                <div class="round-progress-track" aria-hidden="true"><span class="round-progress-fill" id="round-progress-fill"></span></div>
+                <span class="round-progress-text" id="round-progress-text">0 found</span>
+              </div>
+              <div class="round-results" id="round-results" hidden></div>
+              <div id="quiz-play">
               <div class="country-prompt" aria-live="polite">
                 <div>
                   <div class="prompt-flag" aria-hidden="true">🧭</div>
@@ -1570,11 +1839,57 @@
                 </button>
                 <button class="hint-button" id="hint-button" type="button">Show me a hint</button>
               </div>
+              </div>
+            </section>
+
+            <section class="quiz-card capital-card" id="capital-card" aria-labelledby="capital-target" hidden>
+              <div class="quiz-topline">
+                <span class="section-label" id="capital-mode-label">Name the capital</span>
+                <span class="question-number" id="capital-question-number">Question 1</span>
+              </div>
+              <div class="round-progress" aria-live="polite">
+                <div class="round-progress-track" aria-hidden="true"><span class="round-progress-fill" id="capital-progress-fill"></span></div>
+                <span class="round-progress-text" id="capital-progress-text">0 found</span>
+              </div>
+              <div class="round-results" id="capital-results" hidden></div>
+              <div id="capital-play">
+                <label class="capital-scope">
+                  <span>Region</span>
+                  <select id="capital-scope">
+                    <option value="">Whole world</option>
+                    <option value="africa">Africa</option>
+                    <option value="asia">Asia</option>
+                    <option value="europe">Europe</option>
+                    <option value="north-america">North America</option>
+                    <option value="south-america">South America</option>
+                    <option value="oceania">Oceania</option>
+                  </select>
+                </label>
+                <div class="country-prompt capital-prompt" aria-live="polite">
+                  <div>
+                    <div class="prompt-caption" id="capital-caption">What is the capital of</div>
+                    <h2 class="target-name" id="capital-target">Loading…</h2>
+                  </div>
+                </div>
+                <div class="flag-choices capital-choices" id="capital-choices" role="group" aria-label="Answer choices"></div>
+                <p class="feedback" id="capital-feedback" data-state="idle" role="status" aria-live="polite"></p>
+                <div class="tries" aria-label="Three guesses allowed">
+                  <span>Guesses</span>
+                  <span class="try-dots" id="capital-try-dots" aria-hidden="true">
+                    <span class="try-dot"></span><span class="try-dot"></span><span class="try-dot"></span>
+                  </span>
+                </div>
+                <div class="actions">
+                  <button class="next-button" id="capital-next" type="button" hidden>Next question</button>
+                  <button class="show-me-button" id="capital-show" type="button">Show me</button>
+                  <button class="skip-button" id="capital-skip" type="button">Skip</button>
+                </div>
+              </div>
             </section>
 
             <section class="quiz-card learn-card" id="learn-card" aria-labelledby="learn-country-name" hidden>
               <div class="quiz-topline">
-                <span class="section-label">Learn a country</span>
+                <span class="section-label" id="learn-card-label">Learn a country</span>
                 <span class="question-number">Explore mode</span>
               </div>
               <div class="learn-flag-frame">
@@ -1586,7 +1901,7 @@
                 <p class="prompt-caption" id="learn-country-caption">Country details</p>
                 <h2 class="learn-country-name" id="learn-country-name">Choose a country</h2>
                 <div class="learn-capital">
-                  <span class="learn-capital-label">Capital</span>
+                  <span class="learn-capital-label" id="learn-capital-label">Capital</span>
                   <strong id="learn-country-capital">Select a country on the map to get started.</strong>
                 </div>
               </div>
@@ -1599,16 +1914,18 @@
                 <div class="stat"><div class="stat-value" id="streak">0</div><div class="stat-label">Best streak</div></div>
                 <div class="stat"><div class="stat-value" id="skipped">0</div><div class="stat-label">Skipped</div></div>
               </div>
+              <p class="best-line" id="map-best" hidden></p>
             </section>
 
             <div class="how-to" id="game-how-to">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7c.8.6 1.2 1.4 1.3 2.3h5.4c.1-.9.5-1.7 1.3-2.3A7 7 0 0 0 12 2Z"></path><path d="M9.5 21h5M10 17h4"></path></svg>
               <span id="quiz-how-to">Zoom in to see labels. Use <strong>Show me a hint</strong> once per question for a broad search area, or make up to <strong>3 guesses</strong>. Correct answers stay highlighted and advance automatically.</span>
+              <span id="capital-how-to" hidden>Pick from four choices. You get <strong>3 guesses</strong>; use <strong>Show me</strong> to reveal the answer or <strong>Skip</strong> to come back to it later. Zoom in to see capital names.</span>
               <span id="learn-how-to" hidden>Click a country to see its name, capital, and flag. Use the name labels and zoom controls to explore at your own pace.</span>
             </div>
           </aside>
         </section>
-        <p class="footer-note"><a class="back-home" href="#home">← Back to study menu</a></p>
+        <p class="footer-note"><a class="back-home" href="#home">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button></p>
       </main>
     </div>
   </div>
@@ -1669,7 +1986,12 @@
               <p id="flags-empty-copy">Select a continent from the options to start practicing its flags.</p>
             </div>
             <div class="flag-quiz-content" id="flag-quiz-content" hidden>
-              <div class="flag-question-area">
+              <div class="round-progress" aria-live="polite">
+                <div class="round-progress-track" aria-hidden="true"><span class="round-progress-fill" id="flag-progress-fill"></span></div>
+                <span class="round-progress-text" id="flag-progress-text">0 found</span>
+              </div>
+              <div class="round-results" id="flag-results" hidden></div>
+              <div class="flag-question-area" id="flag-play">
                 <p class="flag-question-label">Which country does this flag belong to?</p>
                 <div class="flag-image-frame">
                   <img id="flag-image" alt="Mystery country flag">
@@ -1722,6 +2044,7 @@
                 <div class="stat"><div class="stat-value" id="flag-streak">0</div><div class="stat-label">Best streak</div></div>
                 <div class="stat"><div class="stat-value" id="flag-skipped">0</div><div class="stat-label">Skipped</div></div>
               </div>
+              <p class="best-line" id="flag-best" hidden></p>
             </section>
 
             <section class="flags-panel flags-info" aria-labelledby="flag-guide-title">
@@ -1731,7 +2054,7 @@
           </aside>
         </div>
 
-        <p class="flags-footer"><a class="back-home" href="#home">← Back to study menu</a></p>
+        <p class="flags-footer"><a class="back-home" href="#home">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button></p>
       </main>
     </div>
   </div>
@@ -1828,22 +2151,21 @@
           </aside>
         </div>
 
-        <p class="water-footer"><a class="back-home" href="#home">← Back to study menu</a></p>
+        <p class="water-footer"><a class="back-home" href="#home">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button></p>
       </main>
     </div>
   </div>
 
   <script>
     (() => {
-      const DETAIL_DATA_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson";
-      const SIMPLE_DATA_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson";
-      const CAPITAL_DATA_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_populated_places.geojson";
-      const D3_URL = "https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js";
+      // Map data is served from this site (built from Natural Earth by tools/build_map_data.py).
+      const COUNTRY_DATA_URL = "data/countries.json";
+      const D3_URL = "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js";
       const WATER_DATA_URLS = {
-        oceans: "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_geography_marine_polys.geojson",
-        seas: "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_geography_marine_polys.geojson",
-        lakes: "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_lakes.geojson",
-        rivers: "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_rivers_lake_centerlines.geojson"
+        oceans: "data/water-marine.json",
+        seas: "data/water-marine.json",
+        lakes: "data/water-lakes.json",
+        rivers: "data/water-rivers.json"
       };
       const WATER_MODES = {
         oceans: {
@@ -1893,9 +2215,298 @@
         oceania: "Oceania",
         antarctica: "Antarctica"
       };
+      // "Find all seven continents" quiz (also where old #continent-antarctica links go).
+      const ALL_CONTINENTS = "All continents";
+      const CONTINENT_ORDER = ["Africa", "Antarctica", "Asia", "Europe", "North America", "Oceania", "South America"];
+      // Transcontinental countries that also count as a correct click.
+      const CONTINENT_ALSO_ACCEPT = { Asia: ["RUS"], Europe: ["TUR", "KAZ", "GEO", "AZE"] };
+      // Countries highlighted as part of a continent beyond the map data's own grouping.
+      const CONTINENT_ALSO_SHOW = { Asia: ["RUS"] };
+      // Map pieces that belong to a recognised country (Somaliland -> Somalia, Northern Cyprus -> Cyprus).
+      const MERGE_INTO = { SOL: "SOM", CYN: "CYP" };
+
+      // Curated country facts. The Natural Earth map data has a few outdated or
+      // incomplete values, so names, continents and capitals are corrected here.
+      const NAME_OVERRIDES = {
+        CHN: "China",
+        USA: "United States"
+      };
+      // Who each non-country piece of land belongs to (shown when it is clicked).
+      // A leading "!" means the text is a full description rather than an owner.
+      const TERRITORY_OF = {
+        ESH: "!is a disputed territory, so it isn't part of the quiz",
+        KAS: "!is a disputed area between India and Pakistan",
+        FLK: "the United Kingdom", AIA: "the United Kingdom", CYM: "the United Kingdom", BMU: "the United Kingdom",
+        VGB: "the United Kingdom", TCA: "the United Kingdom", MSR: "the United Kingdom", PCN: "the United Kingdom",
+        SHN: "the United Kingdom", IOT: "the United Kingdom", SGS: "the United Kingdom",
+        JEY: "!is a British Crown Dependency, not a separate country",
+        GGY: "!is a British Crown Dependency, not a separate country",
+        IMN: "!is a British Crown Dependency, not a separate country",
+        GRL: "the Kingdom of Denmark", FRO: "the Kingdom of Denmark",
+        PRI: "the United States", VIR: "the United States", GUM: "the United States",
+        MNP: "the United States", ASM: "the United States",
+        NCL: "France", PYF: "France", WLF: "France", SPM: "France", MAF: "France", BLM: "France", ATF: "France",
+        ABW: "the Kingdom of the Netherlands", CUW: "the Kingdom of the Netherlands", SXM: "the Kingdom of the Netherlands",
+        COK: "!is self-governing in free association with New Zealand, so it isn't one of the 197 countries",
+        NIU: "!is self-governing in free association with New Zealand, so it isn't one of the 197 countries",
+        ALA: "Finland", MAC: "China", HKG: "China", HMD: "Australia", NFK: "Australia"
+      };
+      const CONTINENT_OVERRIDES = {
+        MDV: "Asia",
+        MUS: "Africa",
+        SYC: "Africa"
+      };
+      const CAPITALS = {
+        "AFG": "Kabul",
+        "ALB": "Tirana",
+        "DZA": "Algiers",
+        "AND": "Andorra la Vella",
+        "AGO": "Luanda",
+        "ATG": "St. John's",
+        "ARG": "Buenos Aires",
+        "ARM": "Yerevan",
+        "AUS": "Canberra",
+        "AUT": "Vienna",
+        "AZE": "Baku",
+        "BHS": "Nassau",
+        "BHR": "Manama",
+        "BGD": "Dhaka",
+        "BRB": "Bridgetown",
+        "BLR": "Minsk",
+        "BEL": "Brussels",
+        "BLZ": "Belmopan",
+        "BEN": "Porto-Novo",
+        "BTN": "Thimphu",
+        "BOL": "Sucre (constitutional); La Paz (seat of government)",
+        "BIH": "Sarajevo",
+        "BWA": "Gaborone",
+        "BRA": "Brasília",
+        "BRN": "Bandar Seri Begawan",
+        "BGR": "Sofia",
+        "BFA": "Ouagadougou",
+        "BDI": "Gitega",
+        "CPV": "Praia",
+        "KHM": "Phnom Penh",
+        "CMR": "Yaoundé",
+        "CAN": "Ottawa",
+        "CAF": "Bangui",
+        "TCD": "N'Djamena",
+        "CHL": "Santiago",
+        "CHN": "Beijing",
+        "COL": "Bogotá",
+        "COM": "Moroni",
+        "COG": "Brazzaville",
+        "CRI": "San José",
+        "CIV": "Yamoussoukro",
+        "HRV": "Zagreb",
+        "CUB": "Havana",
+        "CYP": "Nicosia",
+        "CZE": "Prague",
+        "PRK": "Pyongyang",
+        "COD": "Kinshasa",
+        "DNK": "Copenhagen",
+        "DJI": "Djibouti",
+        "DMA": "Roseau",
+        "DOM": "Santo Domingo",
+        "ECU": "Quito",
+        "EGY": "Cairo",
+        "SLV": "San Salvador",
+        "GNQ": "Malabo",
+        "ERI": "Asmara",
+        "EST": "Tallinn",
+        "SWZ": "Mbabane (executive); Lobamba (legislative)",
+        "ETH": "Addis Ababa",
+        "FJI": "Suva",
+        "FIN": "Helsinki",
+        "FRA": "Paris",
+        "GAB": "Libreville",
+        "GMB": "Banjul",
+        "GEO": "Tbilisi",
+        "DEU": "Berlin",
+        "GHA": "Accra",
+        "GRC": "Athens",
+        "GRD": "St. George's",
+        "GTM": "Guatemala City",
+        "GIN": "Conakry",
+        "GNB": "Bissau",
+        "GUY": "Georgetown",
+        "HTI": "Port-au-Prince",
+        "HND": "Tegucigalpa",
+        "HUN": "Budapest",
+        "ISL": "Reykjavík",
+        "IND": "New Delhi",
+        "IDN": "Jakarta",
+        "IRN": "Tehran",
+        "IRQ": "Baghdad",
+        "IRL": "Dublin",
+        "ISR": "Jerusalem",
+        "ITA": "Rome",
+        "JAM": "Kingston",
+        "JPN": "Tokyo",
+        "JOR": "Amman",
+        "KAZ": "Astana",
+        "KEN": "Nairobi",
+        "KIR": "Tarawa",
+        "KWT": "Kuwait City",
+        "KGZ": "Bishkek",
+        "LAO": "Vientiane",
+        "LVA": "Riga",
+        "LBN": "Beirut",
+        "LSO": "Maseru",
+        "LBR": "Monrovia",
+        "LBY": "Tripoli",
+        "LIE": "Vaduz",
+        "LTU": "Vilnius",
+        "LUX": "Luxembourg City",
+        "MDG": "Antananarivo",
+        "MWI": "Lilongwe",
+        "MYS": "Kuala Lumpur",
+        "MDV": "Malé",
+        "MLI": "Bamako",
+        "MLT": "Valletta",
+        "MHL": "Majuro",
+        "MRT": "Nouakchott",
+        "MUS": "Port Louis",
+        "MEX": "Mexico City",
+        "FSM": "Palikir",
+        "MDA": "Chișinău",
+        "MCO": "Monaco",
+        "MNG": "Ulaanbaatar",
+        "MNE": "Podgorica",
+        "MAR": "Rabat",
+        "MOZ": "Maputo",
+        "MMR": "Naypyidaw",
+        "NAM": "Windhoek",
+        "NRU": "Yaren (de facto)",
+        "NPL": "Kathmandu",
+        "NLD": "Amsterdam (The Hague is the seat of government)",
+        "NZL": "Wellington",
+        "NIC": "Managua",
+        "NER": "Niamey",
+        "NGA": "Abuja",
+        "MKD": "Skopje",
+        "NOR": "Oslo",
+        "OMN": "Muscat",
+        "PAK": "Islamabad",
+        "PLW": "Ngerulmud",
+        "PAN": "Panama City",
+        "PNG": "Port Moresby",
+        "PRY": "Asunción",
+        "PER": "Lima",
+        "PHL": "Manila",
+        "POL": "Warsaw",
+        "PRT": "Lisbon",
+        "QAT": "Doha",
+        "KOR": "Seoul",
+        "ROU": "Bucharest",
+        "RUS": "Moscow",
+        "RWA": "Kigali",
+        "KNA": "Basseterre",
+        "LCA": "Castries",
+        "VCT": "Kingstown",
+        "WSM": "Apia",
+        "SMR": "San Marino",
+        "STP": "São Tomé",
+        "SAU": "Riyadh",
+        "SEN": "Dakar",
+        "SRB": "Belgrade",
+        "SYC": "Victoria",
+        "SLE": "Freetown",
+        "SGP": "Singapore",
+        "SVK": "Bratislava",
+        "SVN": "Ljubljana",
+        "SLB": "Honiara",
+        "SOM": "Mogadishu",
+        "ZAF": "Pretoria (executive); Cape Town (legislative); Bloemfontein (judicial)",
+        "SSD": "Juba",
+        "ESP": "Madrid",
+        "LKA": "Sri Jayawardenepura Kotte (official); Colombo (commercial)",
+        "SDN": "Khartoum",
+        "SUR": "Paramaribo",
+        "SWE": "Stockholm",
+        "CHE": "Bern",
+        "SYR": "Damascus",
+        "TJK": "Dushanbe",
+        "TZA": "Dodoma",
+        "THA": "Bangkok",
+        "TLS": "Dili",
+        "TGO": "Lomé",
+        "TON": "Nuku'alofa",
+        "TTO": "Port of Spain",
+        "TUN": "Tunis",
+        "TUR": "Ankara",
+        "TKM": "Ashgabat",
+        "TUV": "Funafuti",
+        "UGA": "Kampala",
+        "UKR": "Kyiv",
+        "ARE": "Abu Dhabi",
+        "GBR": "London",
+        "USA": "Washington, D.C.",
+        "URY": "Montevideo",
+        "UZB": "Tashkent",
+        "VUT": "Port Vila",
+        "VEN": "Caracas",
+        "VNM": "Hanoi",
+        "YEM": "Sana'a",
+        "ZMB": "Lusaka",
+        "ZWE": "Harare",
+        "PSE": "Ramallah (administrative); East Jerusalem (proclaimed)",
+        "VAT": "Vatican City",
+        "KOS": "Pristina",
+        "TWN": "Taipei"
+      };
+      // Capital city locations [longitude, latitude] (first-listed capital where a country has several).
+      const CAPITAL_COORDS = {
+        AFG: [69.18, 34.52], ALB: [19.82, 41.33], DZA: [3.05, 36.77], AND: [1.53, 42.51], AGO: [13.23, -8.84], ATG: [-61.85, 17.12],
+        ARG: [-58.43, -34.61], ARM: [44.51, 40.18], AUS: [149.13, -35.28], AUT: [16.36, 48.2], AZE: [49.86, 40.4], BHS: [-77.35, 25.08],
+        BHR: [50.58, 26.24], BGD: [90.41, 23.73], BRB: [-59.62, 13.1], BLR: [27.56, 53.9], BEL: [4.33, 50.84], BLZ: [-88.77, 17.25],
+        BEN: [2.62, 6.48], BTN: [89.64, 27.47], BOL: [-65.26, -19.04], BIH: [18.38, 43.85], BWA: [25.91, -24.65], BRA: [-47.92, -15.78],
+        BRN: [114.93, 4.88], BGR: [23.31, 42.69], BFA: [-1.53, 12.37], CPV: [-23.52, 14.92], KHM: [104.91, 11.55], CMR: [11.51, 3.87],
+        CAN: [-75.7, 45.42], CAF: [18.56, 4.37], TCD: [15.05, 12.12], CHL: [-70.65, -33.44], CHN: [116.39, 39.9], COL: [-74.09, 4.6],
+        COM: [43.24, -11.7], COG: [15.28, -4.26], CRI: [-84.08, 9.93], CIV: [-5.28, 6.82], HRV: [16.0, 45.8], CUB: [-82.37, 23.13],
+        CYP: [33.37, 35.17], CZE: [14.42, 50.09], PRK: [125.75, 39.02], COD: [15.31, -4.33], DNK: [12.56, 55.68], DJI: [43.15, 11.6],
+        DMA: [-61.39, 15.3], DOM: [-69.93, 18.47], ECU: [-78.5, -0.21], EGY: [31.25, 30.05], SLV: [-89.22, 13.7], GNQ: [8.78, 3.75],
+        ERI: [38.93, 15.33], EST: [24.73, 59.43], SWZ: [31.13, -26.32], ETH: [38.7, 9.04], FJI: [178.44, -18.13], FIN: [24.93, 60.16],
+        FRA: [2.35, 48.86], GAB: [9.46, 0.39], GMB: [-16.59, 13.45], GEO: [44.79, 41.73], DEU: [13.4, 52.52], GHA: [-0.22, 5.55],
+        GRC: [23.73, 37.99], GRD: [-61.74, 12.05], GTM: [-90.53, 14.62], GIN: [-13.68, 9.53], GNB: [-15.6, 11.87], GUY: [-58.17, 6.8],
+        HTI: [-72.34, 18.54], HND: [-87.22, 14.1], HUN: [19.08, 47.5], ISL: [-21.94, 64.14], IND: [77.2, 28.6], IDN: [106.83, -6.17],
+        IRN: [51.42, 35.67], IRQ: [44.39, 33.34], IRL: [-6.26, 53.35], ISR: [35.21, 31.78], ITA: [12.48, 41.9], JAM: [-76.77, 17.98],
+        JPN: [139.75, 35.69], JOR: [35.93, 31.95], KAZ: [71.43, 51.18], KEN: [36.81, -1.28], KIR: [173.02, 1.34], KWT: [47.98, 29.37],
+        KGZ: [74.58, 42.88], LAO: [102.6, 17.97], LVA: [24.1, 56.95], LBN: [35.51, 33.87], LSO: [27.48, -29.32], LBR: [-10.8, 6.31],
+        LBY: [13.18, 32.89], LIE: [9.52, 47.13], LTU: [25.32, 54.68], LUX: [6.13, 49.61], MDG: [47.51, -18.91], MWI: [33.78, -13.98],
+        MYS: [101.69, 3.14], MDV: [73.51, 4.17], MLI: [-8.0, 12.65], MLT: [14.51, 35.9], MHL: [171.38, 7.1], MRT: [-15.98, 18.09],
+        MUS: [57.5, -20.17], MEX: [-99.13, 19.44], FSM: [158.15, 6.92], MDA: [28.86, 47.01], MCO: [7.41, 43.74], MNG: [106.91, 47.92],
+        MNE: [19.27, 42.47], MAR: [-6.84, 34.03], MOZ: [32.59, -25.95], MMR: [96.12, 19.77], NAM: [17.08, -22.57], NRU: [166.92, -0.55],
+        NPL: [85.31, 27.72], NLD: [4.91, 52.35], NZL: [174.78, -41.29], NIC: [-86.27, 12.15], NER: [2.11, 13.52], NGA: [7.49, 9.05],
+        MKD: [21.43, 42.0], NOR: [10.75, 59.92], OMN: [58.38, 23.59], PAK: [73.08, 33.69], PAN: [-79.53, 8.97], PNG: [147.19, -9.46],
+        PRY: [-57.63, -25.29], PER: [-77.05, -12.05], PHL: [120.98, 14.61], POL: [21.01, 52.23], PRT: [-9.15, 38.72], QAT: [51.53, 25.29],
+        KOR: [127.0, 37.57], ROU: [26.1, 44.44], RUS: [37.61, 55.75], RWA: [30.06, -1.95], KNA: [-62.72, 17.3], LCA: [-60.99, 14.01],
+        VCT: [-61.22, 13.16], WSM: [-171.77, -13.84], SMR: [12.44, 43.94], STP: [6.73, 0.34], SAU: [46.72, 24.63], SEN: [-17.48, 14.72],
+        SRB: [20.47, 44.82], SYC: [55.45, -4.62], SLE: [-13.24, 8.47], SGP: [103.85, 1.29], SVK: [17.12, 48.15], SVN: [14.51, 46.06],
+        SLB: [159.95, -9.44], SOM: [45.36, 2.07], ZAF: [28.23, -25.7], SSD: [31.58, 4.83], ESP: [-3.69, 40.4], LKA: [79.95, 6.9],
+        SDN: [32.53, 15.59], SUR: [-55.17, 5.84], SWE: [18.07, 59.32], CHE: [7.47, 46.92], SYR: [36.3, 33.5], TJK: [68.77, 38.56],
+        TZA: [35.75, -6.18], THA: [100.51, 13.75], TLS: [125.58, -8.56], TGO: [1.22, 6.13], TON: [-175.22, -21.14], TTO: [-61.52, 10.65],
+        TUN: [10.18, 36.8], TUR: [32.86, 39.93], TKM: [58.38, 37.95], TUV: [179.22, -8.52], UGA: [32.58, 0.32], UKR: [30.51, 50.44],
+        ARE: [54.37, 24.47], GBR: [-0.12, 51.5], USA: [-77.01, 38.9], URY: [-56.19, -34.91], UZB: [69.27, 41.3], VUT: [168.32, -17.73],
+        VEN: [-66.92, 10.5], VNM: [105.85, 21.04], YEM: [44.2, 15.36], ZMB: [28.28, -15.41], ZWE: [31.04, -17.82], PSE: [35.2, 31.9],
+        VAT: [12.45, 41.9], KOS: [21.17, 42.67], TWN: [121.57, 25.04], BDI: [29.92, -3.43], PLW: [134.62, 7.5]
+      };
+      // Short capital name for quizzes and labels, e.g. "Pretoria" for South Africa.
+      function quizCapital(id) {
+        return (CAPITALS[id] || "").split(/ \(|;/)[0].trim();
+      }
+
+      function countryName(id, properties) {
+        return NAME_OVERRIDES[id] || properties.NAME_EN || properties.ADMIN;
+      }
+      function countryContinent(id, properties) {
+        return CONTINENT_OVERRIDES[id] || properties.CONTINENT;
+      }
       const MAX_WRONG_GUESSES = 3;
+      const HOME_TITLE = document.title;
       const homeView = document.getElementById("home-view");
       const mapModeView = document.getElementById("map-mode-view");
+      const capitalsModeView = document.getElementById("capitals-mode-view");
       const gameView = document.getElementById("map-game");
       const flagsView = document.getElementById("flags-view");
       const waterView = document.getElementById("water-view");
@@ -1904,12 +2515,12 @@
       let d3LoadPromise = null;
       let mapLoadPromise = null;
       let mapLoaded = false;
-      let capitalDataPromise = null;
-      let capitalDataStatus = "idle";
-      let capitalsByAdminCode = new Map();
+      const capitalDataStatus = "ready";
+      const capitalsByAdminCode = new Map(Object.entries(CAPITALS));
       let flagsDataPromise = null;
       let flagsQuiz = null;
       let requestedContinent = null;
+      let requestedCapitals = null;
       let game;
       let waterMap = null;
       let waterMapLoadPromise = null;
@@ -1942,14 +2553,19 @@
         });
       });
 
-      function setMapPresentation(continent, requestedLearnMode) {
-        const learnMode = Boolean(requestedLearnMode && !continent);
-        document.getElementById("quiz-card").hidden = learnMode;
+      function setMapPresentation(continent, requestedLearnMode, capitals) {
+        const capitalsQuiz = Boolean(capitals && capitals.kind === "quiz");
+        const capitalsLearn = Boolean(capitals && capitals.kind === "learn");
+        const learnMode = capitalsLearn || Boolean(requestedLearnMode && !continent && !capitals);
+        document.getElementById("quiz-card").hidden = learnMode || capitalsQuiz;
+        document.getElementById("capital-card").hidden = !capitalsQuiz;
         document.getElementById("learn-card").hidden = !learnMode;
         document.getElementById("stats-card").hidden = learnMode;
-        document.getElementById("round-pill").hidden = learnMode;
-        document.getElementById("quiz-how-to").hidden = learnMode;
+        document.getElementById("quiz-how-to").hidden = learnMode || capitalsQuiz;
+        document.getElementById("capital-how-to").hidden = !capitalsQuiz;
         document.getElementById("learn-how-to").hidden = !learnMode;
+        document.getElementById("learn-capital-label").textContent = capitalsLearn ? "Country" : "Capital";
+        document.getElementById("learn-card-label").textContent = capitalsLearn ? "Learn a capital" : "Learn a country";
         document.getElementById("side-column").setAttribute("aria-label", learnMode ? "Country learning details" : "Quiz controls and score");
         document.getElementById("learn-country-caption").textContent = "Country details";
         document.getElementById("learn-country-name").textContent = "Choose a country";
@@ -1961,46 +2577,102 @@
         document.getElementById("learn-flag-placeholder").textContent = "Choose a country on the map";
         document.getElementById("learn-flag-placeholder").hidden = false;
         document.getElementById("learn-flag-error").hidden = true;
-        document.getElementById("game-title").textContent = learnMode ? "World Map · Learn" : continent ? continent + " Explorer" : "World Explorer";
+        const continentsQuiz = continent === ALL_CONTINENTS;
+        document.getElementById("game-title").textContent = learnMode ? "World Map · Learn"
+          : continentsQuiz ? "Continent Explorer"
+          : continent ? continent + " Explorer" : "World Explorer";
         document.getElementById("game-description").textContent = learnMode
           ? "Explore countries at your own pace. Click one to see its name, capital, and flag."
-          : continent
-            ? continent === "Antarctica"
-              ? "Antarctica has no countries; identify the continent on the map."
-              : "Practice the countries in " + continent + ", one click at a time."
-            : "A little map practice goes a long way. Find each country, one click at a time.";
-        document.getElementById("map-title").textContent = learnMode ? "Explore the world map" : continent ? continent + " map" : "World map";
+          : continentsQuiz
+            ? "Can you find all seven continents? Click anywhere on the right one."
+            : continent
+              ? "Practice the countries in " + continent + ", one click at a time."
+              : "Find each country, one click at a time.";
+        document.getElementById("map-title").textContent = learnMode ? "Explore the world map"
+          : continentsQuiz ? "World map"
+          : continent ? continent + " map" : "World map";
         document.getElementById("map-hint-text").textContent = learnMode
           ? "Click a country to learn more · zoom in to see labels"
           : "Click to guess · zoom in to see labels";
         document.getElementById("question-label").textContent = learnMode
           ? "Explore a country"
-          : continent === "Antarctica" ? "Find this continent" : "Find this country";
-        document.getElementById("game-layout").setAttribute("aria-label", continent
-          ? continent + (continent === "Antarctica" ? " continent quiz" : " country quiz")
+          : continentsQuiz ? "Find this continent" : "Find this country";
+        document.getElementById("game-layout").setAttribute("aria-label", continentsQuiz ? "Continents quiz"
+          : continent ? continent + " country quiz"
           : learnMode ? "World map country learning" : "World country quiz");
         document.getElementById("world-map").setAttribute("aria-label", learnMode
           ? "Interactive world map. Select a country to learn its name, capital, and flag."
-          : continent
-            ? "Interactive map of " + continent + ". Select a " + (continent === "Antarctica" ? "continent" : "country") + " to answer the quiz."
-            : "Interactive world map. Select a country to answer the quiz.");
+          : continentsQuiz
+            ? "Interactive world map. Select a continent to answer the quiz."
+            : continent
+              ? "Interactive map of " + continent + ". Select a country to answer the quiz."
+              : "Interactive world map. Select a country to answer the quiz.");
+        if (capitals) {
+          const region = capitals.continent || "";
+          document.getElementById("game-title").textContent = capitalsLearn ? "Capitals · Learn"
+            : capitals.ask === "capital" ? "Name the Capital" : "Name the Country";
+          document.getElementById("game-description").textContent = capitalsLearn
+            ? "Every capital city is marked. Click one to see the city, its country, and its flag."
+            : capitals.ask === "capital"
+              ? "A country is highlighted on the map. Can you name its capital city?"
+              : "A capital city is marked on the map. Which country does it belong to?";
+          document.getElementById("map-title").textContent = capitalsLearn ? "Capital cities"
+            : region ? region + " map" : "World map";
+          document.getElementById("map-hint-text").textContent = capitalsLearn
+            ? "Click a capital or country · zoom in to see names"
+            : "Answer on the left · zoom in to see names";
+          document.getElementById("learn-country-caption").textContent = "Capital details";
+          document.getElementById("learn-country-name").textContent = "Choose a capital";
+          document.getElementById("learn-country-capital").textContent = "Select a capital or country on the map.";
+          document.getElementById("learn-flag-placeholder").textContent = "Choose a capital on the map";
+          document.getElementById("game-layout").setAttribute("aria-label", capitalsLearn ? "World capitals learning" : "Capitals quiz");
+          document.getElementById("world-map").setAttribute("aria-label", capitalsLearn
+            ? "Interactive world map with capital cities. Select a capital or country to learn about it."
+            : "World map showing the current capitals question.");
+        }
         return learnMode;
       }
 
       function route() {
         const hash = window.location.hash;
         const continentSlug = hash.indexOf("#continent-") === 0 ? hash.slice("#continent-".length) : "";
-        requestedContinent = CONTINENT_NAMES[continentSlug] || null;
+        requestedContinent = hash === "#continents" || continentSlug === "antarctica"
+          ? ALL_CONTINENTS
+          : CONTINENT_NAMES[continentSlug] || null;
         const showMapMode = hash === "#map-start";
+        const showCapitalsMode = hash === "#capitals";
+        const capitalQuizMatch = hash.match(/^#(capital-quiz|capital-country-quiz)(?:-(africa|asia|europe|north-america|south-america|oceania))?$/);
+        requestedCapitals = hash === "#capitals-learn" ? { kind: "learn" }
+          : capitalQuizMatch ? {
+              kind: "quiz",
+              ask: capitalQuizMatch[1] === "capital-quiz" ? "capital" : "country",
+              continent: capitalQuizMatch[2] ? CONTINENT_NAMES[capitalQuizMatch[2]] : null
+            }
+          : null;
         const learnMode = hash === "#map-learn";
-        const showGame = hash === "#map-game" || learnMode || Boolean(requestedContinent);
+        const showGame = hash === "#map-game" || learnMode || Boolean(requestedContinent) || Boolean(requestedCapitals);
         const showFlags = hash === "#flags" || hash === "#flags-by-continent";
         const waterModeMatch = hash.match(/^#water-(oceans|seas|lakes|rivers)$/);
         const waterMode = waterModeMatch ? waterModeMatch[1] : null;
         const showWater = Boolean(waterMode);
         const flagsByContinent = hash === "#flags-by-continent";
-        homeView.hidden = showMapMode || showGame || showFlags || showWater;
+        const capitalsRegion = requestedCapitals && requestedCapitals.continent ? requestedCapitals.continent + " " : "";
+        const sectionTitle = showCapitalsMode ? "World Capitals: Learn or Quiz"
+          : requestedCapitals && requestedCapitals.kind === "learn" ? "Learn World Capitals"
+          : requestedCapitals ? capitalsRegion + (requestedCapitals.ask === "capital" ? "Capitals Quiz: Name the Capital" : "Capitals Quiz: Name the Country")
+          : learnMode ? "Learn the World Map"
+          : requestedContinent === ALL_CONTINENTS ? "Continents Quiz"
+          : requestedContinent ? requestedContinent + " Map Quiz"
+          : hash === "#map-game" ? "World Map Quiz"
+          : showMapMode ? "World Map: Learn or Quiz"
+          : flagsByContinent ? "Flag Quiz by Continent"
+          : showFlags ? "World Flag Quiz"
+          : waterMode ? WATER_MODES[waterMode].title
+          : "";
+        document.title = sectionTitle ? sectionTitle + " | GeoStudyHub" : HOME_TITLE;
+        homeView.hidden = showMapMode || showCapitalsMode || showGame || showFlags || showWater;
         mapModeView.hidden = !showMapMode;
+        capitalsModeView.hidden = !showCapitalsMode;
         gameView.hidden = !showGame;
         flagsView.hidden = !showFlags;
         waterView.hidden = !showWater;
@@ -2020,9 +2692,9 @@
           else initializeFlags();
         }
         if (showGame) {
-          if (mapLoaded && game) game.setMode(requestedContinent, learnMode);
+          if (mapLoaded && game) game.setMode(requestedContinent, learnMode, requestedCapitals);
           else {
-            setMapPresentation(requestedContinent, learnMode);
+            setMapPresentation(requestedContinent, learnMode, requestedCapitals);
             initializeMap();
           }
         }
@@ -2037,6 +2709,24 @@
         }
         if (!showGame && game) game.pauseTimer();
         window.scrollTo(0, 0);
+      }
+
+      let countryDataPromise = null;
+
+      // One shared download of the country file for the map, flag and water views.
+      function loadCountryData() {
+        if (!countryDataPromise) {
+          countryDataPromise = fetch(COUNTRY_DATA_URL)
+            .then(response => {
+              if (!response.ok) throw new Error("Country data request failed with status " + response.status + ".");
+              return response.json();
+            })
+            .catch(error => {
+              countryDataPromise = null;
+              throw error;
+            });
+        }
+        return countryDataPromise;
       }
 
       function loadD3() {
@@ -2058,8 +2748,8 @@
         loading.hidden = false;
         loading.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Getting the map ready…</span>';
         mapLoadPromise = loadD3()
-          .then(() => Promise.all([d3.json(DETAIL_DATA_URL), d3.json(SIMPLE_DATA_URL)]))
-          .then(([detailedGeojson, simpleGeojson]) => drawMap(detailedGeojson, simpleGeojson))
+          .then(loadCountryData)
+          .then(countryGeojson => drawMap(countryGeojson, countryGeojson))
           .catch(error => {
           console.error("Unable to load world map:", error);
           loading.textContent = "We couldn’t load the map. Please check your internet connection and try again.";
@@ -2082,7 +2772,7 @@
         loading.hidden = false;
         errorMessage.hidden = true;
         waterMapLoadPromise = loadD3()
-          .then(() => d3.json(SIMPLE_DATA_URL))
+          .then(loadCountryData)
           .then(worldGeojson => {
             waterMap = createWaterMap(worldGeojson);
             waterMapLoadPromise = null;
@@ -2113,11 +2803,7 @@
         quizContent.hidden = true;
         emptyState.hidden = true;
 
-        flagsDataPromise = fetch(DETAIL_DATA_URL)
-          .then(response => {
-            if (!response.ok) throw new Error("Flag country data request failed with status " + response.status + ".");
-            return response.json();
-          })
+        flagsDataPromise = loadCountryData()
           .then(geojson => {
             const countriesByCode = new Map();
             geojson.features.forEach(feature => {
@@ -2129,8 +2815,8 @@
               if (!alpha2) return;
               countriesByCode.set(id, {
                 id,
-                name: properties.NAME_EN || properties.ADMIN,
-                continent: properties.CONTINENT,
+                name: countryName(id, properties),
+                continent: countryContinent(id, properties),
                 flagCode: alpha2.toLowerCase()
               });
             });
@@ -2150,6 +2836,110 @@
             errorMessage.hidden = false;
             flagsDataPromise = null;
           });
+      }
+
+      // ---- Personal bests (saved in this browser only) ----
+      const BEST_STORAGE_KEY = "geostudyhub-bests";
+
+      function readAllBests() {
+        try {
+          return JSON.parse(localStorage.getItem(BEST_STORAGE_KEY)) || {};
+        } catch (error) {
+          return {};
+        }
+      }
+
+      function readBest(key) {
+        return readAllBests()[key] || {};
+      }
+
+      function writeBest(key, record) {
+        try {
+          const all = readAllBests();
+          all[key] = record;
+          localStorage.setItem(BEST_STORAGE_KEY, JSON.stringify(all));
+        } catch (error) {
+          console.warn("Could not save personal best.", error);
+        }
+      }
+
+      function recordStreak(key, streak) {
+        const record = readBest(key);
+        if (streak > (record.bestStreak || 0)) {
+          record.bestStreak = streak;
+          writeBest(key, record);
+        }
+      }
+
+      // Saves a finished round and returns the labels of any new personal bests.
+      function recordRound(key, result, previousBestStreak) {
+        const record = readBest(key);
+        const newBests = [];
+        const firstRound = !record.rounds;
+        record.rounds = (record.rounds || 0) + 1;
+        if (record.bestAccuracy == null || result.accuracy > record.bestAccuracy) {
+          if (!firstRound) newBests.push("New best accuracy!");
+          record.bestAccuracy = result.accuracy;
+        }
+        if (result.timeMs > 0 && (!record.fastestMs || result.timeMs < record.fastestMs)) {
+          if (record.fastestMs) newBests.push("New fastest time!");
+          record.fastestMs = result.timeMs;
+        }
+        if (previousBestStreak > 0 && result.bestStreak > previousBestStreak) newBests.push("New best streak!");
+        record.bestStreak = Math.max(record.bestStreak || 0, result.bestStreak);
+        writeBest(key, record);
+        return newBests;
+      }
+
+      function formatDuration(ms) {
+        const seconds = Math.round(ms / 1000);
+        return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+      }
+
+      function renderBestLine(element, key) {
+        const record = key ? readBest(key) : {};
+        const parts = [];
+        if (record.bestStreak) parts.push("<strong>" + record.bestStreak + "</strong> in a row");
+        if (record.bestAccuracy != null) parts.push("<strong>" + record.bestAccuracy + "%</strong> accuracy");
+        if (record.fastestMs) parts.push("fastest <strong>" + formatDuration(record.fastestMs) + "</strong>");
+        if (record.rounds) parts.push("<strong>" + record.rounds + "</strong> " + (record.rounds === 1 ? "round" : "rounds") + " completed");
+        element.hidden = !parts.length;
+        element.innerHTML = parts.length ? "Your best here: " + parts.join(" · ") : "";
+      }
+
+      function renderProgress(prefix, found, total, noun) {
+        document.getElementById(prefix + "-fill").style.width = (total ? found / total * 100 : 0) + "%";
+        document.getElementById(prefix + "-text").textContent = found + " / " + total + " " + noun + " found";
+      }
+
+      function renderRoundResults(container, options) {
+        container.replaceChildren();
+        const add = (tag, className, text, parent = container) => {
+          const element = document.createElement(tag);
+          if (className) element.className = className;
+          if (text != null) element.textContent = text;
+          parent.appendChild(element);
+          return element;
+        };
+        add("div", "results-icon", "🏆").setAttribute("aria-hidden", "true");
+        add("h2", "results-title", "Round complete!");
+        add("p", "results-summary", options.summary);
+        const grid = add("div", "results-grid");
+        options.stats.forEach(([label, value]) => {
+          const stat = add("div", "results-stat", null, grid);
+          add("div", "stat-value", String(value), stat);
+          add("div", "stat-label", label, stat);
+        });
+        const badges = add("div", "results-badges");
+        options.newBests.forEach(label => add("span", "new-best", label, badges));
+        const actions = add("div", "results-actions");
+        const again = add("button", "flag-action primary", "Play again", actions);
+        again.type = "button";
+        again.addEventListener("click", options.onPlayAgain);
+        const back = add("a", "flag-action secondary", "Study menu", actions);
+        back.href = "#home";
+        container.hidden = false;
+        again.focus();
       }
 
       function createFlagsQuiz(allCountries) {
@@ -2189,6 +2979,15 @@
         let skipped = 0;
         let roundComplete = false;
         let imageRequestId = 0;
+        // A "round" = every flag in the current pool answered correctly once.
+        const solvedFlagIds = new Set();
+        const flagPlay = document.getElementById("flag-play");
+        const flagResults = document.getElementById("flag-results");
+        const flagBest = document.getElementById("flag-best");
+        let missed = 0;
+        let roundKey = null;
+        let roundFinished = false;
+        let roundStartBestStreak = 0;
 
         function setFeedback(message, state) {
           feedback.textContent = message;
@@ -2199,6 +2998,52 @@
           stats.score.textContent = score;
           stats.streak.textContent = bestStreak;
           stats.skipped.textContent = skipped;
+          renderProgress("flag-progress", solvedFlagIds.size, countryPool.length, "flags");
+          renderBestLine(flagBest, roundKey);
+        }
+
+        function allFlagsSolved() {
+          return countryPool.length > 0 && countryPool.every(country => solvedFlagIds.has(country.id));
+        }
+
+        function resetFlagRound() {
+          solvedFlagIds.clear();
+          score = 0;
+          streak = 0;
+          bestStreak = 0;
+          skipped = 0;
+          missed = 0;
+          questionCount = 0;
+          previousCountryId = null;
+          roundFinished = false;
+          roundStartBestStreak = readBest(roundKey).bestStreak || 0;
+          flagResults.hidden = true;
+          flagPlay.hidden = false;
+          updateStats();
+        }
+
+        function finishFlagRound() {
+          roundFinished = true;
+          const attempted = score + missed + skipped;
+          const accuracy = attempted ? Math.round(score / attempted * 100) : 0;
+          const newBests = recordRound(roundKey, { accuracy, bestStreak, timeMs: 0 }, roundStartBestStreak);
+          flagPlay.hidden = true;
+          questionNumber.textContent = "Complete";
+          renderRoundResults(flagResults, {
+            summary: "You named all " + countryPool.length + " " + (activeContinent ? activeContinent + " " : "") + "flags.",
+            stats: [["Correct", score], ["Accuracy", accuracy + "%"], ["Best streak", bestStreak], ["Skipped", skipped]],
+            newBests,
+            onPlayAgain: () => {
+              resetFlagRound();
+              chooseNextFlag();
+            }
+          });
+          updateStats();
+        }
+
+        function goToNextFlag() {
+          if (allFlagsSolved()) finishFlagRound();
+          else chooseNextFlag();
         }
 
         function updateGuessDots() {
@@ -2233,6 +3078,7 @@
         function completeRound(message, state) {
           roundComplete = true;
           setFeedback(message, state);
+          nextButton.textContent = allFlagsSolved() ? "See results" : "Next flag";
           nextButton.hidden = false;
           showButton.hidden = true;
           skipButton.hidden = true;
@@ -2268,8 +3114,10 @@
         }
 
         function chooseNextFlag() {
-          const alternatives = countryPool.filter(country => country.id !== previousCountryId);
-          const choices = alternatives.length ? alternatives : countryPool;
+          const unsolved = countryPool.filter(country => !solvedFlagIds.has(country.id));
+          const pool = unsolved.length ? unsolved : countryPool;
+          const alternatives = pool.filter(country => country.id !== previousCountryId);
+          const choices = alternatives.length ? alternatives : pool;
           currentCountry = choices[Math.floor(Math.random() * choices.length)];
           previousCountryId = currentCountry.id;
           questionCount += 1;
@@ -2303,9 +3151,11 @@
           if (roundComplete || button.disabled) return;
           if (country.id === currentCountry.id) {
             markAnswer();
+            solvedFlagIds.add(currentCountry.id);
             score += 1;
             streak += 1;
             bestStreak = Math.max(bestStreak, streak);
+            recordStreak(roundKey, bestStreak);
             updateStats();
             completeRound("That's right! This is the flag of " + currentCountry.name + ".", "right");
             return;
@@ -2318,6 +3168,7 @@
           if (wrongGuesses >= MAX_WRONG_GUESSES) {
             markAnswer();
             streak = 0;
+            missed += 1;
             updateStats();
             completeRound("The correct answer is " + currentCountry.name + ".", "revealed");
           } else {
@@ -2329,6 +3180,9 @@
         function showAnswer() {
           if (roundComplete || !currentCountry) return;
           markAnswer();
+          streak = 0;
+          missed += 1;
+          updateStats();
           completeRound("This flag belongs to " + currentCountry.name + ".", "revealed");
         }
 
@@ -2356,10 +3210,16 @@
           continentMode = byContinent;
           activeContinent = byContinent ? continent || null : null;
           continentSelect.value = activeContinent || "";
-          scopeHeading.textContent = activeContinent ? activeContinent + " flags" : "All country flags";
+          scopeHeading.textContent = activeContinent
+            ? activeContinent + " flags"
+            : continentMode ? "Flags by continent" : "All country flags";
           previousCountryId = null;
           if (continentMode && !activeContinent) {
             countryPool = [];
+            roundKey = null;
+            flagResults.hidden = true;
+            flagPlay.hidden = false;
+            updateStats();
             continentCount.textContent = "Choose a continent to start.";
             showEmptyState("Choose a continent to begin", "Select a continent from the options to start practicing its flags.");
             return;
@@ -2380,10 +3240,23 @@
           errorMessage.hidden = true;
           loading.hidden = true;
           quizContent.hidden = false;
+          const key = "flags:" + (activeContinent || "all");
+          if (key !== roundKey) {
+            roundKey = key;
+            resetFlagRound();
+          } else if (roundFinished) {
+            // Coming back to a finished round: keep showing its results.
+            flagPlay.hidden = true;
+            flagResults.hidden = false;
+            questionNumber.textContent = "Complete";
+            updateStats();
+            return;
+          }
+          updateStats();
           chooseNextFlag();
         }
 
-        nextButton.addEventListener("click", chooseNextFlag);
+        nextButton.addEventListener("click", goToNextFlag);
         showButton.addEventListener("click", showAnswer);
         skipButton.addEventListener("click", skipFlag);
         continentSelect.addEventListener("change", () => {
@@ -2422,22 +3295,46 @@
         const solvedCountryIds = new Set();
         let countries = [];
         let activeContinent = null;
+        let continentsQuiz = false;
         let learnMode = false;
         let selectedLearnCountryId = null;
         let sceneLayer;
+        let markerLayer;
+        let capitalLayer;
+        // null, { kind: "learn" } or { kind: "quiz", ask: "capital" | "country", continent }
+        let capitalsMode = null;
+        const CAPITAL_DOT_PX = 3.6;
+        const CAPITAL_HIT_PX = 8;
+        const markerSizes = new Map();
+        // Small countries get a round tap target so they can always be clicked.
+        const MARKER_SHOW_BELOW_PX = 8;
+        const MARKER_RADIUS_PX = 3.5;
+        const MARKER_HIT_RADIUS_PX = 7;
         let labelLayer;
         let hintLayer;
+        let hintZoomActive = false;
+        // Hint circles scale with the target: tight for small countries, wide for Russia or a continent.
+        const HINT_MIN_RADIUS = 34;
+        const HINT_MAX_RADIUS = 150;
         let path;
         let currentZoomScale = 1;
         const labelZoomThreshold = 1.8;
         const labelBaseFontSize = 6.5;
         const labelBaseStrokeWidth = 1.5;
 
+        function featureId(properties) {
+          return properties.ISO_A3_EH === "-99" ? properties.ADM0_A3 : properties.ISO_A3_EH;
+        }
+
         function collectCountries(features) {
           const countryByCode = new Map();
-          features.forEach(feature => {
+          // Handle merged pieces last so each country keeps its own properties.
+          const ordered = features.filter(feature => !MERGE_INTO[featureId(feature.properties)])
+            .concat(features.filter(feature => MERGE_INTO[featureId(feature.properties)]));
+          ordered.forEach(feature => {
             const properties = feature.properties;
-            const id = properties.ISO_A3_EH === "-99" ? properties.ADM0_A3 : properties.ISO_A3_EH;
+            const sourceId = featureId(properties);
+            const id = MERGE_INTO[sourceId] || sourceId;
             if (!COUNTRY_CODES.has(id) && id !== "ATA") return;
             const country = countryByCode.get(id);
             if (country) {
@@ -2451,8 +3348,8 @@
               ...feature,
               id,
               adminCode: properties.ADM0_A3,
-              name: properties.NAME_EN || properties.ADMIN,
-              continent: properties.CONTINENT
+              name: countryName(id, properties),
+              continent: countryContinent(id, properties)
             });
           });
           return countryByCode;
@@ -2464,6 +3361,34 @@
           ...country,
           geometry: simpleCountries.get(country.id)?.geometry || country.geometry
         }));
+        // Land that is not a quiz country (Greenland, Western Sahara, Puerto Rico…),
+        // drawn so the map has no holes but not clickable.
+        const territories = simpleGeojson.features
+          .filter(feature => {
+            const id = featureId(feature.properties);
+            return !COUNTRY_CODES.has(id) && id !== "ATA" && !MERGE_INTO[id];
+          })
+          .map(feature => ({
+            ...feature,
+            id: featureId(feature.properties),
+            name: feature.properties.NAME_EN || feature.properties.ADMIN,
+            continent: feature.properties.CONTINENT
+          }));
+        // In the continents quiz, territories such as Greenland count as part of their continent.
+        const continentQuizLand = allCountries.concat(territories.filter(territory => CONTINENT_ORDER.includes(territory.continent)));
+        const continentTargets = CONTINENT_ORDER.map(name => {
+          const members = continentQuizLand.filter(country => country.continent === name);
+          const shownIds = new Set(members.map(country => country.id).concat(CONTINENT_ALSO_SHOW[name] || []));
+          return {
+            type: "FeatureCollection",
+            id: "continent:" + name,
+            name,
+            // Russia is left out of the centre point so hints land in the right place.
+            features: members.filter(country => country.id !== "RUS"),
+            shownIds,
+            acceptedIds: new Set([...shownIds, ...(CONTINENT_ALSO_ACCEPT[name] || [])])
+          };
+        });
         let currentCountry = null;
         let wrongGuesses = 0;
         let questionCount = 0;
@@ -2476,18 +3401,35 @@
         let timerStartedAt = 0;
         let timerInterval = null;
         let correctAdvanceTimeout = null;
+        // Round tracking: a round ends once every target in the current mode is found.
+        const quizPlay = document.getElementById("quiz-play");
+        const roundResults = document.getElementById("round-results");
+        const mapBest = document.getElementById("map-best");
+        let missed = 0;
+        let roundKey = null;
+        let roundFinished = false;
+        let roundStartBestStreak = 0;
+
+        function labelledIds() {
+          if (capitalsMode && capitalsMode.kind === "quiz") return capitalQuiz.revealed;
+          const ids = new Set(labeledCountryIds);
+          if (learnMode) learnedCountryIds.forEach(id => ids.add(id));
+          return ids;
+        }
 
         function renderLabels() {
           if (!labelLayer || !path) return;
+          const ids = labelledIds();
+          // In the Capitals modes, labels name the capital city next to its dot.
+          const capitalLabels = Boolean(capitalsMode);
           labelLayer.selectAll("text.country-label")
-            .data(countries.filter(country =>
-              labeledCountryIds.has(country.id) || (learnMode && learnedCountryIds.has(country.id))
-            ), country => country.id)
+            .data(countries.filter(country => ids.has(country.id) && (!capitalLabels || capitalPoint(country))), country => country.id)
             .join("text")
-            .attr("class", "country-label")
-            .attr("x", country => path.centroid(country)[0])
-            .attr("y", country => path.centroid(country)[1])
-            .text(country => country.name);
+            .attr("class", capitalLabels ? "country-label capital-label" : "country-label")
+            .attr("x", country => capitalLabels ? capitalPoint(country)[0] : path.centroid(country)[0])
+            .attr("y", country => capitalLabels ? capitalPoint(country)[1] : path.centroid(country)[1])
+            .attr("dy", capitalLabels ? "-0.8em" : null)
+            .text(country => capitalLabels ? quizCapital(country.id) : country.name);
           updateLabelVisibility(currentZoomScale);
         }
 
@@ -2503,36 +3445,161 @@
             .style("stroke-width", labelBaseStrokeWidth * sizeScale + "px");
         }
 
+        function nodesOf(id) {
+          return countryNodes.get(id) || [];
+        }
+
+        function setCountryClass(id, className, on = true) {
+          nodesOf(id).forEach(node => node.classList.toggle(className, on));
+        }
+
+        // Country ids that make up a quiz target (a single country, or a whole continent).
+        function targetIds(target) {
+          return target.shownIds ? Array.from(target.shownIds) : [target.id];
+        }
+
+        function markTarget(target, className) {
+          targetIds(target).forEach(id => setCountryClass(id, className));
+        }
+
+        function isCorrectGuess(country, target) {
+          return target.acceptedIds ? target.acceptedIds.has(country.id) : country.id === target.id;
+        }
+
+        function isCountrySolved(country) {
+          if (learnMode) return false;
+          if (capitalsMode) return capitalQuiz.solved.has(country.id);
+          if (!continentsQuiz) return solvedCountryIds.has(country.id);
+          return continentTargets.some(target => solvedCountryIds.has(target.id) && target.shownIds.has(country.id));
+        }
+
+        function quizTargets() {
+          return continentsQuiz ? continentTargets : countries;
+        }
+
+        function targetNoun() {
+          return continentsQuiz ? "continent" : "country";
+        }
+
+        function updateMarkers(scale) {
+          if (!markerLayer) return;
+          const box = svg.node().getBoundingClientRect();
+          const pixelsPerUnit = Math.min(box.width / width, box.height / height) || 1;
+          const unitsPerPixel = 1 / (pixelsPerUnit * scale);
+          markerLayer.selectAll(".country-marker-group")
+            .attr("display", country => markerSizes.get(country.id) * scale * pixelsPerUnit < MARKER_SHOW_BELOW_PX ? null : "none");
+          markerLayer.selectAll(".country-marker").attr("r", MARKER_RADIUS_PX * unitsPerPixel);
+          markerLayer.selectAll(".marker-hit").attr("r", MARKER_HIT_RADIUS_PX * unitsPerPixel);
+          // Capital dots double as tap targets in the Capitals modes, so hide country dots there.
+          markerLayer.attr("display", capitalsMode ? "none" : null);
+          if (capitalLayer) {
+            capitalLayer.selectAll(".map-capital").attr("r", CAPITAL_DOT_PX * unitsPerPixel);
+            capitalLayer.selectAll(".marker-hit").attr("r", CAPITAL_HIT_PX * unitsPerPixel);
+          }
+        }
+
+        function capitalPoint(country) {
+          const coords = CAPITAL_COORDS[country.id];
+          const point = coords && path ? path.projection()(coords) : null;
+          return point && point.every(Number.isFinite) ? point : null;
+        }
+
+        function visibleCapitalIds() {
+          if (!capitalsMode) return new Set();
+          if (capitalsMode.kind === "learn") return new Set(countries.map(country => country.id));
+          const ids = new Set(capitalQuiz.revealed);
+          if (capitalQuiz.current) ids.add(capitalQuiz.current.id);
+          return ids;
+        }
+
+        function renderCapitalDots() {
+          if (!capitalLayer) return;
+          const ids = visibleCapitalIds();
+          const clickable = Boolean(capitalsMode && capitalsMode.kind === "learn");
+          const groups = capitalLayer.selectAll("g.map-capital-group")
+            .data(countries.filter(country => ids.has(country.id) && capitalPoint(country)), country => country.id)
+            .join(enter => {
+              const group = enter.append("g").attr("class", "map-capital-group").attr("aria-hidden", "true");
+              group.append("circle").attr("class", "marker-hit");
+              group.append("circle").attr("class", "map-capital");
+              return group;
+            })
+            .attr("transform", country => "translate(" + capitalPoint(country) + ")")
+            .on("click", (event, country) => selectCountry(country));
+          groups.select(".marker-hit").style("pointer-events", clickable ? "all" : "none");
+          groups.select(".map-capital")
+            .classed("is-target", country => Boolean(capitalsMode && capitalsMode.kind === "quiz"
+              && capitalQuiz.current && country.id === capitalQuiz.current.id && !capitalQuiz.answered))
+            .classed("is-selected", country => country.id === selectedLearnCountryId);
+          updateMarkers(currentZoomScale);
+        }
+
+        // Fixed frames for continents whose countries stretch far away (Russia, overseas islands).
+        function frameBox(west, south, east, north) {
+          const points = [];
+          for (let i = 0; i <= 8; i += 1) {
+            const lon = west + (east - west) * i / 8;
+            const lat = south + (north - south) * i / 8;
+            points.push([lon, south], [lon, north], [west, lat], [east, lat]);
+          }
+          return { type: "MultiPoint", coordinates: points };
+        }
+        const CONTINENT_FRAMES = {
+          Europe: frameBox(-25, 34, 45, 71)
+        };
+
         function renderMap() {
           const worldCountries = allCountries.filter(country => country.continent !== "Antarctica");
-          countries = activeContinent
-            ? allCountries.filter(country => country.continent === activeContinent)
-            : worldCountries;
+          countries = continentsQuiz
+            ? continentQuizLand
+            : activeContinent
+              ? allCountries.filter(country => country.continent === activeContinent)
+              : worldCountries;
           if (!countries.length) {
             setFeedback("No country map data is available for " + activeContinent + ".", "idle");
             return false;
           }
 
-          const fitCountries = activeContinent === "Antarctica"
-            ? worldCountries.concat(countries)
-            : countries;
-          const width = 960;
-          const height = 510;
-          const projection = d3.geoNaturalEarth1()
-            .fitExtent([[18, 30], [width - 18, height - 23]], { type: "FeatureCollection", features: fitCountries });
+          const projection = d3.geoNaturalEarth1();
+          // Oceania straddles the 180° line; centre the map on the Pacific so it stays in one piece.
+          if (activeContinent === "Oceania") projection.rotate([-160, 0]);
+          projection.fitExtent([[18, 30], [width - 18, height - 23]], CONTINENT_FRAMES[activeContinent] || { type: "FeatureCollection", features: countries });
           path = d3.geoPath(projection).digits(1);
           countryNodes.clear();
+          markerSizes.clear();
           svg.selectAll(".map-scene").remove();
           sceneLayer = svg.append("g").attr("class", "map-scene");
+          const territoryLayer = sceneLayer.append("g").attr("class", "map-territories");
           const countryLayer = sceneLayer.append("g").attr("class", "map-countries");
+          markerLayer = sceneLayer.append("g").attr("class", "map-markers");
           labelLayer = sceneLayer.append("g").attr("class", "map-labels");
           hintLayer = sceneLayer.append("g").attr("class", "map-hints");
+
+          // Continent maps also draw neighbouring land (greyed, not clickable), so places such as
+          // French Guiana (part of France) and Russia on the Asia map don't leave holes.
+          const memberIds = new Set(countries.map(country => country.id));
+          territoryLayer.selectAll("path")
+            .data(continentsQuiz ? [] : activeContinent
+              ? territories.concat(allCountries.filter(country => !memberIds.has(country.id) && country.id !== "ATA"))
+              : territories)
+            .join("path")
+            .attr("class", "map-territory")
+            .classed("map-neighbor", land => Boolean(activeContinent) && land.continent !== activeContinent)
+            .classed("is-info", !capitalsMode)
+            .attr("d", path)
+            .attr("aria-hidden", "true")
+            .on("click", (event, land) => {
+              if (capitalsMode) return;
+              const [x, y] = d3.pointer(event, sceneLayer.node());
+              const lonLat = projection.invert([x, y]);
+              explainLand(land, lonLat);
+            });
 
           countryLayer.selectAll("path")
             .data(countries)
             .join("path")
             .attr("class", "country")
-            .classed("is-solved", country => !learnMode && solvedCountryIds.has(country.id))
+            .classed("is-solved", isCountrySolved)
             .attr("d", path)
             .attr("tabindex", 0)
             .attr("role", "button")
@@ -2545,9 +3612,32 @@
                 selectCountry(country);
               }
             })
-            .each(function(country) { countryNodes.set(country.id, this); });
+            .each(function(country) { countryNodes.set(country.id, [this]); });
+
+          // Size by land area, so spread-out island nations (Kiribati, Micronesia) still get a target.
+          countries.forEach(country => {
+            const bounds = path.bounds(country);
+            const extent = Math.max(bounds[1][0] - bounds[0][0], bounds[1][1] - bounds[0][1]);
+            markerSizes.set(country.id, Math.min(extent, Math.sqrt(path.area(country)) * 2.2));
+          });
+          const markers = markerLayer.selectAll("g")
+            .data(countries.filter(country => country.id !== "ATA" && path.centroid(country).every(Number.isFinite)))
+            .join("g")
+            .attr("class", "country-marker-group")
+            .attr("transform", country => "translate(" + path.centroid(country) + ")")
+            .attr("aria-hidden", "true")
+            .on("click", (event, country) => selectCountry(country));
+          markers.append("circle").attr("class", "marker-hit");
+          markers.append("circle")
+            .attr("class", "country country-marker")
+            .classed("is-solved", isCountrySolved)
+            .each(function(country) { nodesOf(country.id).push(this); });
+
+          capitalLayer = sceneLayer.insert("g", ".map-labels").attr("class", "map-capitals");
+          renderCapitalDots();
           renderLabels();
           svg.call(zoom.transform, d3.zoomIdentity);
+          updateMarkers(1);
           return true;
         }
 
@@ -2576,6 +3666,72 @@
           document.getElementById("score").textContent = score;
           document.getElementById("streak").textContent = bestStreak;
           document.getElementById("skipped").textContent = skipped;
+          const targets = quizTargets();
+          renderProgress("round-progress", targets.filter(target => solvedCountryIds.has(target.id)).length,
+            targets.length, continentsQuiz ? "continents" : "countries");
+          renderBestLine(mapBest, roundKey);
+        }
+
+        function currentRoundKey() {
+          return "map:" + (continentsQuiz ? "continents" : activeContinent || "world");
+        }
+
+        function allTargetsSolved() {
+          const targets = quizTargets();
+          return targets.length > 0 && targets.every(target => solvedCountryIds.has(target.id));
+        }
+
+        function resetRoundState() {
+          solvedCountryIds.clear();
+          labeledCountryIds.clear();
+          score = 0;
+          streak = 0;
+          bestStreak = 0;
+          skipped = 0;
+          missed = 0;
+          questionCount = 0;
+          currentCountry = null;
+          roundFinished = false;
+          roundStartBestStreak = readBest(roundKey).bestStreak || 0;
+          resetTimer();
+          roundResults.hidden = true;
+          quizPlay.hidden = false;
+        }
+
+        function finishRound() {
+          roundFinished = true;
+          pauseTimer();
+          hintLayer.selectAll("*").remove();
+          if (hintZoomActive) {
+            hintZoomActive = false;
+            svg.transition().duration(motionDuration(450)).call(zoom.transform, d3.zoomIdentity);
+          }
+          const attempted = score + missed + skipped;
+          const accuracy = attempted ? Math.round(score / attempted * 100) : 0;
+          const timeMs = elapsedMs;
+          const newBests = recordRound(roundKey, { accuracy, bestStreak, timeMs }, roundStartBestStreak);
+          const total = quizTargets().length;
+          quizPlay.hidden = true;
+          questionNumber.textContent = "Complete";
+          renderRoundResults(roundResults, {
+            summary: continentsQuiz
+              ? "You found all seven continents."
+              : "You found all " + total + " countries" + (activeContinent ? " in " + activeContinent : "") + ".",
+            stats: [
+              ["Accuracy", accuracy + "%"],
+              ["Best streak", bestStreak],
+              ["Skipped", skipped],
+              ["Time", timeMs > 0 ? formatDuration(timeMs) : "Not timed"]
+            ],
+            newBests,
+            onPlayAgain: () => {
+              resetRoundState();
+              renderMap();
+              updateStats();
+              chooseNextCountry();
+            }
+          });
+          updateStats();
         }
 
         function renderTimer() {
@@ -2586,36 +3742,7 @@
         }
 
         function loadCapitalData() {
-          if (capitalDataStatus === "ready") return Promise.resolve(capitalsByAdminCode);
-          if (capitalDataPromise) return capitalDataPromise;
-
-          capitalDataStatus = "loading";
-          capitalDataPromise = fetch(CAPITAL_DATA_URL)
-            .then(response => {
-              if (!response.ok) throw new Error("Capital dataset request failed with status " + response.status + ".");
-              return response.json();
-            })
-            .then(data => {
-              if (!data || !Array.isArray(data.features)) throw new Error("Capital dataset has an invalid format.");
-              const capitals = new Map();
-              data.features.forEach(feature => {
-                const properties = feature.properties || {};
-                const adminCode = properties.ADM0_A3;
-                const capitalName = properties.NAME_EN || properties.NAME;
-                if (Number(properties.ADM0CAP) === 1 && adminCode && capitalName && !capitals.has(adminCode)) {
-                  capitals.set(adminCode, capitalName);
-                }
-              });
-              capitalsByAdminCode = capitals;
-              capitalDataStatus = "ready";
-              return capitals;
-            })
-            .catch(error => {
-              capitalDataStatus = "error";
-              capitalDataPromise = null;
-              throw error;
-            });
-          return capitalDataPromise;
+          return Promise.resolve(capitalsByAdminCode);
         }
 
         function renderLearnCountry(country) {
@@ -2651,25 +3778,72 @@
           } else if (capitalDataStatus === "error") {
             learnCountryCapital.textContent = "Capital information could not be loaded. Check your connection and try again.";
           } else {
-            const capital = capitalsByAdminCode.get(country.adminCode) || capitalsByAdminCode.get(country.id);
+            const capital = capitalsByAdminCode.get(country.id);
             learnCountryCapital.textContent = capital || "Capital information is not available for this country.";
+          }
+          if (capitalsMode) {
+            const shortName = quizCapital(country.id);
+            const fullName = CAPITALS[country.id] || "";
+            learnCountryCaption.textContent = "Capital city";
+            learnCountryName.textContent = shortName || "No capital listed";
+            learnCountryCapital.textContent = country.name + (fullName && fullName !== shortName ? " · " + fullName : "");
           }
         }
 
         function showLearnCountry(country) {
           if (selectedLearnCountryId) {
-            const previousNode = countryNodes.get(selectedLearnCountryId);
-            if (previousNode) previousNode.classList.remove("is-learn-selected");
+            setCountryClass(selectedLearnCountryId, "is-learn-selected", false);
           }
           selectedLearnCountryId = country.id;
-          countryNodes.get(country.id).classList.add("is-learn-selected");
+          setCountryClass(country.id, "is-learn-selected");
           learnedCountryIds.add(country.id);
           svg.selectAll(".country").attr("aria-pressed", item => String(item.id === selectedLearnCountryId));
           renderLabels();
+          renderCapitalDots();
           renderLearnCountry(country);
         }
 
+        // Clicking land that isn't a quiz country (a territory, or a neighbour outside this continent)
+        // explains why, without counting as a guess.
+        function landNote(land, lonLat) {
+          if (land.id === "FRA" && lonLat && lonLat[0] < -40) {
+            return { name: "French Guiana", note: "French Guiana is an overseas region of France, not a separate country." };
+          }
+          const name = land.name;
+          if (!TERRITORY_OF[land.id] && COUNTRY_CODES.has(land.id)) {
+            return { name, note: activeContinent
+              ? name + " isn't in " + activeContinent + ", so it's not part of this map."
+              : name + " isn't part of this quiz." };
+          }
+          const owner = TERRITORY_OF[land.id];
+          const note = !owner ? name + " is not a separate country, so it isn't part of the quiz."
+            : owner.startsWith("!") ? name + " " + owner.slice(1) + "."
+            : name + " is part of " + owner + ", not a separate country.";
+          return { name, note };
+        }
+
+        function explainLand(land, lonLat) {
+          const { name, note } = landNote(land, lonLat);
+          if (learnMode) {
+            if (selectedLearnCountryId) setCountryClass(selectedLearnCountryId, "is-learn-selected", false);
+            selectedLearnCountryId = null;
+            svg.selectAll(".country").attr("aria-pressed", "false");
+            renderLabels();
+            learnCountryCaption.textContent = "Not a separate country";
+            learnCountryName.textContent = name;
+            learnFlag.hidden = true;
+            learnFlag.removeAttribute("src");
+            learnFlagError.hidden = true;
+            learnFlagPlaceholder.textContent = "Not one of the 197 countries";
+            learnFlagPlaceholder.hidden = false;
+            learnCountryCapital.textContent = note;
+            return;
+          }
+          setFeedback(note + " Your guesses are safe.", "idle");
+        }
+
         function selectCountry(country) {
+          if (capitalsMode && capitalsMode.kind === "quiz") return;
           if (learnMode) showLearnCountry(country);
           else guess(country);
         }
@@ -2718,12 +3892,17 @@
           skipButton.style.opacity = "";
           skipButton.style.cursor = "";
           hintLayer.selectAll("*").remove();
+          if (hintZoomActive) {
+            hintZoomActive = false;
+            svg.transition().duration(motionDuration(450)).ease(d3.easeCubicInOut).call(zoom.transform, d3.zoomIdentity);
+          }
           hintButton.disabled = false;
           hintButton.textContent = "Show me a hint";
           hintButton.hidden = false;
           const previousId = currentCountry && currentCountry.id;
-          const unsolvedCountries = countries.filter(country => !solvedCountryIds.has(country.id));
-          const pool = unsolvedCountries.length ? unsolvedCountries : countries;
+          const targets = quizTargets();
+          const unsolvedTargets = targets.filter(target => !solvedCountryIds.has(target.id));
+          const pool = unsolvedTargets.length ? unsolvedTargets : targets;
           const alternatives = pool.filter(country => country.id !== previousId);
           const choices = alternatives.length ? alternatives : pool;
           currentCountry = choices[Math.floor(Math.random() * choices.length)];
@@ -2732,9 +3911,7 @@
           skipButton.hidden = false;
           targetName.textContent = currentCountry.name;
           questionNumber.textContent = "Question " + questionCount;
-          setFeedback(activeContinent === "Antarctica"
-            ? "Choose the continent on the map to get started."
-            : "Choose a country on the map to get started.", "idle");
+          setFeedback("Choose a " + targetNoun() + " on the map to get started.", "idle");
         }
 
         function completeRound(message, state) {
@@ -2756,35 +3933,38 @@
           hintButton.hidden = true;
           correctAdvanceTimeout = window.setTimeout(() => {
             correctAdvanceTimeout = null;
-            chooseNextCountry();
+            if (allTargetsSolved()) finishRound();
+            else chooseNextCountry();
           }, 850);
         }
 
         function guess(country) {
           if (roundComplete || !currentCountry) return;
-          if (country.id === currentCountry.id) {
-            countryNodes.get(country.id).classList.add("is-solved");
-            solvedCountryIds.add(country.id);
-            labeledCountryIds.add(country.id);
-            renderLabels();
+          if (isCorrectGuess(country, currentCountry)) {
+            markTarget(currentCountry, "is-solved");
+            solvedCountryIds.add(currentCountry.id);
+            if (!continentsQuiz) {
+              labeledCountryIds.add(currentCountry.id);
+              renderLabels();
+            }
             score += 1;
             streak += 1;
             bestStreak = Math.max(bestStreak, streak);
+            recordStreak(roundKey, bestStreak);
             updateStats();
-            advanceAfterCorrect("That's right! You found " + currentCountry.name + ". Next country coming up…");
+            advanceAfterCorrect("That's right! You found " + currentCountry.name + ". Next " + targetNoun() + " coming up…");
             return;
           }
 
           wrongGuesses += 1;
-          countryNodes.get(country.id).classList.add("is-wrong");
+          setCountryClass(country.id, "is-wrong");
           updateGuessDots();
           if (wrongGuesses >= MAX_WRONG_GUESSES) {
-            countryNodes.get(currentCountry.id).classList.add("is-revealed");
-            labeledCountryIds.add(currentCountry.id);
-            renderLabels();
+            revealTarget();
             streak = 0;
+            missed += 1;
             updateStats();
-            completeRound("The highlighted country is " + currentCountry.name + ". Give it another go!", "revealed");
+            completeRound("The highlighted " + targetNoun() + " is " + currentCountry.name + ". Give it another go!", "revealed");
           } else {
             const guessesLeft = MAX_WRONG_GUESSES - wrongGuesses;
             setFeedback("Not quite — " + guessesLeft + (guessesLeft === 1 ? " guess" : " guesses") + " left. Keep exploring!", "wrong");
@@ -2798,32 +3978,66 @@
           streak = 0;
           updateStats();
           chooseNextCountry();
-          setFeedback("Skipped " + skippedName + ". Find the next country.", "idle");
+          setFeedback("Skipped " + skippedName + ". Find the next " + targetNoun() + ".", "idle");
         }
 
         function showCurrentCountry() {
           if (roundComplete || !currentCountry) return;
-          countryNodes.get(currentCountry.id).classList.add("is-revealed");
-          labeledCountryIds.add(currentCountry.id);
-          renderLabels();
+          revealTarget();
+          streak = 0;
+          missed += 1;
+          updateStats();
           completeRound("Here's " + currentCountry.name + ", highlighted on the map.", "revealed");
+        }
+
+        function revealTarget() {
+          markTarget(currentCountry, "is-revealed");
+          if (!continentsQuiz) {
+            labeledCountryIds.add(currentCountry.id);
+            renderLabels();
+          }
         }
 
         function showHint() {
           if (roundComplete || !currentCountry) return;
           const [x, y] = path.centroid(currentCountry);
           const angle = Math.random() * Math.PI * 2;
-          const offset = 24;
+          const core = Math.max(10, Math.sqrt(path.area(currentCountry)) * 0.9);
+          const offset = core * 0.35;
+          const radius = Math.min(HINT_MAX_RADIUS, Math.max(HINT_MIN_RADIUS, core + offset + 12));
+          // Zoom so the circle fills about 60% of the map height (between 1.2x and 4x).
+          const hintScale = Math.min(4, Math.max(1.2, height * 0.6 / (2 * radius)));
+          const hintX = x + Math.cos(angle) * offset;
+          const hintY = y + Math.sin(angle) * offset;
           hintLayer.selectAll("*").remove();
           hintLayer.append("circle")
             .attr("class", "map-hint-circle")
-            .attr("cx", x + Math.cos(angle) * offset)
-            .attr("cy", y + Math.sin(angle) * offset)
-            .attr("r", 82)
+            .attr("cx", hintX)
+            .attr("cy", hintY)
+            .attr("r", radius)
             .attr("aria-hidden", "true");
           hintButton.disabled = true;
           hintButton.textContent = "Hint shown";
           setFeedback("Search inside the circle; it marks a broad region.", "idle");
+          focusOnPoint(hintX, hintY, hintScale);
+          hintZoomActive = true;
+          // On phones the map sits above the quiz card; bring it back into view.
+          const mapBox = svg.node().getBoundingClientRect();
+          if (mapBox.top < 0 || mapBox.bottom > window.innerHeight) {
+            svg.node().scrollIntoView({ behavior: motionDuration(1) ? "smooth" : "auto", block: "center" });
+          }
+        }
+
+        // Pan and zoom so a map point sits in the centre of the view.
+        function focusOnPoint(pointX, pointY, scale) {
+          const transform = d3.zoomIdentity
+            .translate(width / 2 - scale * pointX, height / 2 - scale * pointY)
+            .scale(scale);
+          svg.transition().duration(motionDuration(650)).ease(d3.easeCubicInOut).call(zoom.transform, transform);
+        }
+
+        function motionDuration(ms) {
+          return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ms;
         }
 
         const width = 960;
@@ -2834,8 +4048,10 @@
           .on("zoom", event => {
             if (sceneLayer) sceneLayer.attr("transform", event.transform);
             updateLabelVisibility(event.transform.k);
+            updateMarkers(event.transform.k);
           });
         svg.call(zoom);
+        window.addEventListener("resize", () => updateMarkers(currentZoomScale));
         zoomInButton.addEventListener("click", () => svg.transition().duration(180).call(zoom.scaleBy, 1.5));
         zoomOutButton.addEventListener("click", () => svg.transition().duration(180).call(zoom.scaleBy, 1 / 1.5));
         zoomResetButton.addEventListener("click", () => svg.transition().duration(180).call(zoom.transform, d3.zoomIdentity));
@@ -2847,20 +4063,327 @@
         document.getElementById("timer-reset").addEventListener("click", resetTimer);
         labelsToggle.addEventListener("change", renderLabels);
         loading.hidden = true;
+        // ---- Capitals quiz (multiple choice): "name the capital" or "name the country" ----
+        const capitalCard = {
+          play: document.getElementById("capital-play"),
+          results: document.getElementById("capital-results"),
+          modeLabel: document.getElementById("capital-mode-label"),
+          questionNumber: document.getElementById("capital-question-number"),
+          caption: document.getElementById("capital-caption"),
+          target: document.getElementById("capital-target"),
+          choices: document.getElementById("capital-choices"),
+          feedback: document.getElementById("capital-feedback"),
+          next: document.getElementById("capital-next"),
+          show: document.getElementById("capital-show"),
+          skip: document.getElementById("capital-skip"),
+          scope: document.getElementById("capital-scope")
+        };
+        const capitalQuiz = {
+          key: null,
+          solved: new Set(),
+          revealed: new Set(),
+          current: null,
+          previousId: null,
+          wrong: 0,
+          questionCount: 0,
+          score: 0,
+          streak: 0,
+          bestStreak: 0,
+          skipped: 0,
+          missed: 0,
+          answered: false,
+          finished: false,
+          startBestStreak: 0
+        };
+
+        function shuffleList(items) {
+          const list = items.slice();
+          for (let index = list.length - 1; index > 0; index -= 1) {
+            const other = Math.floor(Math.random() * (index + 1));
+            [list[index], list[other]] = [list[other], list[index]];
+          }
+          return list;
+        }
+
+        function capitalPool() {
+          return countries.filter(country => CAPITALS[country.id]);
+        }
+
+        function capitalAllSolved() {
+          const pool = capitalPool();
+          return pool.length > 0 && pool.every(country => capitalQuiz.solved.has(country.id));
+        }
+
+        function capitalAnswerLabel(country) {
+          return capitalsMode.ask === "capital" ? quizCapital(country.id) : country.name;
+        }
+
+        function capitalFact(country) {
+          const shortName = quizCapital(country.id);
+          const fullName = CAPITALS[country.id];
+          return shortName + " is the capital of " + country.name + "." + (fullName !== shortName ? " Officially: " + fullName + "." : "");
+        }
+
+        function capitalUpdateStats() {
+          document.getElementById("score").textContent = capitalQuiz.score;
+          document.getElementById("streak").textContent = capitalQuiz.bestStreak;
+          document.getElementById("skipped").textContent = capitalQuiz.skipped;
+          const pool = capitalPool();
+          renderProgress("capital-progress", pool.filter(country => capitalQuiz.solved.has(country.id)).length,
+            pool.length, capitalsMode.ask === "capital" ? "capitals" : "countries");
+          renderBestLine(mapBest, capitalQuiz.key);
+        }
+
+        function capitalSetFeedback(message, state) {
+          capitalCard.feedback.textContent = message;
+          capitalCard.feedback.dataset.state = state;
+        }
+
+        function capitalUpdateTryDots() {
+          document.querySelectorAll("#capital-try-dots .try-dot").forEach((dot, index) => {
+            dot.classList.toggle("used", index < capitalQuiz.wrong);
+          });
+        }
+
+        function capitalReset() {
+          Object.assign(capitalQuiz, {
+            solved: new Set(), revealed: new Set(), current: null, previousId: null, wrong: 0, questionCount: 0,
+            score: 0, streak: 0, bestStreak: 0, skipped: 0, missed: 0, answered: false, finished: false
+          });
+          capitalQuiz.startBestStreak = readBest(capitalQuiz.key).bestStreak || 0;
+          capitalCard.results.hidden = true;
+          capitalCard.play.hidden = false;
+        }
+
+        // Called before the map is drawn, so solved countries are coloured correctly.
+        function prepareCapitalRound() {
+          const key = "capitals:" + capitalsMode.ask + ":" + (activeContinent || "world");
+          if (key !== capitalQuiz.key) {
+            capitalQuiz.key = key;
+            capitalReset();
+          }
+          capitalQuiz.current = null;
+        }
+
+        function startCapitalQuiz() {
+          capitalCard.modeLabel.textContent = capitalsMode.ask === "capital" ? "Name the capital" : "Name the country";
+          capitalCard.scope.value = activeContinent ? activeContinent.toLowerCase().replace(/ /g, "-") : "";
+          capitalUpdateStats();
+          if (capitalQuiz.finished) {
+            capitalCard.play.hidden = true;
+            capitalCard.results.hidden = false;
+            capitalCard.questionNumber.textContent = "Complete";
+            return;
+          }
+          capitalNext();
+        }
+
+        // Three wrong answers: prefer the same continent so choices are plausible.
+        function capitalChoices(target) {
+          const candidates = allCountries.filter(country => country.id !== target.id && CAPITALS[country.id]);
+          const ordered = shuffleList(candidates.filter(country => country.continent === target.continent))
+            .concat(shuffleList(candidates.filter(country => country.continent !== target.continent)));
+          const labels = new Set([capitalAnswerLabel(target)]);
+          const picked = [];
+          for (const country of ordered) {
+            if (picked.length === 3) break;
+            const label = capitalAnswerLabel(country);
+            if (labels.has(label)) continue;
+            labels.add(label);
+            picked.push(country);
+          }
+          return shuffleList([target].concat(picked));
+        }
+
+        function capitalFocus(country) {
+          if (capitalsMode.ask === "country") {
+            const point = capitalPoint(country);
+            if (point) focusOnPoint(point[0], point[1], activeContinent ? 1.8 : 2.4);
+            return;
+          }
+          const [x, y] = path.centroid(country);
+          const size = Math.max(10, Math.sqrt(path.area(country)) * 1.6);
+          focusOnPoint(x, y, Math.min(4, Math.max(1.2, height * 0.45 / size)));
+        }
+
+        function capitalNext() {
+          if (capitalAllSolved()) {
+            capitalFinish();
+            return;
+          }
+          clearCountryStyles();
+          svg.selectAll(".country").classed("is-target", false);
+          capitalQuiz.wrong = 0;
+          capitalQuiz.answered = false;
+          capitalUpdateTryDots();
+          const pool = capitalPool();
+          const unsolved = pool.filter(country => !capitalQuiz.solved.has(country.id));
+          const fresh = unsolved.filter(country => country.id !== capitalQuiz.previousId);
+          const options = fresh.length ? fresh : unsolved.length ? unsolved : pool;
+          const target = options[Math.floor(Math.random() * options.length)];
+          capitalQuiz.current = target;
+          capitalQuiz.previousId = target.id;
+          capitalQuiz.questionCount += 1;
+          capitalCard.questionNumber.textContent = "Question " + capitalQuiz.questionCount;
+          const askCapital = capitalsMode.ask === "capital";
+          capitalCard.caption.textContent = askCapital ? "What is the capital of" : "Which country's capital is";
+          capitalCard.target.textContent = askCapital ? target.name : quizCapital(target.id);
+          if (askCapital) setCountryClass(target.id, "is-target");
+          capitalCard.choices.replaceChildren();
+          capitalChoices(target).forEach(choice => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "flag-choice";
+            button.textContent = capitalAnswerLabel(choice);
+            button.dataset.countryId = choice.id;
+            button.addEventListener("click", () => capitalGuess(choice, button));
+            capitalCard.choices.appendChild(button);
+          });
+          capitalCard.next.hidden = true;
+          capitalCard.show.hidden = false;
+          capitalCard.skip.hidden = false;
+          capitalSetFeedback(askCapital ? "Choose the capital city." : "Choose the country.", "idle");
+          renderCapitalDots();
+          renderLabels();
+          capitalFocus(target);
+        }
+
+        function capitalReveal(correct) {
+          const target = capitalQuiz.current;
+          capitalQuiz.answered = true;
+          capitalQuiz.revealed.add(target.id);
+          setCountryClass(target.id, "is-target", false);
+          setCountryClass(target.id, correct ? "is-solved" : "is-revealed");
+          capitalCard.choices.querySelectorAll(".flag-choice").forEach(button => {
+            button.disabled = true;
+            if (button.dataset.countryId === target.id) button.classList.add("is-answer");
+          });
+          renderCapitalDots();
+          renderLabels();
+        }
+
+        function capitalComplete(message, state) {
+          capitalSetFeedback(message, state);
+          capitalCard.next.textContent = capitalAllSolved() ? "See results" : "Next question";
+          capitalCard.next.hidden = false;
+          capitalCard.show.hidden = true;
+          capitalCard.skip.hidden = true;
+          capitalCard.next.focus();
+        }
+
+        function capitalGuess(choice, button) {
+          if (capitalQuiz.answered || button.disabled) return;
+          const target = capitalQuiz.current;
+          if (choice.id === target.id) {
+            capitalQuiz.solved.add(target.id);
+            capitalQuiz.score += 1;
+            capitalQuiz.streak += 1;
+            capitalQuiz.bestStreak = Math.max(capitalQuiz.bestStreak, capitalQuiz.streak);
+            recordStreak(capitalQuiz.key, capitalQuiz.bestStreak);
+            capitalReveal(true);
+            capitalUpdateStats();
+            capitalComplete("Correct! " + capitalFact(target), "right");
+            return;
+          }
+          button.classList.add("is-wrong");
+          button.disabled = true;
+          capitalQuiz.wrong += 1;
+          capitalUpdateTryDots();
+          if (capitalQuiz.wrong >= MAX_WRONG_GUESSES) {
+            capitalQuiz.streak = 0;
+            capitalQuiz.missed += 1;
+            capitalReveal(false);
+            capitalUpdateStats();
+            capitalComplete("The answer: " + capitalFact(target), "revealed");
+          } else {
+            const guessesLeft = MAX_WRONG_GUESSES - capitalQuiz.wrong;
+            capitalSetFeedback("Not quite — " + guessesLeft + (guessesLeft === 1 ? " guess" : " guesses") + " left.", "wrong");
+          }
+        }
+
+        function capitalFinish() {
+          capitalQuiz.finished = true;
+          capitalQuiz.current = null;
+          clearCountryStyles();
+          svg.selectAll(".country").classed("is-target", false);
+          renderCapitalDots();
+          svg.transition().duration(motionDuration(450)).call(zoom.transform, d3.zoomIdentity);
+          const attempted = capitalQuiz.score + capitalQuiz.missed + capitalQuiz.skipped;
+          const accuracy = attempted ? Math.round(capitalQuiz.score / attempted * 100) : 0;
+          const newBests = recordRound(capitalQuiz.key, { accuracy, bestStreak: capitalQuiz.bestStreak, timeMs: 0 }, capitalQuiz.startBestStreak);
+          const total = capitalPool().length;
+          capitalCard.play.hidden = true;
+          capitalCard.questionNumber.textContent = "Complete";
+          renderRoundResults(capitalCard.results, {
+            summary: (capitalsMode.ask === "capital"
+              ? "You named all " + total + " capitals"
+              : "You matched all " + total + " capitals to their countries") + (activeContinent ? " in " + activeContinent : "") + ".",
+            stats: [["Correct", capitalQuiz.score], ["Accuracy", accuracy + "%"], ["Best streak", capitalQuiz.bestStreak], ["Skipped", capitalQuiz.skipped]],
+            newBests,
+            onPlayAgain: () => {
+              capitalReset();
+              renderMap();
+              capitalUpdateStats();
+              capitalNext();
+            }
+          });
+          capitalUpdateStats();
+        }
+
+        capitalCard.next.addEventListener("click", capitalNext);
+        capitalCard.show.addEventListener("click", () => {
+          if (capitalQuiz.answered || !capitalQuiz.current) return;
+          capitalQuiz.streak = 0;
+          capitalQuiz.missed += 1;
+          capitalReveal(false);
+          capitalUpdateStats();
+          capitalComplete("Here's the answer: " + capitalFact(capitalQuiz.current), "revealed");
+        });
+        capitalCard.skip.addEventListener("click", () => {
+          if (capitalQuiz.answered || !capitalQuiz.current) return;
+          const skippedName = capitalsMode.ask === "capital" ? capitalQuiz.current.name : quizCapital(capitalQuiz.current.id);
+          capitalQuiz.skipped += 1;
+          capitalQuiz.streak = 0;
+          capitalUpdateStats();
+          capitalNext();
+          capitalSetFeedback("Skipped " + skippedName + ". It will come back later.", "idle");
+        });
+        capitalCard.scope.addEventListener("change", () => {
+          const base = capitalsMode && capitalsMode.ask === "country" ? "#capital-country-quiz" : "#capital-quiz";
+          window.location.hash = base + (capitalCard.scope.value ? "-" + capitalCard.scope.value : "");
+        });
+
         mapLoaded = true;
         game = {
           pauseTimer,
-          setMode(continent, isLearnMode) {
+          setMode(continent, isLearnMode, capitals) {
             pauseTimer();
             if (correctAdvanceTimeout) {
               window.clearTimeout(correctAdvanceTimeout);
               correctAdvanceTimeout = null;
             }
-            activeContinent = continent;
-            learnMode = setMapPresentation(continent, isLearnMode);
+            capitalsMode = capitals || null;
+            continentsQuiz = !capitalsMode && continent === ALL_CONTINENTS;
+            activeContinent = capitalsMode ? capitalsMode.continent || null : continentsQuiz ? null : continent;
+            learnMode = setMapPresentation(continent, isLearnMode, capitalsMode);
             selectedLearnCountryId = null;
+            hintZoomActive = false;
+            let showFinishedRound = false;
+            const capitalsQuiz = Boolean(capitalsMode && capitalsMode.kind === "quiz");
+            if (capitalsQuiz) prepareCapitalRound();
+            if (!learnMode && !capitalsMode) {
+              const key = currentRoundKey();
+              if (key !== roundKey) {
+                roundKey = key;
+                resetRoundState();
+              } else if (roundFinished) {
+                showFinishedRound = true;
+              }
+            }
             if (renderMap()) {
-              if (learnMode) {
+              if (capitalsQuiz) {
+                startCapitalQuiz();
+              } else if (learnMode) {
                 loadCapitalData().then(() => {
                   if (learnMode && selectedLearnCountryId) {
                     const selectedCountry = countries.find(country => country.id === selectedLearnCountryId);
@@ -2873,13 +4396,19 @@
                     if (selectedCountry) renderLearnCountry(selectedCountry);
                   }
                 });
+              } else if (showFinishedRound) {
+                quizPlay.hidden = true;
+                roundResults.hidden = false;
+                questionNumber.textContent = "Complete";
+                updateStats();
               } else {
+                updateStats();
                 chooseNextCountry();
               }
             }
           }
         };
-        game.setMode(requestedContinent, window.location.hash === "#map-learn");
+        game.setMode(requestedContinent, window.location.hash === "#map-learn", requestedCapitals);
       }
 
       function createWaterMap(worldGeojson) {
@@ -2963,7 +4492,6 @@
             let name = properties.name_en || properties.name;
             if (!name) return;
             if (mode === "rivers" && /\bcanal\b/i.test(name)) return;
-            if (mode === "lakes" && !/^Lake\b/i.test(name)) name = "Lake " + name;
             const key = name.toLocaleLowerCase();
             if (!groups.has(key)) groups.set(key, { name, geometries: [] });
             groups.get(key).geometries.push(feature.geometry);
@@ -3092,6 +4620,99 @@
       });
       window.addEventListener("hashchange", route);
       route();
+    })();
+  </script>
+  <dialog class="feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-title">
+    <form class="feedback-form" id="feedback-form" novalidate>
+      <div class="feedback-head">
+        <div>
+          <h2 id="feedback-title">Send feedback</h2>
+          <p>Spotted a mistake or have an idea? Every message is read.</p>
+        </div>
+        <button type="button" class="feedback-close" id="feedback-close" aria-label="Close">×</button>
+      </div>
+      <label class="feedback-field">Type
+        <select name="type" id="feedback-type">
+          <option>Suggestion</option>
+          <option>Report a mistake</option>
+          <option>Bug or problem</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label class="feedback-field">Message
+        <textarea name="message" id="feedback-message" maxlength="4000" required placeholder="Tell us what you noticed or what you'd like to see…"></textarea>
+      </label>
+      <label class="feedback-field">Your email <span class="feedback-optional">(optional, only if you'd like a reply)</span>
+        <input type="email" name="email" id="feedback-email" autocomplete="email" maxlength="200">
+      </label>
+      <div class="feedback-trap" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" id="feedback-botcheck" tabindex="-1"></label></div>
+      <div class="feedback-actions">
+        <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
+        <button type="submit" class="feedback-send" id="feedback-send">Send</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      const WEB3FORMS_KEY = "a2f22dda-695c-412a-ba8c-bddcb952278f";
+      const dialog = document.getElementById("feedback-dialog");
+      const form = document.getElementById("feedback-form");
+      const message = document.getElementById("feedback-message");
+      const email = document.getElementById("feedback-email");
+      const status = document.getElementById("feedback-status");
+      const send = document.getElementById("feedback-send");
+      if (!dialog || typeof dialog.showModal !== "function") {
+        document.querySelectorAll(".feedback-open").forEach((b) => { b.hidden = true; });
+        return;
+      }
+      const setStatus = (text, kind) => {
+        status.textContent = text;
+        status.className = "feedback-status" + (kind ? " is-" + kind : "");
+      };
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".feedback-open")) return;
+        if (status.classList.contains("is-ok")) { form.reset(); setStatus(""); }
+        send.disabled = false;
+        dialog.showModal();
+        message.focus();
+      });
+      document.getElementById("feedback-close").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const text = message.value.trim();
+        if (!text) { setStatus("Please write a message first.", "error"); message.focus(); return; }
+        if (email.value && !email.checkValidity()) { setStatus("That email doesn't look right.", "error"); email.focus(); return; }
+        const type = document.getElementById("feedback-type").value;
+        const payload = {
+          access_key: WEB3FORMS_KEY,
+          subject: "GeoStudyHub feedback: " + type,
+          from_name: "GeoStudyHub",
+          type,
+          message: text,
+          page: location.hash || "#home",
+          botcheck: document.getElementById("feedback-botcheck").checked
+        };
+        if (email.value) { payload.email = email.value.trim(); payload.replyto = email.value.trim(); }
+        send.disabled = true;
+        setStatus("Sending…");
+        try {
+          const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || result.success === false) throw new Error(result.message || "Send failed");
+          setStatus("Thanks, message sent!", "ok");
+          form.reset();
+          setTimeout(() => { if (dialog.open && status.classList.contains("is-ok")) dialog.close(); }, 1800);
+        } catch (error) {
+          send.disabled = false;
+          setStatus(navigator.onLine === false ? "You seem to be offline. Please try again." : "Sorry, that didn't send. Please try again in a moment.", "error");
+        }
+      });
     })();
   </script>
 </body>

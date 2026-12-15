@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy &amp; Cookies – GeoStudyHub</title>
+  <meta name="description" content="How GeoStudyHub handles your data: no accounts, no ads, cookie-free visit counts, optional Google Analytics, and how to change your choice.">
+  <link rel="canonical" href="https://geostudyhub.com/privacy.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --paper: #eef3f4; --surface: #fff; --ink: #1d3442; --muted: #5f727c; --line: #dce6e8; --accent: #397c91; --accent-dark: #285d70; }
+    :root[data-theme="dark"] { color-scheme: dark; --paper: #10191f; --surface: #1b2a32; --ink: #e4edf0; --muted: #a4b4ba; --line: #354850; --accent: #5799a3; --accent-dark: #a6d0d9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    .page { width: min(760px, 100%); margin: 0 auto; padding: 28px 22px 60px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; text-decoration: none; }
+    .brand::before { content: "←"; color: var(--accent); }
+    h1 { margin: 26px 0 4px; font-family: Manrope, sans-serif; font-size: 34px; letter-spacing: -1px; line-height: 1.2; }
+    .updated { margin: 0 0 24px; color: var(--muted); font-size: 13px; }
+    .card { margin-bottom: 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    h2 { margin: 0 0 8px; font-family: Manrope, sans-serif; font-size: 18px; letter-spacing: -.3px; }
+    p, li { color: var(--muted); font-size: 15px; }
+    p { margin: 0 0 10px; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 0; padding-left: 20px; }
+    li + li { margin-top: 6px; }
+    strong { color: var(--ink); }
+    a { color: var(--accent-dark); font-weight: 600; }
+    .choice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+    .choice button { min-height: 38px; padding: 0 16px; border-radius: 9px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; }
+    #analytics-on { border: 0; background: var(--accent); color: #fff; }
+    #analytics-off { border: 1px solid var(--line); background: transparent; color: var(--muted); }
+    #analytics-status { width: 100%; margin: 4px 0 0; font-size: 13px; }
+  </style>
+  <script>
+    try {
+      const saved = localStorage.getItem("geostudyhub-theme");
+      const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.dataset.theme = "dark";
+    } catch (error) { /* storage blocked */ }
+  </script>
+</head>
+<body>
+  <main class="page">
+    <a class="brand" href="/">GeoStudyHub</a>
+    <h1>Privacy &amp; cookies</h1>
+    <p class="updated">Last updated: December 15, 2026</p>
+
+    <section class="card">
+      <h2>The short version</h2>
+      <ul>
+        <li>No accounts and no sign-up.</li>
+        <li>The site is free. To help keep it that way, it may show ads from Google (see "Advertising" below).</li>
+        <li>We never sell or share your information.</li>
+        <li>We count visits so we know which quizzes people use and what to improve.</li>
+        <li>You can turn off Google Analytics at any time (see below).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Visit counts</h2>
+      <p><strong>Cloudflare Web Analytics</strong> counts visits without cookies and without tracking you as an individual. It sees things like the page visited, the country, and the type of device.</p>
+      <p><strong>Google Analytics</strong> uses cookies to show us which parts of the site (World map, Capitals, Flags…) are used most. We have turned off Google's advertising features and its cross-device tracking ("Google signals"). Visitors in Europe and the UK are asked before it is switched on.</p>
+    </section>
+
+    <section class="card" id="choice">
+      <h2>Your Google Analytics choice</h2>
+      <p>This choice is saved in your browser.</p>
+      <div class="choice">
+        <button type="button" id="analytics-on">Allow Google Analytics</button>
+        <button type="button" id="analytics-off">Turn it off</button>
+        <p id="analytics-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="card" id="advertising">
+      <h2>Advertising</h2>
+      <p>GeoStudyHub may show ads served by <strong>Google AdSense</strong>. When it does:</p>
+      <ul>
+        <li>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</li>
+        <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.</li>
+        <li>You can opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>.</li>
+        <li>Visitors in the European Economic Area, the UK and Switzerland are asked for consent before personalized ads or advertising cookies are used.</li>
+        <li>Learn more in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites that use its services</a>.</li>
+      </ul>
+      <p>Third parties, including Google, may place and read cookies on your browser, or use web beacons and IP addresses, to collect information as a result of ad serving on this site.</p>
+    </section>
+
+    <section class="card">
+      <h2>Saved in your browser</h2>
+      <p>Your personal best scores, light/dark mode setting, and analytics choice are stored in your own browser (local storage). They never leave your device, and clearing your browser data removes them.</p>
+    </section>
+
+    <section class="card">
+      <h2>The feedback form</h2>
+      <p>If you send feedback, your message (and your email address, only if you choose to give one) is delivered to us by email through <a href="https://web3forms.com/privacy" rel="noopener">Web3Forms</a>. We only use it to read and reply to your message.</p>
+    </section>
+
+    <section class="card">
+      <h2>Other services the site loads</h2>
+      <p>To work, the site loads fonts from Google Fonts, flag images from flagcdn.com, and the D3 mapping library from jsDelivr. Like any website, these services receive your IP address when your browser fetches files from them. The site is hosted on GitHub Pages.</p>
+    </section>
+
+    <section class="card">
+      <h2>Children</h2>
+      <p>GeoStudyHub is a study tool for all ages. We do not ask for names, accounts, or any personal details. We do not knowingly collect personal information from children under 13, and any ads shown are not personalized for children.</p>
+    </section>
+
+    <section class="card">
+      <h2>Questions</h2>
+      <p>Use the <a href="/">Send feedback</a> link at the bottom of any page and we will get back to you.</p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const KEY = "geostudyhub-analytics";
+      const status = document.getElementById("analytics-status");
+      function show() {
+        let choice = null;
+        try { choice = localStorage.getItem(KEY); } catch (error) { /* storage blocked */ }
+        status.textContent = choice === "granted" ? "Google Analytics is allowed."
+          : choice === "denied" ? "Google Analytics is turned off."
+          : "You haven't made a choice yet. Outside Europe and the UK, Google Analytics is on unless you turn it off.";
+      }
+      function clearGaCookies() {
+        document.cookie.split(";").map(part => part.trim().split("=")[0])
+          .filter(name => name === "_ga" || name.indexOf("_ga_") === 0 || name === "_gid")
+          .forEach(name => {
+            [location.hostname, "." + location.hostname.replace(/^www\./, "")].forEach(domain => {
+              document.cookie = name + "=; Max-Age=0; path=/; domain=" + domain;
+            });
+            document.cookie = name + "=; Max-Age=0; path=/";
+          });
+      }
+      document.getElementById("analytics-on").addEventListener("click", () => {
+        try { localStorage.setItem(KEY, "granted"); } catch (error) { /* storage blocked */ }
+        show();
+      });
+      document.getElementById("analytics-off").addEventListener("click", () => {
+        try { localStorage.setItem(KEY, "denied"); } catch (error) { /* storage blocked */ }
+        clearGaCookies();
+        show();
+      });
+      show();
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "89ffa6744c7741859c9367a3fbdc4aef"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

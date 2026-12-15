@@ -263,7 +263,7 @@
 
     .study-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
     }
 
@@ -1470,8 +1470,158 @@
     :root[data-theme="dark"] .feedback-status.is-ok { color: #a6d0d9; }
     .feedback-send { min-height: 40px; padding: 0 18px; border: 0; border-radius: 9px; background: var(--game-green); color: #fff; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; }
     .feedback-send:disabled { opacity: .6; cursor: default; }
+    .privacy-link { color: var(--muted); font-weight: 600; text-decoration: none; }
+    .privacy-link:hover { text-decoration: underline; }
+    .consent-banner { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: grid; gap: 12px; width: min(380px, calc(100% - 32px)); padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 18px 50px rgb(0 0 0 / 18%); font-size: 13px; line-height: 1.5; }
+    .consent-banner p { margin: 0; color: var(--muted); }
+    .consent-banner strong { color: var(--ink); }
+    .consent-banner a { color: var(--game-green-dark); font-weight: 700; }
+    :root[data-theme="dark"] .consent-banner a { color: #a6d0d9; }
+    .consent-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .consent-actions button { min-height: 36px; padding: 0 14px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; }
+    .consent-decline { border: 1px solid var(--line); background: transparent; color: var(--muted); }
+    .consent-accept { border: 0; background: var(--game-green); color: #fff; }
+    .explore-links { margin: 22px 0 0; padding: 20px 22px; border: 1px solid rgb(35 63 72 / 7%); border-radius: 17px; background: var(--surface); }
+    .explore-links h2 { margin: 0 0 10px; font-size: 16px; letter-spacing: -.3px; }
+    .explore-links ul { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
+    .explore-links a { color: var(--game-green-dark); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .explore-links a:hover { text-decoration: underline; }
+    :root[data-theme="dark"] .explore-links { border-color: var(--line); }
+    :root[data-theme="dark"] .explore-links a { color: #a6d0d9; }
+
+    /* ---------- US States ---------- */
+    .states-mode-grid { max-width: 860px; }
+    .states-mode-grid .map-mode-card { min-height: 230px; }
+    .states-card { padding: 18px 20px; }
+    .states-prompt { min-height: 110px; padding: 18px 14px; }
+    .states-prompt strong { font-size: clamp(22px, 3vw, 28px); }
+    .states-choices { margin-top: 12px; grid-template-columns: 1fr 1fr; }
+    .states-choices .quick-choice { min-height: 44px; font-size: 13px; }
+    .states-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 0; }
+    .states-details div { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+    .states-details dt { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+    .states-details dd { margin: 2px 0 0; color: var(--ink); font-size: 14px; font-weight: 700; }
+    .states-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+    .states-actions .show-me-button, .states-actions .skip-button, .states-actions .next-button { min-height: 40px; }
+    .states-tries { margin-right: auto; color: var(--game-green); font-size: 12px; letter-spacing: 3px; }
+    .states-results { padding: 8px 0 4px; text-align: center; }
+    .states-view .how-to { margin-top: 12px; }
+    .state-hit { fill: var(--game-green); fill-opacity: .55; stroke: #fff; stroke-width: 1px; vector-effect: non-scaling-stroke; cursor: pointer; }
+    .state-label { font-size: 11px; }
+    @media (max-width: 1000px) { .study-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* ---------- Quick quiz & daily challenge ---------- */
+    .quick-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 0 0 30px; padding: 22px 26px; border: 1px solid rgb(35 63 72 / 7%); border-radius: 17px; background: linear-gradient(120deg, #fff 0%, #f3f8f6 100%); box-shadow: var(--shadow); }
+    .quick-banner .eyebrow { margin-bottom: 6px; }
+    .quick-banner h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.6px; }
+    .quick-banner p:not(.eyebrow) { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .quick-banner-actions { display: flex; flex: none; flex-wrap: wrap; gap: 10px; }
+    .quick-banner-actions .map-mode-action { margin-top: 0; }
+    .quick-secondary { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 0 17px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--game-green-dark); cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; text-decoration: none; }
+    .quick-secondary:hover { background: var(--blue-soft); }
+    .quick-menu { max-width: 1080px; margin: 0 auto; }
+    .daily-card { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 24px 27px; border: 1px solid #ecd9b5; border-radius: 17px; background: linear-gradient(120deg, #fffaf0 0%, #fff 70%); box-shadow: var(--shadow); }
+    .daily-card h2 { margin: 0 0 6px; color: var(--ink); font-size: 24px; letter-spacing: -.7px; }
+    .daily-card p:not(.map-mode-kicker) { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .daily-card-side { display: grid; flex: none; justify-items: center; gap: 8px; }
+    .daily-card-side .map-mode-action { margin-top: 0; }
+    .daily-streak { margin: 0; color: #a76c22; font-size: 12px; font-weight: 700; }
+    .quick-topics { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 22px 0 0; color: var(--ink); font-size: 13px; font-weight: 600; }
+    .quick-topics-label { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+    .quick-topics label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .quick-topics input { width: 16px; height: 16px; accent-color: var(--game-green); }
+    .quick-level-grid { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
+    .quick-level-grid .map-mode-card { min-height: 230px; }
+    .quick-best { margin: -10px 0 16px !important; color: var(--muted); font-size: 11px !important; line-height: 1.5 !important; }
+    .quick-best strong { color: var(--ink); }
+    .quick-play, .quick-results { max-width: 720px; margin: 0 auto; }
+    .quick-card { padding: 22px 24px; border: 1px solid rgb(35 63 72 / 7%); border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); }
+    .quick-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+    .quick-loading { display: flex; min-height: 220px; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 13px; }
+    .quick-retry { padding: 0; border: 0; background: none; color: var(--game-green-dark); cursor: pointer; font: inherit; font-weight: 700; text-decoration: underline; }
+    .quick-stage { display: grid; min-height: 150px; place-items: center; overflow: hidden; border-radius: 12px; background: var(--paper); }
+    .quick-stage.is-flag { padding: 18px; }
+    .quick-stage.is-flag img { display: block; max-width: min(300px, 100%); max-height: 190px; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgb(0 0 0 / 10%); }
+    .quick-stage.is-text { gap: 4px; padding: 26px 16px; text-align: center; }
+    .quick-stage-caption { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .quick-stage.is-text strong { color: var(--ink); font-family: Manrope, sans-serif; font-size: clamp(26px, 5vw, 36px); letter-spacing: -1px; line-height: 1.15; }
+    .quick-stage.is-map { padding: 0; }
+    .quick-map { display: block; width: 100%; height: auto; }
+    .quick-map-water { fill: #cfe5ec; }
+    .quick-map-land { fill: #eef2ef; stroke: #fff; stroke-width: .5px; }
+    .quick-map-target { fill: #e8a33d; stroke: #a8691a; stroke-width: 1px; }
+    .quick-map-river { fill: none; stroke: #e0861d; stroke-width: 3.2px; stroke-linecap: round; stroke-linejoin: round; }
+    .quick-map-ocean { stroke: none; }
+    .quick-map-ring { fill: none; stroke: #a8691a; stroke-width: 2px; stroke-dasharray: 4 3; }
+    :root[data-theme="dark"] .quick-map-water { fill: #17323c; }
+    :root[data-theme="dark"] .quick-map-land { fill: #2f4148; stroke: #1b2a32; }
+    :root[data-theme="dark"] .quick-map-target { fill: #f0b34a; stroke: #f6d08a; }
+    :root[data-theme="dark"] .quick-map-river { fill: none; stroke: #f0b34a; }
+    :root[data-theme="dark"] .quick-map-ring { stroke: #f6d08a; }
+    .quick-question { margin: 16px 0 12px; color: var(--ink); font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -.4px; line-height: 1.35; }
+    .quick-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .quick-choice { position: relative; display: flex; min-height: 50px; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; text-align: left; transition: background .15s ease, border-color .15s ease; }
+    .quick-choice:hover:not(:disabled) { border-color: #aacbd0; background: var(--blue-soft); }
+    .quick-choice:focus-visible { outline: 3px solid #9dcbd0; outline-offset: 2px; }
+    .quick-choice:disabled { cursor: default; }
+    .quick-key { display: grid; width: 22px; height: 22px; flex: none; place-items: center; border-radius: 6px; background: var(--paper); color: var(--muted); font-size: 11px; font-weight: 700; }
+    .quick-choice.is-correct { border-color: #7fc2b3; background: #e6f4ef; color: #1f5a4e; }
+    .quick-choice.is-wrong { border-color: #e6b7ae; background: #fcf1ef; color: #a44f40; }
+    :root[data-theme="dark"] .quick-choice.is-correct { border-color: #4f9a8c; background: #1d3a35; color: #bfe6dc; }
+    :root[data-theme="dark"] .quick-choice.is-wrong { border-color: #8a4a40; background: #3a2421; color: #f3b9ad; }
+    .quick-choices.is-flags .quick-choice { flex-direction: column; justify-content: center; min-height: 120px; padding: 12px; }
+    .quick-choices.is-flags .quick-key { position: absolute; top: 8px; left: 8px; }
+    .quick-choices.is-flags img { display: block; max-width: 100%; max-height: 90px; border: 1px solid var(--line); border-radius: 4px; }
+    .quick-flag-name { font-size: 12px; font-weight: 700; text-align: center; }
+    .quick-feedback { min-height: 40px; margin: 14px 0 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .quick-feedback[data-state="right"] { color: var(--game-green-dark); }
+    .quick-feedback[data-state="wrong"] { color: #b55e4d; }
+    :root[data-theme="dark"] .quick-feedback[data-state="right"] { color: #a6d0d9; }
+    :root[data-theme="dark"] .quick-feedback[data-state="wrong"] { color: #f09a8a; }
+    .quick-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 42px; }
+    .quick-actions .next-button { min-height: 42px; }
+    .quick-dots { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+    .quick-dot { width: 11px; height: 11px; border-radius: 3px; background: var(--line); }
+    .quick-dot.is-right { background: #55a6a0; }
+    .quick-dot.is-wrong { background: #e39282; }
+    .quick-results .quick-card { text-align: center; }
+    .quick-results-text { margin: 0 auto 8px; max-width: 520px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .quick-emoji { margin: 0 0 6px; font-size: 22px; letter-spacing: 2px; }
+    .quick-results .best-line { border-top: 0; padding-top: 0; }
+    .quick-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+    .quick-result-actions .map-mode-action { margin-top: 0; border: 0; cursor: pointer; font-family: inherit; }
+    .quick-share-status { min-height: 20px; margin: 10px 0 0; color: var(--game-green-dark); font-size: 12px; font-weight: 700; }
+    .quick-review-title { margin: 14px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .8px; text-align: left; text-transform: uppercase; }
+    .quick-review { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; text-align: left; }
+    .quick-review li { display: flex; align-items: baseline; gap: 9px; color: var(--ink); font-size: 13px; line-height: 1.45; }
+    .quick-review-mark { flex: none; width: 16px; font-weight: 800; }
+    .quick-review .is-right .quick-review-mark { color: #3f9188; }
+    .quick-review .is-wrong .quick-review-mark { color: #c0614f; }
+    :root[data-theme="dark"] .quick-banner { border-color: var(--line); background: linear-gradient(120deg, #1b2a32 0%, #1f3038 100%); }
+    :root[data-theme="dark"] .daily-card { border-color: #5a4a2c; background: linear-gradient(120deg, #2a2a22 0%, #1b2a32 70%); }
+    :root[data-theme="dark"] .daily-streak { color: #f0c77e; }
+    :root[data-theme="dark"] .quick-card { border-color: var(--line); }
+    @media (max-width: 1000px) {
+      .quick-level-grid { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
+      .quick-level-grid .map-mode-card { min-height: 0; }
+    }
+    @media (max-width: 700px) {
+      .quick-banner, .daily-card { flex-direction: column; align-items: flex-start; }
+      .daily-card-side { justify-items: start; }
+    }
+    @media (max-width: 520px) {
+      .quick-card { padding: 16px; }
+      .quick-choices { grid-template-columns: 1fr; }
+      .quick-choices.is-flags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quick-choices.is-flags .quick-choice { min-height: 96px; }
+      .quick-question { font-size: 16px; }
+      .quick-banner { padding: 18px; }
+    }
   </style>
   <script>
+    // Each section also has its own page (e.g. /flag-quiz/). Those pages set data-route on <html>
+    // so they open on their section; a #hash in the address always wins.
+    window.GSH_ROUTE = () => window.location.hash || document.documentElement.getAttribute("data-route") || "";
     (() => {
       if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
         document.documentElement.dataset.theme = "dark";
@@ -1493,7 +1643,7 @@
   </noscript>
   <div class="shell" id="home-view">
     <header class="topbar">
-      <a class="brand" href="#home" aria-label="GeoStudyHub home">
+      <a class="brand" href="/" aria-label="GeoStudyHub home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"></path></svg>
         </span>
@@ -1517,6 +1667,18 @@
         <p class="eyebrow">Free geography quizzes &amp; games</p>
         <h1 id="page-title">Where would you like to explore?</h1>
         <p class="hero-copy">Learn the countries of the world on an interactive map, test yourself on flags, and explore oceans, seas, lakes, and rivers. Free to play, no sign-up needed.</p>
+      </section>
+
+      <section class="quick-banner" aria-labelledby="quick-banner-title">
+        <div>
+          <p class="eyebrow">New · Daily challenge</p>
+          <h2 id="quick-banner-title">10 questions: flags, capitals &amp; water</h2>
+          <p>Take today's challenge (the same for everyone) or a quick quiz at Easy, Medium, or Hard.</p>
+        </div>
+        <div class="quick-banner-actions">
+          <a class="map-mode-action" href="#daily">Today's challenge</a>
+          <a class="quick-secondary" href="#quick">Quick quiz</a>
+        </div>
       </section>
 
       <section aria-labelledby="study-heading">
@@ -1587,6 +1749,24 @@
           <article class="study-card">
             <div class="card-top">
               <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 7 6l4 1.5 3-1 3 1.2 4-.7v9l-3 1.5-4-.8-3 1.3-4-1.2L3 18z"></path><path d="M11 7.5v10.3M17 7.7v9.6"></path></svg>
+              </span>
+              <div>
+                <h2 class="card-title">United States</h2>
+                <p class="card-description">All 50 states and their capitals.</p>
+              </div>
+            </div>
+            <p class="subsection-label">Study the states</p>
+            <ul class="subsection-list">
+              <li><a class="available" href="#us-states-learn">Learn</a></li>
+              <li><a class="available" href="#us-states-quiz">States quiz</a></li>
+              <li><a class="available" href="#us-capitals-quiz">State capitals</a></li>
+            </ul>
+          </article>
+
+          <article class="study-card">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"></path><path d="M4 9h16M9 9v10m6-10v10"></path></svg>
               </span>
               <div>
@@ -1611,18 +1791,44 @@
           <li><strong>Continent quizzes:</strong> practice one region at a time (Africa, Asia, Europe, North America, South America, or Oceania), or find all seven continents, Antarctica included.</li>
           <li><strong>Capitals:</strong> learn every country's capital city on the map, then quiz yourself both ways: name the capital, or name the country.</li>
           <li><strong>Flag quiz:</strong> identify the flags of every country, or narrow it down by continent.</li>
+          <li><strong>Quick quiz &amp; daily challenge:</strong> 10 mixed questions on flags, capitals, and bodies of water at Easy, Medium, or Hard, plus a new shared challenge every day.</li>
+          <li><strong>United States:</strong> learn all 50 states and their capitals on the map, then quiz yourself by region or the whole country.</li>
           <li><strong>Bodies of water:</strong> explore the five oceans, plus the world's major seas, lakes, and rivers.</li>
         </ul>
       </section>
 
-      <p class="footer">One world, plenty to discover.<br><button type="button" class="feedback-open">Send feedback</button></p>
+      <nav class="explore-links" aria-labelledby="explore-heading">
+        <h2 id="explore-heading">Popular quizzes</h2>
+        <ul>
+          <li><a href="/world-map-quiz/">World map quiz</a></li>
+          <li><a href="/world-capitals-quiz/">World capitals quiz</a></li>
+          <li><a href="/flag-quiz/">Flag quiz</a></li>
+          <li><a href="/continents-quiz/">Continents quiz</a></li>
+          <li><a href="/africa-map-quiz/">Africa map quiz</a></li>
+          <li><a href="/asia-map-quiz/">Asia map quiz</a></li>
+          <li><a href="/europe-map-quiz/">Europe map quiz</a></li>
+          <li><a href="/north-america-map-quiz/">North America map quiz</a></li>
+          <li><a href="/south-america-map-quiz/">South America map quiz</a></li>
+          <li><a href="/oceania-map-quiz/">Oceania map quiz</a></li>
+          <li><a href="/us-states-quiz/">US states quiz</a></li>
+          <li><a href="/us-state-capitals-quiz/">US state capitals quiz</a></li>
+          <li><a href="/oceans-map/">Oceans map</a></li>
+          <li><a href="/seas-map/">Seas map</a></li>
+          <li><a href="/lakes-map/">Lakes map</a></li>
+          <li><a href="/rivers-map/">Rivers map</a></li>
+          <li><a href="/geography-quiz/">Geography quiz (easy to hard)</a></li>
+          <li><a href="/daily-geography-challenge/">Daily geography challenge</a></li>
+        </ul>
+      </nav>
+
+      <p class="footer">One world, plenty to discover.<br><button type="button" class="feedback-open">Send feedback</button> <span class="footer-sep" aria-hidden="true">·</span> <a class="privacy-link" href="/about.html">About</a> <span class="footer-sep" aria-hidden="true">·</span> <a class="privacy-link" href="/privacy.html">Privacy</a></p>
     </main>
   </div>
 
   <div class="game-view map-mode-view" id="map-mode-view" hidden>
     <div class="page-shell">
       <header class="topbar">
-        <a class="brand" href="#home" aria-label="Back to GeoStudyHub menu">
+        <a class="brand" href="/" aria-label="Back to GeoStudyHub menu">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"></path></svg>
           </span>
@@ -1669,7 +1875,7 @@
           </article>
         </section>
 
-        <p class="footer-note"><a class="back-home" href="#home">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button></p>
+        <p class="footer-note"><a class="back-home" href="/">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button> <span class="footer-sep" aria-hidden="true">·</span> <a class="privacy-link" href="/privacy.html">Privacy</a></p>
       </main>
     </div>
   </div>
@@ -1677,7 +1883,7 @@
   <div class="game-view map-mode-view" id="capitals-mode-view" hidden>
     <div class="page-shell">
       <header class="topbar">
-        <a class="brand" href="#home" aria-label="Back to GeoStudyHub menu">
+        <a class="brand" href="/" aria-label="Back to GeoStudyHub menu">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"></path></svg>
           </span>
@@ -1734,7 +1940,7 @@
           </article>
         </section>
 
-        <p class="footer-note"><a class="back-home" href="#home">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button></p>
+        <p class="footer-note"><a class="back-home" href="/">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button> <span class="footer-sep" aria-hidden="true">·</span> <a class="privacy-link" href="/privacy.html">Privacy</a></p>
       </main>
     </div>
   </div>
@@ -1742,7 +1948,7 @@
   <div class="game-view" id="map-game" hidden>
     <div class="page-shell">
       <header class="topbar">
-        <a class="brand" href="#home" aria-label="Back to GeoStudyHub menu">
+        <a class="brand" href="/" aria-label="Back to GeoStudyHub menu">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"></path></svg>
           </span>
@@ -1925,7 +2131,7 @@
             </div>
           </aside>
         </section>
-        <p class="footer-note"><a class="back-home" href="#home">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button></p>
+        <p class="footer-note"><a class="back-home" href="/">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button> <span class="footer-sep" aria-hidden="true">·</span> <a class="privacy-link" href="/privacy.html">Privacy</a></p>
       </main>
     </div>
   </div>
@@ -1933,7 +2139,7 @@
   <div class="flags-view" id="flags-view" hidden>
     <div class="page-shell">
       <header class="topbar">
-        <a class="brand" href="#home" aria-label="Back to GeoStudyHub menu">
+        <a class="brand" href="/" aria-label="Back to GeoStudyHub menu">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"></path></svg>
           </span>
@@ -2054,7 +2260,7 @@
           </aside>
         </div>
 
-        <p class="flags-footer"><a class="back-home" href="#home">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button></p>
+        <p class="flags-footer"><a class="back-home" href="/">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button> <span class="footer-sep" aria-hidden="true">·</span> <a class="privacy-link" href="/privacy.html">Privacy</a></p>
       </main>
     </div>
   </div>
@@ -2062,7 +2268,7 @@
   <div class="water-view" id="water-view" hidden>
     <div class="page-shell">
       <header class="topbar">
-        <a class="brand" href="#home" aria-label="Back to GeoStudyHub menu">
+        <a class="brand" href="/" aria-label="Back to GeoStudyHub menu">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"></path></svg>
           </span>
@@ -2151,7 +2357,261 @@
           </aside>
         </div>
 
-        <p class="water-footer"><a class="back-home" href="#home">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button></p>
+        <p class="water-footer"><a class="back-home" href="/">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button> <span class="footer-sep" aria-hidden="true">·</span> <a class="privacy-link" href="/privacy.html">Privacy</a></p>
+      </main>
+    </div>
+  </div>
+
+  <div class="game-view states-view" id="states-view" hidden>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Back to GeoStudyHub menu">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"></path></svg>
+          </span>
+          GeoStudyHub
+        </a>
+        <div class="topbar-tools">
+          <div class="topbar-note"><span class="online-dot" aria-hidden="true"></span>United States</div>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+            <span class="theme-label">Dark mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="states-title">
+          <div>
+            <h1 id="states-title">United States</h1>
+            <p class="intro-copy" id="states-description">Learn all 50 states and their capitals, then quiz yourself.</p>
+          </div>
+        </section>
+
+        <section class="map-mode-grid states-mode-grid" id="states-menu" aria-label="Choose a US States mode">
+          <article class="map-mode-card">
+            <p class="map-mode-kicker">Explore and learn</p>
+            <h2>Learn the states</h2>
+            <p>Click any state to see its name, capital, and largest city.</p>
+            <a class="map-mode-action" href="#us-states-learn">Start learning</a>
+          </article>
+          <article class="map-mode-card">
+            <p class="map-mode-kicker">Quiz · Map</p>
+            <h2>Find the state</h2>
+            <p>We name a state. Find it on the map, with up to 3 guesses.</p>
+            <p class="quick-best" data-states-best="us:find:all" hidden></p>
+            <a class="map-mode-action" href="#us-states-quiz">Start quiz</a>
+          </article>
+          <article class="map-mode-card">
+            <p class="map-mode-kicker">Quiz · State → capital</p>
+            <h2>Name the capital</h2>
+            <p>A state is highlighted. Pick its capital from four choices.</p>
+            <p class="quick-best" data-states-best="us:capital:all" hidden></p>
+            <a class="map-mode-action" href="#us-capitals-quiz">Start quiz</a>
+          </article>
+          <article class="map-mode-card">
+            <p class="map-mode-kicker">Quiz · Capital → state</p>
+            <h2>Whose capital is it?</h2>
+            <p>We name a capital city. Click the state it belongs to.</p>
+            <p class="quick-best" data-states-best="us:capfind:all" hidden></p>
+            <a class="map-mode-action" href="#us-capitals-find">Start quiz</a>
+          </article>
+        </section>
+
+        <section class="game-layout states-layout" id="states-play" aria-label="US States map" hidden>
+          <div class="map-card">
+            <div class="map-toolbar">
+              <div class="map-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 8.5 4l7 2.5L21 4v13.5L15.5 20l-7-2.5L3 20V6.5Z"></path><path d="M8.5 4v13.5M15.5 6.5V20"></path></svg>
+                <span id="states-map-title">United States map</span>
+              </div>
+              <div class="zoom-controls">
+                <button class="zoom-button" id="states-zoom-out" type="button" aria-label="Zoom out">−</button>
+                <button class="zoom-button" id="states-zoom-in" type="button" aria-label="Zoom in">+</button>
+                <button class="zoom-button reset-zoom" id="states-zoom-reset" type="button">Reset</button>
+              </div>
+            </div>
+            <div class="map-stage">
+              <svg id="states-map" role="img" aria-label="Map of the United States"></svg>
+              <div class="map-loading" id="states-loading" role="status"><span class="spinner" aria-hidden="true"></span><span>Getting the map ready…</span></div>
+            </div>
+          </div>
+
+          <div class="side-column">
+            <div class="quick-card states-card">
+              <div class="quick-head">
+                <span id="states-mode-label">Learn</span>
+                <span id="states-count"></span>
+              </div>
+              <div class="round-progress" id="states-progress">
+                <div class="round-progress-track"><span class="round-progress-fill" id="states-progress-fill"></span></div>
+                <span class="round-progress-text" id="states-progress-text"></span>
+              </div>
+              <label class="capital-scope">Region
+                <select id="states-region">
+                  <option value="all">All 50 states</option>
+                  <option value="northeast">Northeast</option>
+                  <option value="midwest">Midwest</option>
+                  <option value="south">South</option>
+                  <option value="west">West</option>
+                </select>
+              </label>
+              <div id="states-play-area">
+                <div class="quick-stage is-text states-prompt">
+                  <span class="quick-stage-caption" id="states-caption">Choose a state</span>
+                  <strong id="states-target">Click the map</strong>
+                </div>
+                <dl class="states-details" id="states-details" hidden>
+                  <div><dt>Capital</dt><dd id="states-detail-capital"></dd></div>
+                  <div><dt>Largest city</dt><dd id="states-detail-city"></dd></div>
+                  <div><dt>Abbreviation</dt><dd id="states-detail-postal"></dd></div>
+                  <div><dt>Region</dt><dd id="states-detail-region"></dd></div>
+                </dl>
+                <div class="quick-choices states-choices" id="states-choices"></div>
+                <p class="quick-feedback" id="states-feedback" role="status" aria-live="polite"></p>
+                <div class="states-actions" id="states-actions">
+                  <span class="states-tries" id="states-tries" aria-label="Guesses used"></span>
+                  <button class="show-me-button" id="states-show" type="button">Show me</button>
+                  <button class="skip-button" id="states-skip" type="button">Skip</button>
+                  <button class="next-button" id="states-next" type="button" hidden>Next</button>
+                </div>
+              </div>
+              <div class="states-results" id="states-results" hidden>
+                <div class="results-icon" aria-hidden="true">🏆</div>
+                <h2 class="results-title" id="states-results-title"></h2>
+                <p class="quick-results-text" id="states-results-text"></p>
+                <p class="best-line" id="states-results-best" hidden></p>
+                <div class="quick-result-actions">
+                  <button class="map-mode-action" id="states-again" type="button">Play again</button>
+                  <a class="quick-secondary" href="#us-states">Other modes</a>
+                </div>
+              </div>
+            </div>
+            <p class="how-to" id="states-how-to">Zoom with the + and − buttons or your mouse wheel. Tiny states like Rhode Island and Delaware have a dot you can tap.</p>
+          </div>
+        </section>
+
+        <p class="footer-note"><a class="back-home" href="/">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button> <span class="footer-sep" aria-hidden="true">·</span> <a class="privacy-link" href="/privacy.html">Privacy</a></p>
+      </main>
+    </div>
+  </div>
+
+  <div class="game-view map-mode-view quick-view" id="quick-view" hidden>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Back to GeoStudyHub menu">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"></path></svg>
+          </span>
+          GeoStudyHub
+        </a>
+        <div class="topbar-tools">
+          <div class="topbar-note"><span class="online-dot" aria-hidden="true"></span>Quick quiz</div>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+            <span class="theme-label">Dark mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="quick-title">
+          <div>
+            <h1 id="quick-title">Quick Quiz</h1>
+            <p class="intro-copy" id="quick-description">10 mixed questions on flags, capitals, and bodies of water.</p>
+          </div>
+        </section>
+
+        <section class="quick-menu" id="quick-menu" aria-label="Choose a quiz">
+          <article class="daily-card">
+            <div class="daily-card-text">
+              <p class="map-mode-kicker">Daily challenge · <span id="daily-number">#1</span></p>
+              <h2>Today's 10 questions</h2>
+              <p id="daily-blurb">The same questions for everyone, all day, from easy to hard. One try, then share your score.</p>
+            </div>
+            <div class="daily-card-side">
+              <a class="map-mode-action" id="daily-action" href="#daily">Play today's challenge</a>
+              <p class="daily-streak" id="daily-streak" hidden></p>
+            </div>
+          </article>
+
+          <div class="quick-topics" role="group" aria-label="Topics for the quick quiz">
+            <span class="quick-topics-label">Quick quiz topics:</span>
+            <label><input type="checkbox" data-topic="flags" checked> Flags</label>
+            <label><input type="checkbox" data-topic="capitals" checked> Capitals</label>
+            <label><input type="checkbox" data-topic="water" checked> Bodies of water</label>
+          </div>
+
+          <div class="map-mode-grid quick-level-grid">
+            <article class="map-mode-card">
+              <p class="map-mode-kicker">Warm up</p>
+              <h2>Easy</h2>
+              <p>Famous flags, big capitals like Tokyo and Paris, and the major oceans.</p>
+              <p class="quick-best" data-best="easy" hidden></p>
+              <a class="map-mode-action" href="#quick-easy">Play Easy</a>
+            </article>
+            <article class="map-mode-card">
+              <p class="map-mode-kicker">Getting good</p>
+              <h2>Medium</h2>
+              <p>Trickier capitals like Canberra and Nairobi, plus more seas, lakes, and rivers.</p>
+              <p class="quick-best" data-best="medium" hidden></p>
+              <a class="map-mode-action" href="#quick-medium">Play Medium</a>
+            </article>
+            <article class="map-mode-card">
+              <p class="map-mode-kicker">Expert</p>
+              <h2>Hard</h2>
+              <p>Look-alike flags, lesser-known capitals, and waters like the Laptev Sea.</p>
+              <p class="quick-best" data-best="hard" hidden></p>
+              <a class="map-mode-action" href="#quick-hard">Play Hard</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="quick-play" id="quick-play" aria-label="Quiz question" hidden>
+          <div class="quick-card">
+            <div class="quick-head">
+              <span class="quick-label" id="quick-label">Quick quiz</span>
+              <span class="quick-count" id="quick-count">Question 1 of 10</span>
+            </div>
+            <div class="round-progress">
+              <div class="round-progress-track"><span class="round-progress-fill" id="quick-progress-fill"></span></div>
+              <span class="round-progress-text" id="quick-score">0 correct</span>
+            </div>
+            <div class="quick-loading" id="quick-loading"><span class="spinner" aria-hidden="true"></span><span>Getting your questions ready…</span></div>
+            <div class="quick-body" id="quick-body" hidden>
+              <div class="quick-stage" id="quick-stage"></div>
+              <p class="quick-question" id="quick-question"></p>
+              <div class="quick-choices" id="quick-choices"></div>
+              <p class="quick-feedback" id="quick-feedback" role="status" aria-live="polite"></p>
+              <div class="quick-actions">
+                <ol class="quick-dots" id="quick-dots" aria-label="Your answers so far"></ol>
+                <button class="next-button" id="quick-next" type="button" hidden>Next question</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="quick-results" id="quick-results" aria-labelledby="quick-results-title" hidden>
+          <div class="quick-card">
+            <div class="results-icon" id="quick-results-icon" aria-hidden="true">🏆</div>
+            <h2 class="results-title" id="quick-results-title">Done!</h2>
+            <p class="quick-results-text" id="quick-results-text"></p>
+            <p class="quick-emoji" id="quick-emoji" aria-hidden="true"></p>
+            <p class="best-line" id="quick-results-best" hidden></p>
+            <div class="quick-result-actions">
+              <button class="map-mode-action" id="quick-share" type="button">Share score</button>
+              <button class="quick-secondary" id="quick-again" type="button">Play again</button>
+              <a class="quick-secondary" href="#quick">Choose another quiz</a>
+            </div>
+            <p class="quick-share-status" id="quick-share-status" role="status" aria-live="polite"></p>
+            <h3 class="quick-review-title">Your answers</h3>
+            <ol class="quick-review" id="quick-review"></ol>
+          </div>
+        </section>
+
+        <p class="footer-note"><a class="back-home" href="/">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button> <span class="footer-sep" aria-hidden="true">·</span> <a class="privacy-link" href="/privacy.html">Privacy</a></p>
       </main>
     </div>
   </div>
@@ -2159,13 +2619,13 @@
   <script>
     (() => {
       // Map data is served from this site (built from Natural Earth by tools/build_map_data.py).
-      const COUNTRY_DATA_URL = "data/countries.json";
+      const COUNTRY_DATA_URL = "/data/countries.json";
       const D3_URL = "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js";
       const WATER_DATA_URLS = {
-        oceans: "data/water-marine.json",
-        seas: "data/water-marine.json",
-        lakes: "data/water-lakes.json",
-        rivers: "data/water-rivers.json"
+        oceans: "/data/water-marine.json",
+        seas: "/data/water-marine.json",
+        lakes: "/data/water-lakes.json",
+        rivers: "/data/water-rivers.json"
       };
       const WATER_MODES = {
         oceans: {
@@ -2510,6 +2970,8 @@
       const gameView = document.getElementById("map-game");
       const flagsView = document.getElementById("flags-view");
       const waterView = document.getElementById("water-view");
+      const quickView = document.getElementById("quick-view");
+      const statesView = document.getElementById("states-view");
       const themeButtons = document.querySelectorAll("[data-theme-toggle]");
       const themeColor = document.querySelector('meta[name="theme-color"]');
       let d3LoadPromise = null;
@@ -2634,7 +3096,7 @@
       }
 
       function route() {
-        const hash = window.location.hash;
+        const hash = window.GSH_ROUTE();
         const continentSlug = hash.indexOf("#continent-") === 0 ? hash.slice("#continent-".length) : "";
         requestedContinent = hash === "#continents" || continentSlug === "antarctica"
           ? ALL_CONTINENTS
@@ -2656,6 +3118,10 @@
         const waterMode = waterModeMatch ? waterModeMatch[1] : null;
         const showWater = Boolean(waterMode);
         const flagsByContinent = hash === "#flags-by-continent";
+        const quickMatch = hash.match(/^#(?:quick-(easy|medium|hard)|quick|daily)$/);
+        const showQuick = Boolean(quickMatch);
+        const statesMatch = hash.match(/^#(us-states|us-states-learn|us-states-quiz|us-capitals-quiz|us-capitals-find)(?:-(northeast|midwest|south|west))?$/);
+        const showStates = Boolean(statesMatch);
         const capitalsRegion = requestedCapitals && requestedCapitals.continent ? requestedCapitals.continent + " " : "";
         const sectionTitle = showCapitalsMode ? "World Capitals: Learn or Quiz"
           : requestedCapitals && requestedCapitals.kind === "learn" ? "Learn World Capitals"
@@ -2668,9 +3134,18 @@
           : flagsByContinent ? "Flag Quiz by Continent"
           : showFlags ? "World Flag Quiz"
           : waterMode ? WATER_MODES[waterMode].title
+          : hash === "#daily" ? "Daily Geography Challenge"
+          : quickMatch && quickMatch[1] ? quickMatch[1].charAt(0).toUpperCase() + quickMatch[1].slice(1) + " Geography Quiz: Flags, Capitals & Water"
+          : showQuick ? "Quick Geography Quiz: Flags, Capitals & Water"
+          : statesMatch ? ({ "us-states": "US States: Learn & Quiz", "us-states-learn": "Learn the 50 US States", "us-states-quiz": "US States Map Quiz",
+              "us-capitals-quiz": "US State Capitals Quiz", "us-capitals-find": "US State Capitals: Find the State" })[statesMatch[1]]
           : "";
-        document.title = sectionTitle ? sectionTitle + " | GeoStudyHub" : HOME_TITLE;
-        homeView.hidden = showMapMode || showCapitalsMode || showGame || showFlags || showWater;
+        // A section page (e.g. /flag-quiz/) keeps its own search-friendly title on its landing view.
+        const onLandingPage = !window.location.hash && document.documentElement.hasAttribute("data-route");
+        document.title = onLandingPage || !sectionTitle ? HOME_TITLE : sectionTitle + " | GeoStudyHub";
+        homeView.hidden = showMapMode || showCapitalsMode || showGame || showFlags || showWater || showQuick || showStates;
+        quickView.hidden = !showQuick;
+        statesView.hidden = !showStates;
         mapModeView.hidden = !showMapMode;
         capitalsModeView.hidden = !showCapitalsMode;
         gameView.hidden = !showGame;
@@ -2789,7 +3264,7 @@
 
       function initializeFlags() {
         if (flagsQuiz) {
-          flagsQuiz.setMode(window.location.hash === "#flags-by-continent");
+          flagsQuiz.setMode(window.GSH_ROUTE() === "#flags-by-continent");
           return;
         }
         if (flagsDataPromise) return;
@@ -2828,7 +3303,7 @@
             loading.hidden = true;
             flagsQuiz = createFlagsQuiz(countries);
             flagsDataPromise = null;
-            flagsQuiz.setMode(window.location.hash === "#flags-by-continent");
+            flagsQuiz.setMode(window.GSH_ROUTE() === "#flags-by-continent");
           })
           .catch(loadError => {
             console.error("Unable to load flag data:", loadError);
@@ -4447,7 +4922,7 @@
             }
           }
         };
-        game.setMode(requestedContinent, window.location.hash === "#map-learn", requestedCapitals);
+        game.setMode(requestedContinent, window.GSH_ROUTE() === "#map-learn", requestedCapitals);
       }
 
       function createWaterMap(worldGeojson) {
@@ -4657,8 +5132,1206 @@
         if (waterMap) waterMap.setMode(waterModeRequested);
         else initializeWaterMap(waterModeRequested);
       });
+      // Shared helpers for the Quick Quiz script below.
+      window.GeoStudyHub = {
+        loadD3, loadCountryData, COUNTRY_CODES, CAPITALS, quizCapital, countryName, countryContinent,
+        readBest, recordRound, renderBestLine, formatDuration
+      };
       window.addEventListener("hashchange", route);
       route();
+    })();
+  </script>
+  <script>
+    // Quick Quiz & Daily Challenge: 10 mixed questions on flags, capitals and bodies of water,
+    // picked from hand-sorted Easy / Medium / Hard lists. The daily challenge uses the date as
+    // its random seed, so everyone gets the same questions on the same day.
+    (() => {
+      const app = window.GeoStudyHub;
+      const view = document.getElementById("quick-view");
+      if (!app || !view) return;
+
+      const QUESTION_COUNT = 10;
+      const LEVELS = { easy: { tier: 1, label: "Easy" }, medium: { tier: 2, label: "Medium" }, hard: { tier: 3, label: "Hard" } };
+      const DAILY_TIERS = [1, 1, 1, 2, 2, 2, 2, 3, 3, 3];
+      const DAILY_FIRST_DAY = Date.UTC(2026, 11, 15);
+      const TOPIC_KEY = "geostudyhub-quick-topics";
+      const DAILY_KEY = "geostudyhub-daily";
+      const ALL_TOPICS = ["flags", "capitals", "water"];
+      const TOPIC_TYPES = { flags: ["flag", "pickflag"], capitals: ["capital", "capcountry"], water: ["water"] };
+
+      // Difficulty lists (ISO codes). Anything not listed is Hard.
+      const EASY_FLAGS = new Set("USA CAN MEX BRA ARG GBR FRA DEU ITA ESP PRT JPN CHN KOR IND AUS RUS CHE SWE GRC TUR ISR ZAF JAM IRL".split(" "));
+      const MEDIUM_FLAGS = new Set(("NLD BEL AUT POL UKR NOR DNK FIN ISL NZL EGY SAU ARE PAK BGD VNM THA PHL MYS SGP KEN NGA GHA ETH MAR TUN DZA " +
+        "CUB COL PER CHL VEN URY NPL LKA IRN IRQ AFG HRV CZE HUN BGR SRB ALB VAT KAZ MNG PRK QAT LBN CRI PAN DOM PRY KHM MMR " +
+        "UGA SEN BHS BRB CYP MLT EST LVA LTU").split(" "));
+      const EASY_CAPITALS = new Set("FRA GBR JPN ITA ESP DEU RUS CHN USA EGY GRC MEX ARG PRT IRL KOR THA CUB SWE NOR DNK AUT NLD IND".split(" "));
+      const MEDIUM_CAPITALS = new Set(("CAN AUS BRA TUR KEN NZL POL CZE HUN FIN BEL CHE UKR VNM IDN PHL PER COL CHL VEN SAU IRN IRQ AFG PAK " +
+        "BGD NPL ZAF NGA MAR DZA TUN GHA ETH SGP MYS ISL ROU BGR SRB HRV ARE QAT LBN SYR JOR URY ECU JAM PAN CRI MNG PRK KAZ " +
+        "SEN UGA ZWE CMR SDN LBY KWT OMN EST LVA LTU SVK SVN").split(" "));
+      // Capitals whose status is disputed are left out of the capital questions.
+      const NO_CAPITAL_QUESTION = new Set(["ISR", "PSE"]);
+      // Flags that are easy to mix up: used as wrong answers on Hard.
+      const LOOKALIKE_FLAGS = [
+        ["TCD", "ROU", "AND", "MDA"], ["IDN", "MCO", "POL", "SGP"], ["NOR", "ISL", "DNK", "SWE", "FIN"],
+        ["AUS", "NZL", "FJI", "TUV"], ["IRL", "CIV", "ITA", "MEX"], ["NLD", "LUX", "HRV", "PRY"],
+        ["SEN", "MLI", "GIN", "CMR"], ["COL", "ECU", "VEN"], ["SVN", "SVK", "RUS", "SRB"],
+        ["HND", "NIC", "SLV", "GTM"], ["JOR", "SDN", "KWT", "ARE"], ["SYR", "IRQ", "EGY", "YEM"],
+        ["LBN", "PER", "CAN", "AUT"], ["GHA", "BOL", "LTU", "ETH"], ["QAT", "BHR", "LVA"], ["DOM", "PAN", "CRI", "THA"]
+      ];
+      const OCEANS = [["Pacific Ocean", "Atlantic Ocean", "Indian Ocean"], ["Arctic Ocean"], ["Southern Ocean"]];
+      const SEAS = [
+        ["Mediterranean Sea", "Caribbean Sea"],
+        ["Red Sea", "Black Sea", "Caspian Sea", "Baltic Sea", "North Sea", "Arabian Sea", "South China Sea", "Bering Sea", "Sea of Japan", "Coral Sea", "Tasman Sea"],
+        ["Adriatic Sea", "Aegean Sea", "Andaman Sea", "Arafura Sea", "Barents Sea", "Beaufort Sea", "Celebes Sea", "Chukchi Sea", "East China Sea",
+          "Greenland Sea", "Ionian Sea", "Irish Sea", "Java Sea", "Kara Sea", "Labrador Sea", "Laptev Sea", "Norwegian Sea", "Philippine Sea",
+          "Ross Sea", "Sargasso Sea", "Scotia Sea", "Sea of Okhotsk", "Sulu Sea", "Timor Sea", "Tyrrhenian Sea", "Weddell Sea", "White Sea",
+          "Yellow Sea", "Banda Sea", "Solomon Sea"]
+      ];
+      const LAKES = [
+        ["Lake Superior", "Lake Victoria", "Lake Michigan"],
+        ["Lake Huron", "Lake Erie", "Lake Ontario", "Lake Baikal", "Lake Titicaca", "Lake Tanganyika", "Lake Malawi", "Lake Chad", "Lake Geneva",
+          "Great Bear Lake", "Great Slave Lake", "Lake Winnipeg"],
+        ["Lake Ladoga", "Lake Onega", "Lake Balkhash", "Lake Vänern", "Lake Constance", "Lake Nicaragua", "Lake Tana", "Lake Kivu", "Lake Toba",
+          "Lake Taupo", "Lake Okeechobee", "Lake Tahoe", "Lake Champlain", "Lake Balaton", "Sea of Galilee", "Lake Sevan", "Lake Albert",
+          "Lake Athabasca", "Lake of the Woods", "Lake Peipus", "Lake Khanka", "Lake Poyang", "Lake Biwa", "Lake Inari", "Lake Saimaa"]
+      ];
+      const RIVERS = [
+        ["Amazon", "Nile", "Mississippi"],
+        ["Yangtze", "Danube", "Ganges", "Mekong", "Volga", "Congo", "Rhine", "Thames", "Missouri", "Rio Grande", "Yellow River", "Zambezi",
+          "Niger", "Seine", "St. Lawrence", "Indus", "Tigris", "Euphrates", "Murray"],
+        ["Ob", "Yenisey", "Lena", "Amur", "Mackenzie", "Yukon", "Paraná", "Orinoco", "Irrawaddy", "Salween", "Brahmaputra", "Dnieper", "Don",
+          "Elbe", "Loire", "Po", "Tagus", "Limpopo", "Orange", "Darling", "Columbia", "Ohio", "Tennessee", "Hudson", "Vistula", "Oder",
+          "São Francisco", "Ural", "Syr Darya", "Amu Darya"]
+      ];
+      // The map data splits these oceans from their edge seas; highlight them together.
+      const OCEAN_PARTS = {
+        "Arctic Ocean": ["Barents Sea", "Kara Sea", "Laptev Sea", "Chukchi Sea", "Beaufort Sea", "Greenland Sea", "White Sea"],
+        "Southern Ocean": ["Ross Sea", "Weddell Sea", "Amundsen Sea", "Bellingshausen Sea", "Scotia Sea"]
+      };
+      const WATER_FILES = ["/data/water-marine.json", "/data/water-lakes.json", "/data/water-rivers.json"];
+      const KIND_NAMES = { ocean: "ocean", sea: "sea", lake: "lake", river: "river" };
+
+      const el = id => document.getElementById(id);
+      const menu = el("quick-menu");
+      const playSection = el("quick-play");
+      const resultsSection = el("quick-results");
+      const loading = el("quick-loading");
+      const body = el("quick-body");
+      const stage = el("quick-stage");
+      const questionText = el("quick-question");
+      const choicesEl = el("quick-choices");
+      const feedback = el("quick-feedback");
+      const nextButton = el("quick-next");
+      const dots = el("quick-dots");
+
+      let countriesPromise = null;
+      let waterPromise = null;
+      let countries = null;
+      let land = null;
+      let waterItems = null;
+      let state = null;
+      let runId = 0;
+
+      // ---------- helpers ----------
+      function seededRandom(text) {
+        let h = 1779033703 ^ text.length;
+        for (let i = 0; i < text.length; i += 1) {
+          h = Math.imul(h ^ text.charCodeAt(i), 3432918353);
+          h = h << 13 | h >>> 19;
+        }
+        let a = h >>> 0;
+        return () => {
+          a = a + 0x6D2B79F5 | 0;
+          let t = Math.imul(a ^ a >>> 15, 1 | a);
+          t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+          return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+      }
+      function shuffle(list, rng) {
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(rng() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+      const pickOne = (list, rng) => list[Math.floor(rng() * list.length)];
+      function readJson(key, fallback) {
+        try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (error) { return fallback; }
+      }
+      function writeJson(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (error) { /* storage blocked */ }
+      }
+      function todayKey(date = new Date()) {
+        return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+      }
+      function dailyNumber(date = new Date()) {
+        return Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - DAILY_FIRST_DAY) / 86400000) + 1;
+      }
+      const flagTier = id => EASY_FLAGS.has(id) ? 1 : MEDIUM_FLAGS.has(id) ? 2 : 3;
+      const capitalTier = id => EASY_CAPITALS.has(id) ? 1 : MEDIUM_CAPITALS.has(id) ? 2 : 3;
+      function waterLabel(kind, name) {
+        if (kind !== "river" || name === "Yellow River" || name === "Rio Grande") return name;
+        return name + " River";
+      }
+      const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1);
+      const listWords = words => words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + (words.length > 2 ? "," : "") + " and " + words[words.length - 1];
+      // "the United Kingdom", "the Philippines"… for use inside sentences.
+      const THE_NAMES = /^(United |Netherlands|Philippines|Bahamas|Gambia|Maldives|Marshall Islands|Solomon Islands|Central African Republic|Dominican Republic|Democratic Republic|Republic of|Czech Republic|Comoros|Seychelles|Federated States|Vatican)/;
+      const inSentence = name => THE_NAMES.test(name) ? "the " + name : name;
+      const waterInSentence = label => /^Lake /.test(label) ? label : "the " + label;
+      function flagUrl(code, width) { return "https://flagcdn.com/w" + width + "/" + code + ".png"; }
+
+      // ---------- data ----------
+      function loadCountries() {
+        if (!countriesPromise) {
+          countriesPromise = app.loadCountryData().then(geo => {
+            land = geo;
+            const byId = new Map();
+            geo.features.forEach(feature => {
+              const p = feature.properties;
+              const id = p.ISO_A3_EH === "-99" ? p.ADM0_A3 : p.ISO_A3_EH;
+              if (!app.COUNTRY_CODES.has(id) || byId.has(id)) return;
+              const alpha2 = [p.ISO_A2_EH, p.ISO_A2].find(code => /^[A-Z]{2}$/.test(code || ""));
+              byId.set(id, {
+                id,
+                name: app.countryName(id, p),
+                continent: app.countryContinent(id, p),
+                flag: alpha2 ? alpha2.toLowerCase() : null,
+                capital: app.quizCapital(id) || null,
+                fullCapital: app.CAPITALS[id] || ""
+              });
+            });
+            countries = Array.from(byId.values()).sort((a, b) => a.id < b.id ? -1 : 1);
+          }).catch(error => { countriesPromise = null; throw error; });
+        }
+        return countriesPromise;
+      }
+
+      function loadWater() {
+        if (!waterPromise) {
+          waterPromise = Promise.all([app.loadD3()].concat(WATER_FILES.map(url => fetch(url).then(response => {
+            if (!response.ok) throw new Error("Could not load " + url);
+            return response.json();
+          })))).then(([, marine, lakes, rivers]) => {
+            const items = [];
+            const add = (kind, tiers, collection) => tiers.forEach((names, index) => names.forEach(name => {
+              const names = kind === "ocean" ? [name].concat(OCEAN_PARTS[name] || []) : [name];
+              const features = collection.features.filter(feature => names.includes(feature.properties.name));
+              if (features.length) items.push({ id: kind + ":" + name, kind, name, label: waterLabel(kind, name), tier: index + 1, features });
+            }));
+            add("ocean", OCEANS, marine);
+            add("sea", SEAS, marine);
+            add("lake", LAKES, lakes);
+            add("river", RIVERS, rivers);
+            waterItems = items;
+          }).catch(error => { waterPromise = null; throw error; });
+        }
+        return waterPromise;
+      }
+
+      // ---------- questions ----------
+      function countryPool(type) {
+        return type === "flag" || type === "pickflag"
+          ? countries.filter(country => country.flag)
+          : countries.filter(country => country.capital && !NO_CAPITAL_QUESTION.has(country.id));
+      }
+
+      function countryDistractors(target, eligible, tier, type, rng) {
+        const tierOf = type === "flag" || type === "pickflag" ? flagTier : capitalTier;
+        const labelOf = country => type === "capital" ? country.capital : country.name;
+        const picked = [];
+        const labels = new Set([labelOf(target)]);
+        const take = list => {
+          for (const country of shuffle(list, rng)) {
+            if (picked.length >= 3) return;
+            if (country.id === target.id || labels.has(labelOf(country))) continue;
+            labels.add(labelOf(country));
+            picked.push(country);
+          }
+        };
+        if (tier === 3 && (type === "flag" || type === "pickflag")) {
+          const group = LOOKALIKE_FLAGS.find(ids => ids.includes(target.id));
+          if (group) take(eligible.filter(country => group.includes(country.id)));
+        }
+        if (tier === 3) take(eligible.filter(country => country.continent === target.continent));
+        if (tier === 2) take(eligible.filter(country => country.continent === target.continent && tierOf(country.id) <= 2));
+        take(eligible.filter(country => tierOf(country.id) <= Math.max(2, tier)));
+        take(eligible);
+        return picked;
+      }
+
+      function makeQuestion(type, tier, rng, used) {
+        if (type === "water") {
+          const pool = waterItems.filter(item => item.tier === tier && !used.has(item.id));
+          if (!pool.length) return null;
+          const item = pickOne(pool, rng);
+          used.add(item.id);
+          const sameKind = waterItems.filter(other => other.kind === item.kind && other.id !== item.id);
+          const near = sameKind.filter(other => Math.abs(other.tier - tier) <= 1);
+          const others = shuffle(near.length >= 3 ? near : sameKind, rng).slice(0, 3);
+          return {
+            type, tier, item,
+            question: "Which " + KIND_NAMES[item.kind] + " is highlighted on the map?",
+            choices: shuffle([item].concat(others), rng).map(choice => ({ key: choice.id, label: capitalize(choice.label) })),
+            answerKey: item.id,
+            answerLabel: capitalize(item.label),
+            right: "Correct! That's " + waterInSentence(item.label) + ".",
+            wrong: "Not quite. That's " + waterInSentence(item.label) + ".",
+            review: capitalize(item.label)
+          };
+        }
+        const eligible = countryPool(type);
+        const tierOf = type === "flag" || type === "pickflag" ? flagTier : capitalTier;
+        const pool = eligible.filter(country => tierOf(country.id) === tier && !used.has(country.id));
+        if (!pool.length) return null;
+        const target = pickOne(pool, rng);
+        used.add(target.id);
+        const options = shuffle([target].concat(countryDistractors(target, eligible, tier, type, rng)), rng);
+        const officially = target.fullCapital && target.fullCapital !== target.capital ? " (Officially: " + target.fullCapital + ")" : "";
+        if (type === "flag") {
+          return {
+            type, tier, target,
+            question: "Which country does this flag belong to?",
+            choices: options.map(country => ({ key: country.id, label: country.name })),
+            answerKey: target.id, answerLabel: target.name,
+            right: "Correct! That's the flag of " + inSentence(target.name) + ".",
+            wrong: "Not quite. That's the flag of " + inSentence(target.name) + ".",
+            review: "Flag of " + target.name
+          };
+        }
+        if (type === "pickflag") {
+          return {
+            type, tier, target,
+            question: "Which is the flag of " + inSentence(target.name) + "?",
+            choices: options.map(country => ({ key: country.id, label: country.name, flag: country.flag })),
+            answerKey: target.id, answerLabel: "the flag of " + inSentence(target.name),
+            right: "Correct! That's the flag of " + inSentence(target.name) + ".",
+            wrong: "Not quite. The flag of " + inSentence(target.name) + " is the one marked in green.",
+            review: "Flag of " + target.name
+          };
+        }
+        if (type === "capital") {
+          return {
+            type, tier, target,
+            question: "What is the capital of " + inSentence(target.name) + "?",
+            choices: options.map(country => ({ key: country.id, label: country.capital })),
+            answerKey: target.id, answerLabel: target.capital,
+            right: "Correct! " + target.capital + " is the capital of " + inSentence(target.name) + "." + officially,
+            wrong: "Not quite. The capital of " + inSentence(target.name) + " is " + target.capital + "." + officially,
+            review: target.name + " → " + target.capital
+          };
+        }
+        return {
+          type, tier, target,
+          question: target.capital + " is the capital of which country?",
+          choices: options.map(country => ({ key: country.id, label: country.name })),
+          answerKey: target.id, answerLabel: target.name,
+          right: "Correct! " + target.capital + " is the capital of " + inSentence(target.name) + "." + officially,
+          wrong: "Not quite. " + target.capital + " is the capital of " + inSentence(target.name) + "." + officially,
+          review: target.capital + " → " + target.name
+        };
+      }
+
+      function buildQuestions(tiers, topics, rng) {
+        const used = new Set();
+        const questions = [];
+        let topicOrder = [];
+        tiers.forEach(tier => {
+          if (!topicOrder.length) topicOrder = shuffle(topics, rng);
+          const topic = topicOrder.pop();
+          const tries = [pickOne(TOPIC_TYPES[topic], rng)].concat(shuffle(topics.flatMap(name => TOPIC_TYPES[name]), rng));
+          for (const type of tries) {
+            const question = makeQuestion(type, tier, rng, used);
+            if (question) { questions.push(question); break; }
+          }
+        });
+        return questions;
+      }
+
+      // ---------- drawing ----------
+      function drawWaterMap(item) {
+        const d3 = window.d3;
+        const width = 640;
+        const height = 340;
+        const target = { type: "FeatureCollection", features: item.features };
+        let projection;
+        if (item.name === "Arctic Ocean" || item.name === "Southern Ocean") {
+          projection = d3.geoOrthographic().rotate([item.name === "Arctic Ocean" ? 0 : -20, item.name === "Arctic Ocean" ? -90 : 90])
+            .fitExtent([[10, 10], [width - 10, height - 10]], { type: "Sphere" });
+        } else if (item.kind === "ocean") {
+          const rotation = { "Pacific Ocean": 160, "Atlantic Ocean": 35, "Indian Ocean": -75 }[item.name] || 0;
+          projection = d3.geoNaturalEarth1().rotate([rotation, 0]).fitExtent([[6, 6], [width - 6, height - 6]], { type: "Sphere" });
+        } else {
+          const center = d3.geoCentroid(target);
+          projection = d3.geoNaturalEarth1().rotate([-center[0], 0])
+            .fitExtent([[width * 0.3, height * 0.22], [width * 0.7, height * 0.78]], target);
+          const maxScale = 2600;
+          if (projection.scale() > maxScale) {
+            projection.scale(maxScale).translate([width / 2, height / 2]);
+            const [x, y] = projection(center);
+            projection.translate([width / 2 - (x - width / 2), height / 2 - (y - height / 2)]);
+          }
+        }
+        const path = d3.geoPath(projection);
+        const svg = d3.create("svg")
+          .attr("class", "quick-map")
+          .attr("viewBox", "0 0 " + width + " " + height)
+          .attr("role", "img")
+          .attr("aria-label", "Map with one " + KIND_NAMES[item.kind] + " highlighted");
+        svg.append("path").attr("class", "quick-map-water").attr("d", path({ type: "Sphere" }));
+        svg.append("g").selectAll("path").data(land.features).join("path").attr("class", "quick-map-land").attr("d", path);
+        svg.append("g").selectAll("path").data(item.features).join("path")
+          .attr("class", "quick-map-target" + (item.kind === "river" ? " quick-map-river" : item.kind === "ocean" ? " quick-map-ocean" : ""))
+          .attr("d", path);
+        const bounds = path.bounds(target);
+        const size = Math.max(bounds[1][0] - bounds[0][0], bounds[1][1] - bounds[0][1]);
+        if (item.kind !== "ocean" && Number.isFinite(size) && size < 26) {
+          svg.append("circle").attr("class", "quick-map-ring")
+            .attr("cx", (bounds[0][0] + bounds[1][0]) / 2).attr("cy", (bounds[0][1] + bounds[1][1]) / 2).attr("r", 22);
+        }
+        return svg.node();
+      }
+
+      function renderStage(question) {
+        stage.replaceChildren();
+        stage.className = "quick-stage";
+        if (question.type === "flag") {
+          stage.classList.add("is-flag");
+          const img = document.createElement("img");
+          img.src = flagUrl(question.target.flag, 320);
+          img.alt = "A mystery flag";
+          stage.appendChild(img);
+        } else if (question.type === "water") {
+          stage.classList.add("is-map");
+          stage.appendChild(drawWaterMap(question.item));
+        } else {
+          stage.classList.add("is-text");
+          const caption = document.createElement("span");
+          caption.className = "quick-stage-caption";
+          caption.textContent = question.type === "capcountry" ? "Capital city" : "Country";
+          const big = document.createElement("strong");
+          big.textContent = question.type === "capcountry" ? question.target.capital : question.target.name;
+          stage.append(caption, big);
+        }
+      }
+
+      // ---------- play ----------
+      function topicsChosen() {
+        const saved = readJson(TOPIC_KEY, ALL_TOPICS).filter(topic => ALL_TOPICS.includes(topic));
+        return saved.length ? saved : ALL_TOPICS.slice();
+      }
+
+      function showSection(name) {
+        menu.hidden = name !== "menu";
+        playSection.hidden = name !== "play";
+        resultsSection.hidden = name !== "results";
+      }
+
+      function setHeading(title, description) {
+        el("quick-title").textContent = title;
+        el("quick-description").textContent = description;
+      }
+
+      function start(mode, level) {
+        const id = ++runId;
+        const daily = mode === "daily";
+        const topics = daily ? ALL_TOPICS.slice() : topicsChosen();
+        const dateKey = todayKey();
+        if (daily) {
+          const saved = readJson(DAILY_KEY, {});
+          if (saved.last && saved.last.date === dateKey) {
+            setHeading("Daily Challenge #" + saved.last.number, "You've played today's challenge. A new one starts at midnight.");
+            showResults(saved.last, true);
+            return;
+          }
+          setHeading("Daily Challenge #" + dailyNumber(), "Today's 10 questions, the same for everyone. One try, from easy to hard.");
+        } else {
+          setHeading(LEVELS[level].label + " Quick Quiz", "10 questions on " + listWords(topics.map(topic => topic === "water" ? "bodies of water" : topic)) + ".");
+        }
+        showSection("play");
+        loading.hidden = false;
+        loading.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Getting your questions ready…</span>';
+        body.hidden = true;
+        const needsWater = topics.includes("water");
+        Promise.all([loadCountries(), needsWater ? loadWater() : null]).then(() => {
+          if (id !== runId) return;
+          const rng = daily ? seededRandom("geostudyhub-daily-" + dateKey) : Math.random;
+          const tiers = daily ? DAILY_TIERS : new Array(QUESTION_COUNT).fill(LEVELS[level].tier);
+          const questions = buildQuestions(tiers, topics, rng);
+          state = {
+            mode, level, daily, dateKey, number: dailyNumber(), questions,
+            index: 0, score: 0, streak: 0, bestStreak: 0, marks: [], picks: [], startedAt: Date.now(),
+            previousBestStreak: daily ? 0 : (app.readBest("quick:" + level).bestStreak || 0)
+          };
+          loading.hidden = true;
+          body.hidden = false;
+          renderDots();
+          showQuestion();
+        }).catch(error => {
+          if (id !== runId) return;
+          console.error("Quick quiz could not load:", error);
+          loading.innerHTML = "";
+          const message = document.createElement("span");
+          message.textContent = "We couldn't load the questions. Check your connection, then ";
+          const retry = document.createElement("button");
+          retry.type = "button";
+          retry.className = "quick-retry";
+          retry.textContent = "try again";
+          retry.addEventListener("click", () => start(mode, level));
+          loading.append(message, retry);
+        });
+      }
+
+      function renderDots() {
+        dots.replaceChildren();
+        state.questions.forEach((question, index) => {
+          const dot = document.createElement("li");
+          dot.className = "quick-dot";
+          dot.setAttribute("aria-label", "Question " + (index + 1));
+          dots.appendChild(dot);
+        });
+      }
+
+      function updateHeader() {
+        const total = state.questions.length;
+        el("quick-label").textContent = state.daily ? "Daily challenge #" + state.number : LEVELS[state.level].label + " · Quick quiz";
+        el("quick-count").textContent = "Question " + Math.min(state.index + 1, total) + " of " + total;
+        el("quick-progress-fill").style.width = (state.marks.length / total * 100) + "%";
+        el("quick-score").textContent = state.score + " correct";
+      }
+
+      function showQuestion() {
+        const question = state.questions[state.index];
+        state.answered = false;
+        updateHeader();
+        renderStage(question);
+        questionText.textContent = question.question;
+        feedback.textContent = "";
+        feedback.dataset.state = "idle";
+        nextButton.hidden = true;
+        choicesEl.replaceChildren();
+        choicesEl.classList.toggle("is-flags", question.type === "pickflag");
+        question.choices.forEach((choice, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "quick-choice";
+          button.dataset.key = choice.key;
+          const key = document.createElement("span");
+          key.className = "quick-key";
+          key.setAttribute("aria-hidden", "true");
+          key.textContent = index + 1;
+          button.appendChild(key);
+          if (choice.flag) {
+            const img = document.createElement("img");
+            img.src = flagUrl(choice.flag, 160);
+            img.alt = "";
+            button.appendChild(img);
+            button.setAttribute("aria-label", "Flag option " + (index + 1));
+          } else {
+            const label = document.createElement("span");
+            label.textContent = choice.label;
+            button.appendChild(label);
+          }
+          button.addEventListener("click", () => answer(choice.key));
+          choicesEl.appendChild(button);
+        });
+      }
+
+      function answer(key) {
+        if (!state || state.answered) return;
+        state.answered = true;
+        const question = state.questions[state.index];
+        const correct = key === question.answerKey;
+        const picked = question.choices.find(choice => choice.key === key);
+        state.marks.push(correct);
+        state.picks.push(picked ? picked.label : "");
+        if (correct) {
+          state.score += 1;
+          state.streak += 1;
+          state.bestStreak = Math.max(state.bestStreak, state.streak);
+        } else {
+          state.streak = 0;
+        }
+        choicesEl.querySelectorAll(".quick-choice").forEach(button => {
+          button.disabled = true;
+          if (button.dataset.key === question.answerKey) button.classList.add("is-correct");
+          else if (button.dataset.key === key) button.classList.add("is-wrong");
+          const choice = question.choices.find(item => item.key === button.dataset.key);
+          if (choice && choice.flag) {
+            const name = document.createElement("span");
+            name.className = "quick-flag-name";
+            name.textContent = choice.label;
+            button.appendChild(name);
+          }
+        });
+        if (question.type === "flag") {
+          stage.classList.add("is-answered");
+        }
+        feedback.dataset.state = correct ? "right" : "wrong";
+        feedback.textContent = correct ? question.right : question.wrong;
+        const dot = dots.children[state.index];
+        if (dot) {
+          dot.classList.add(correct ? "is-right" : "is-wrong");
+          dot.setAttribute("aria-label", "Question " + (state.index + 1) + ": " + (correct ? "correct" : "wrong"));
+        }
+        updateHeader();
+        nextButton.textContent = state.index + 1 >= state.questions.length ? "See results" : "Next question";
+        nextButton.hidden = false;
+        nextButton.focus({ preventScroll: true });
+      }
+
+      function next() {
+        if (!state || !state.answered) return;
+        state.index += 1;
+        if (state.index >= state.questions.length) finish();
+        else showQuestion();
+      }
+
+      function finish() {
+        const timeMs = Date.now() - state.startedAt;
+        const result = {
+          date: state.dateKey,
+          number: state.number,
+          daily: state.daily,
+          level: state.level,
+          score: state.score,
+          total: state.questions.length,
+          marks: state.marks,
+          timeMs,
+          review: state.questions.map((question, index) => ({
+            ok: state.marks[index],
+            text: question.review,
+            picked: state.marks[index] ? "" : state.picks[index]
+          }))
+        };
+        if (state.daily) {
+          const saved = readJson(DAILY_KEY, {});
+          const yesterday = new Date();
+          yesterday.setDate(yesterday.getDate() - 1);
+          saved.streak = saved.last && saved.last.date === todayKey(yesterday) ? (saved.streak || 0) + 1 : 1;
+          saved.bestStreak = Math.max(saved.bestStreak || 0, saved.streak);
+          saved.last = result;
+          writeJson(DAILY_KEY, saved);
+        } else {
+          result.newBests = app.recordRound("quick:" + state.level,
+            { accuracy: Math.round(state.score / state.questions.length * 100), bestStreak: state.bestStreak, timeMs },
+            state.previousBestStreak);
+        }
+        showResults(result, false);
+      }
+
+      function emojiLine(marks) {
+        return marks.map(ok => ok ? "🟩" : "🟥").join("");
+      }
+
+      function shareText(result) {
+        return result.daily
+          ? "GeoStudyHub Daily #" + result.number + " 🌍\n" + emojiLine(result.marks) + " " + result.score + "/" + result.total + "\nhttps://geostudyhub.com/#daily"
+          : "I scored " + result.score + "/" + result.total + " on the " + LEVELS[result.level].label + " GeoStudyHub Quick Quiz 🌍\n" +
+            emojiLine(result.marks) + "\nhttps://geostudyhub.com/#quick-" + result.level;
+      }
+
+      function showResults(result, alreadyPlayed) {
+        showSection("results");
+        state = null;
+        const ratio = result.score / result.total;
+        el("quick-results-icon").textContent = ratio === 1 ? "🏆" : ratio >= 0.7 ? "🌟" : ratio >= 0.4 ? "🧭" : "🌱";
+        el("quick-results-title").textContent = result.score + " / " + result.total;
+        const praise = ratio === 1 ? "Perfect score!" : ratio >= 0.7 ? "Great job!" : ratio >= 0.4 ? "Nice work, keep exploring!" : "Every expert started somewhere!";
+        let text = praise + " Time: " + app.formatDuration(result.timeMs) + ".";
+        if (result.daily) {
+          const saved = readJson(DAILY_KEY, {});
+          if (saved.streak > 1) text += " Daily streak: " + saved.streak + " days 🔥";
+          text += " " + nextDailyText();
+        }
+        if (result.newBests && result.newBests.length) text += " " + result.newBests.join(" ");
+        el("quick-results-text").textContent = text;
+        el("quick-emoji").textContent = emojiLine(result.marks);
+        const best = el("quick-results-best");
+        if (result.daily) best.hidden = true;
+        else app.renderBestLine(best, "quick:" + result.level);
+        const again = el("quick-again");
+        again.hidden = result.daily;
+        again.onclick = () => start("quick", result.level);
+        el("quick-share-status").textContent = "";
+        el("quick-share").onclick = () => share(result);
+        const review = el("quick-review");
+        review.replaceChildren();
+        (result.review || []).forEach(item => {
+          const row = document.createElement("li");
+          row.className = item.ok ? "is-right" : "is-wrong";
+          const mark = document.createElement("span");
+          mark.className = "quick-review-mark";
+          mark.setAttribute("aria-label", item.ok ? "Correct" : "Wrong");
+          mark.textContent = item.ok ? "✓" : "✗";
+          const label = document.createElement("span");
+          label.textContent = item.text + (item.picked ? " (you said " + item.picked + ")" : "");
+          row.append(mark, label);
+          review.appendChild(row);
+        });
+        if (alreadyPlayed) el("quick-results-text").textContent = "You scored " + result.score + "/" + result.total + " today. " + nextDailyText();
+      }
+
+      function nextDailyText() {
+        const now = new Date();
+        const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        const minutes = Math.max(1, Math.round((midnight - now) / 60000));
+        const hours = Math.floor(minutes / 60);
+        return "Next challenge in " + (hours ? hours + "h " : "") + (minutes % 60) + "m.";
+      }
+
+      function share(result) {
+        const text = shareText(result);
+        const status = el("quick-share-status");
+        if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+          navigator.share({ text }).catch(() => {});
+          return;
+        }
+        const done = () => { status.textContent = "Copied! Paste it anywhere to share."; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, done) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); done(); } catch (error) { /* ignore */ }
+        area.remove();
+      }
+
+      // ---------- menu ----------
+      function showMenu() {
+        runId += 1;
+        state = null;
+        setHeading("Quick Quiz", "10 mixed questions on flags, capitals, and bodies of water. Pick a level, or take today's challenge.");
+        showSection("menu");
+        const chosen = topicsChosen();
+        view.querySelectorAll("[data-topic]").forEach(box => { box.checked = chosen.includes(box.dataset.topic); });
+        view.querySelectorAll("[data-best]").forEach(line => app.renderBestLine(line, "quick:" + line.dataset.best));
+        const saved = readJson(DAILY_KEY, {});
+        el("daily-number").textContent = "#" + dailyNumber();
+        const playedToday = saved.last && saved.last.date === todayKey();
+        el("daily-action").textContent = playedToday ? "See today's result" : "Play today's challenge";
+        el("daily-blurb").textContent = playedToday
+          ? "Done for today: " + saved.last.score + "/" + saved.last.total + " " + emojiLine(saved.last.marks) + ". " + nextDailyText()
+          : "The same questions for everyone, all day, from easy to hard. One try, then share your score.";
+        const streakLine = el("daily-streak");
+        const activeStreak = saved.last && (playedToday || saved.last.date === todayKey(new Date(Date.now() - 86400000))) ? saved.streak : 0;
+        streakLine.hidden = !(activeStreak > 1);
+        streakLine.textContent = activeStreak > 1 ? "🔥 " + activeStreak + "-day streak" : "";
+      }
+
+      view.querySelectorAll("[data-topic]").forEach(box => box.addEventListener("change", () => {
+        const chosen = Array.from(view.querySelectorAll("[data-topic]")).filter(item => item.checked).map(item => item.dataset.topic);
+        if (!chosen.length) { box.checked = true; return; }
+        writeJson(TOPIC_KEY, chosen);
+      }));
+      nextButton.addEventListener("click", next);
+      document.addEventListener("keydown", event => {
+        if (view.hidden || !state || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (/^[1-4]$/.test(event.key) && !state.answered) {
+          const button = choicesEl.children[Number(event.key) - 1];
+          if (button) { event.preventDefault(); button.click(); }
+        }
+      });
+
+      function routeQuick() {
+        const hash = window.GSH_ROUTE();
+        const match = hash.match(/^#(?:quick-(easy|medium|hard)|(quick)|(daily))$/);
+        if (!match) { runId += 1; state = null; return; }
+        if (match[2]) showMenu();
+        else if (match[3]) start("daily");
+        else start("quick", match[1]);
+      }
+      window.addEventListener("hashchange", routeQuick);
+      routeQuick();
+    })();
+  </script>
+  <script>
+    // US States: learn mode plus three quizzes (find the state, name the capital, whose capital is it?).
+    (() => {
+      const app = window.GeoStudyHub;
+      const view = document.getElementById("states-view");
+      if (!app || !view) return;
+
+      const STATES_URL = "/data/us-states.json";
+      // postal: [capital, largest city, capital longitude, capital latitude]
+      const STATE_FACTS = {
+        AL: ["Montgomery", "Huntsville", -86.300, 32.377], AK: ["Juneau", "Anchorage", -134.420, 58.302],
+        AZ: ["Phoenix", "Phoenix", -112.074, 33.448], AR: ["Little Rock", "Little Rock", -92.289, 34.746],
+        CA: ["Sacramento", "Los Angeles", -121.494, 38.576], CO: ["Denver", "Denver", -104.985, 39.739],
+        CT: ["Hartford", "Bridgeport", -72.682, 41.764], DE: ["Dover", "Wilmington", -75.524, 39.158],
+        FL: ["Tallahassee", "Jacksonville", -84.281, 30.438], GA: ["Atlanta", "Atlanta", -84.388, 33.749],
+        HI: ["Honolulu", "Honolulu", -157.858, 21.307], ID: ["Boise", "Boise", -116.202, 43.615],
+        IL: ["Springfield", "Chicago", -89.654, 39.798], IN: ["Indianapolis", "Indianapolis", -86.158, 39.768],
+        IA: ["Des Moines", "Des Moines", -93.604, 41.591], KS: ["Topeka", "Wichita", -95.678, 39.048],
+        KY: ["Frankfort", "Louisville", -84.875, 38.187], LA: ["Baton Rouge", "New Orleans", -91.187, 30.457],
+        ME: ["Augusta", "Portland", -69.782, 44.307], MD: ["Annapolis", "Baltimore", -76.491, 38.979],
+        MA: ["Boston", "Boston", -71.064, 42.358], MI: ["Lansing", "Detroit", -84.555, 42.733],
+        MN: ["Saint Paul", "Minneapolis", -93.102, 44.955], MS: ["Jackson", "Jackson", -90.182, 32.303],
+        MO: ["Jefferson City", "Kansas City", -92.173, 38.579], MT: ["Helena", "Billings", -112.018, 46.586],
+        NE: ["Lincoln", "Omaha", -96.700, 40.808], NV: ["Carson City", "Las Vegas", -119.766, 39.164],
+        NH: ["Concord", "Manchester", -71.538, 43.207], NJ: ["Trenton", "Newark", -74.770, 40.220],
+        NM: ["Santa Fe", "Albuquerque", -105.940, 35.682], NY: ["Albany", "New York City", -73.757, 42.653],
+        NC: ["Raleigh", "Charlotte", -78.639, 35.780], ND: ["Bismarck", "Fargo", -100.783, 46.821],
+        OH: ["Columbus", "Columbus", -82.999, 39.961], OK: ["Oklahoma City", "Oklahoma City", -97.503, 35.492],
+        OR: ["Salem", "Portland", -123.030, 44.938], PA: ["Harrisburg", "Philadelphia", -76.884, 40.264],
+        RI: ["Providence", "Providence", -71.415, 41.831], SC: ["Columbia", "Charleston", -81.033, 34.000],
+        SD: ["Pierre", "Sioux Falls", -100.346, 44.367], TN: ["Nashville", "Nashville", -86.784, 36.166],
+        TX: ["Austin", "Houston", -97.740, 30.275], UT: ["Salt Lake City", "Salt Lake City", -111.888, 40.777],
+        VT: ["Montpelier", "Burlington", -72.581, 44.262], VA: ["Richmond", "Virginia Beach", -77.434, 37.539],
+        WA: ["Olympia", "Seattle", -122.905, 47.035], WV: ["Charleston", "Charleston", -81.612, 38.336],
+        WI: ["Madison", "Milwaukee", -89.384, 43.075], WY: ["Cheyenne", "Cheyenne", -104.820, 41.140]
+      };
+      // US Census Bureau regions.
+      const REGIONS = {
+        northeast: { name: "Northeast", states: "CT ME MA NH RI VT NJ NY PA" },
+        midwest: { name: "Midwest", states: "IL IN MI OH WI IA KS MN MO NE ND SD" },
+        south: { name: "South", states: "DE FL GA MD NC SC VA WV AL KY MS TN AR LA OK TX" },
+        west: { name: "West", states: "AZ CO ID MT NV NM UT WY AK CA HI OR WA" }
+      };
+      const REGION_OF = {};
+      Object.entries(REGIONS).forEach(([key, region]) => region.states.split(" ").forEach(code => { REGION_OF[code] = key; }));
+      const MODES = {
+        learn: { label: "Learn", title: "Learn the 50 States", description: "Click any state to see its name, capital, and largest city." },
+        find: { label: "Find the state", title: "US States Map Quiz", description: "Find each state on the map. You get 3 guesses per state." },
+        capital: { label: "Name the capital", title: "US State Capitals Quiz", description: "A state is highlighted. Pick its capital city." },
+        capfind: { label: "Whose capital is it?", title: "US Capitals: Find the State", description: "Click the state that each capital city belongs to." }
+      };
+      const MAX_TRIES = 3;
+      const WIDTH = 960;
+      const HEIGHT = 600;
+
+      const el = id => document.getElementById(id);
+      const svgNode = el("states-map");
+      let statesPromise = null;
+      let states = null;
+      let d3 = null;
+      let svg = null;
+      let scene = null;
+      let zoom = null;
+      let path = null;
+      let projection = null;
+      let zoomK = 1;
+      let mode = null;
+      let region = "all";
+      let round = null;
+      let selected = null;
+
+      const shuffle = list => {
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+
+      function loadStates() {
+        if (!statesPromise) {
+          statesPromise = Promise.all([app.loadD3(), fetch(STATES_URL).then(response => {
+            if (!response.ok) throw new Error("US states data request failed.");
+            return response.json();
+          })]).then(([, geo]) => {
+            d3 = window.d3;
+            states = geo.features.filter(feature => STATE_FACTS[feature.properties.postal]).map(feature => {
+              const code = feature.properties.postal;
+              const facts = STATE_FACTS[code];
+              return { ...feature, id: code, name: feature.properties.name, capital: facts[0], city: facts[1], capitalPoint: [facts[2], facts[3]], region: REGION_OF[code] };
+            });
+            setupMap();
+          }).catch(error => { statesPromise = null; throw error; });
+        }
+        return statesPromise;
+      }
+
+      function setupMap() {
+        svg = d3.select(svgNode).attr("viewBox", "0 0 " + WIDTH + " " + HEIGHT);
+        zoom = d3.zoom().scaleExtent([1, 8]).on("zoom", event => {
+          zoomK = event.transform.k;
+          if (scene) scene.attr("transform", event.transform);
+          sizeOverlays();
+        });
+        svg.call(zoom);
+        el("states-zoom-in").addEventListener("click", () => svg.transition().duration(180).call(zoom.scaleBy, 1.5));
+        el("states-zoom-out").addEventListener("click", () => svg.transition().duration(180).call(zoom.scaleBy, 1 / 1.5));
+        el("states-zoom-reset").addEventListener("click", resetZoom);
+      }
+
+      function resetZoom() {
+        if (svg) svg.transition().duration(250).call(zoom.transform, d3.zoomIdentity);
+      }
+
+      function regionStates() {
+        return region === "all" ? states : states.filter(state => state.region === region);
+      }
+
+      function drawMap() {
+        const shown = regionStates();
+        const shownIds = new Set(shown.map(state => state.id));
+        projection = d3.geoAlbersUsa().fitExtent([[16, 16], [WIDTH - 16, HEIGHT - 16]], { type: "FeatureCollection", features: shown });
+        path = d3.geoPath(projection);
+        svg.selectAll("*").remove();
+        svg.call(zoom.transform, d3.zoomIdentity);
+        zoomK = 1;
+        scene = svg.append("g");
+        scene.append("g").selectAll("path").data(states.filter(state => !shownIds.has(state.id))).join("path")
+          .attr("class", "map-territory map-neighbor").attr("d", path);
+        scene.append("g").selectAll("path").data(shown).join("path")
+          .attr("class", "country state-shape")
+          .attr("data-state", state => state.id)
+          .attr("d", path)
+          .attr("tabindex", 0)
+          .attr("role", "button")
+          .attr("aria-label", state => state.name)
+          .on("click", (event, state) => choose(state))
+          .on("keydown", (event, state) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); choose(state); } });
+        // Tap targets for states that are too small to hit easily.
+        const tiny = shown.filter(state => path.area(state) < 260);
+        scene.append("g").selectAll("circle").data(tiny).join("circle")
+          .attr("class", "state-hit")
+          .attr("cx", state => path.centroid(state)[0])
+          .attr("cy", state => path.centroid(state)[1])
+          .on("click", (event, state) => choose(state));
+        scene.append("g").attr("class", "state-capitals");
+        scene.append("g").attr("class", "state-labels");
+        el("states-loading").hidden = true;
+        renderOverlays();
+      }
+
+      function stateNode(id) {
+        return svg.select('.state-shape[data-state="' + id + '"]');
+      }
+
+      function renderOverlays() {
+        if (!scene) return;
+        // Capital dots: everywhere in learn mode; only the current target in "name the capital".
+        const dotStates = mode === "learn" ? regionStates()
+          : mode === "capital" && round && round.target ? [round.target] : [];
+        scene.select(".state-capitals").selectAll("circle").data(dotStates, state => state.id).join("circle")
+          .attr("class", state => "map-capital" + (state.id === (selected && selected.id) ? " is-selected" : ""))
+          .attr("cx", state => (projection(state.capitalPoint) || path.centroid(state))[0])
+          .attr("cy", state => (projection(state.capitalPoint) || path.centroid(state))[1]);
+        const labelled = mode === "learn" ? (selected ? [selected] : [])
+          : round ? regionStates().filter(state => round.done.has(state.id) || (round.revealed && round.target && state.id === round.target.id)) : [];
+        scene.select(".state-labels").selectAll("text").data(labelled, state => state.id).join("text")
+          .attr("class", "country-label state-label")
+          .attr("x", state => path.centroid(state)[0])
+          .attr("y", state => path.centroid(state)[1])
+          .text(state => mode === "learn" || mode === "find" ? state.name : state.id + " · " + state.capital);
+        sizeOverlays();
+      }
+
+      function sizeOverlays() {
+        if (!scene) return;
+        const box = svgNode.getBoundingClientRect();
+        const px = box.width ? WIDTH / box.width : 1;
+        scene.selectAll(".state-hit").attr("r", 7 * px / zoomK);
+        scene.selectAll(".map-capital").attr("r", 3.6 * px / zoomK);
+        scene.selectAll(".state-label").style("font-size", (11 * px / zoomK) + "px").style("stroke-width", (2.6 * px / zoomK) + "px");
+      }
+
+      // ---------- side card ----------
+      function setPrompt(caption, text) {
+        el("states-caption").textContent = caption;
+        el("states-target").textContent = text;
+      }
+
+      function setFeedback(text, kind) {
+        const feedback = el("states-feedback");
+        feedback.textContent = text;
+        feedback.dataset.state = kind || "idle";
+      }
+
+      function renderTries() {
+        const used = round ? round.tries : 0;
+        el("states-tries").textContent = mode === "capital" || mode === "learn" ? "" : "●".repeat(used) + "○".repeat(Math.max(0, MAX_TRIES - used));
+      }
+
+      function renderProgress() {
+        if (!round) return;
+        const total = round.total;
+        const doneCount = round.done.size + round.missed;
+        el("states-progress-fill").style.width = (total ? doneCount / total * 100 : 0) + "%";
+        el("states-progress-text").textContent = round.score + " / " + total + " correct";
+        const current = round.answered ? doneCount : doneCount + 1;
+        el("states-count").textContent = round.target ? "State " + Math.min(current, total) + " of " + total : "";
+      }
+
+      function clearMarks() {
+        if (!svg) return;
+        svg.selectAll(".state-shape").classed("is-wrong", false).classed("is-target", false).classed("is-learn-selected", false);
+      }
+
+      function showLearn(state) {
+        selected = state;
+        clearMarks();
+        stateNode(state.id).classed("is-learn-selected", true);
+        setPrompt("State", state.name);
+        el("states-details").hidden = false;
+        el("states-detail-capital").textContent = state.capital;
+        el("states-detail-city").textContent = state.city + (state.city === state.capital ? " (also the capital)" : "");
+        el("states-detail-postal").textContent = state.id;
+        el("states-detail-region").textContent = REGIONS[state.region].name;
+        renderOverlays();
+      }
+
+      // ---------- quiz rounds ----------
+      function startRound() {
+        const pool = regionStates();
+        round = { order: shuffle(pool), total: pool.length, index: -1, done: new Set(), missed: 0, score: 0, tries: 0, startedAt: Date.now(), streak: 0, bestStreak: 0,
+          key: "us:" + mode + ":" + region, previousBestStreak: app.readBest("us:" + mode + ":" + region).bestStreak || 0 };
+        svg.selectAll(".state-shape").classed("is-solved", false).classed("is-revealed", false);
+        el("states-results").hidden = true;
+        el("states-play-area").hidden = false;
+        nextQuestion();
+      }
+
+      function nextQuestion() {
+        round.index += 1;
+        round.tries = 0;
+        round.answered = false;
+        round.revealed = false;
+        clearMarks();
+        el("states-next").hidden = true;
+        el("states-show").hidden = mode === "capital";
+        el("states-skip").hidden = false;
+        if (round.index >= round.order.length) { finishRound(); return; }
+        round.target = round.order[round.index];
+        const target = round.target;
+        if (mode === "find") {
+          setPrompt("Find this state", target.name);
+          setFeedback("Click the state on the map.");
+        } else if (mode === "capfind") {
+          setPrompt("Which state's capital is", target.capital + "?");
+          setFeedback("Click the state on the map.");
+        } else {
+          setPrompt("What is the capital of", target.name + "?");
+          setFeedback("Pick the capital city.");
+          stateNode(target.id).classed("is-target", true);
+          renderChoices(target);
+        }
+        if (mode !== "capital") el("states-choices").replaceChildren();
+        renderTries();
+        renderProgress();
+        renderOverlays();
+      }
+
+      function renderChoices(target) {
+        const sameRegion = states.filter(state => state.region === target.region && state.id !== target.id);
+        const others = shuffle(sameRegion).concat(shuffle(states.filter(state => state.region !== target.region)));
+        const labels = new Set([target.capital]);
+        const picks = [];
+        for (const state of others) {
+          if (picks.length >= 3) break;
+          if (labels.has(state.capital)) continue;
+          labels.add(state.capital);
+          picks.push(state);
+        }
+        const box = el("states-choices");
+        box.replaceChildren();
+        shuffle([target].concat(picks)).forEach((state, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "quick-choice";
+          button.dataset.id = state.id;
+          const key = document.createElement("span");
+          key.className = "quick-key";
+          key.setAttribute("aria-hidden", "true");
+          key.textContent = index + 1;
+          const label = document.createElement("span");
+          label.textContent = state.capital;
+          button.append(key, label);
+          button.addEventListener("click", () => answerCapital(state));
+          box.appendChild(button);
+        });
+      }
+
+      function markRight(message) {
+        const target = round.target;
+        round.answered = true;
+        round.done.add(target.id);
+        round.score += 1;
+        round.streak += 1;
+        round.bestStreak = Math.max(round.bestStreak, round.streak);
+        stateNode(target.id).classed("is-target", false).classed("is-solved", true);
+        setFeedback(message, "right");
+        afterAnswer();
+      }
+
+      function markMissed(message) {
+        const target = round.target;
+        round.answered = true;
+        round.revealed = true;
+        round.missed += 1;
+        round.streak = 0;
+        stateNode(target.id).classed("is-target", false).classed("is-revealed", true);
+        setFeedback(message, "wrong");
+        focusState(target);
+        afterAnswer();
+      }
+
+      function afterAnswer() {
+        el("states-show").hidden = true;
+        el("states-skip").hidden = true;
+        el("states-next").hidden = false;
+        el("states-next").textContent = round.index + 1 >= round.order.length ? "See results" : "Next";
+        el("states-next").focus({ preventScroll: true });
+        renderProgress();
+        renderOverlays();
+      }
+
+      function answerCapital(state) {
+        if (!round || round.answered) return;
+        const target = round.target;
+        el("states-choices").querySelectorAll(".quick-choice").forEach(button => {
+          button.disabled = true;
+          if (button.dataset.id === target.id) button.classList.add("is-correct");
+          else if (button.dataset.id === state.id) button.classList.add("is-wrong");
+        });
+        if (state.id === target.id) markRight("Correct! " + target.capital + " is the capital of " + target.name + ".");
+        else markMissed("Not quite. The capital of " + target.name + " is " + target.capital + ".");
+      }
+
+      function choose(state) {
+        if (mode === "learn") { showLearn(state); return; }
+        if (!round || round.answered || mode === "capital") return;
+        const target = round.target;
+        if (state.id === target.id) {
+          markRight(mode === "find" ? "Correct! That's " + target.name + "." : "Correct! " + target.capital + " is the capital of " + target.name + ".");
+          return;
+        }
+        round.tries += 1;
+        stateNode(state.id).classed("is-wrong", true);
+        renderTries();
+        if (round.tries >= MAX_TRIES) {
+          markMissed(mode === "find" ? "That was " + state.name + ". " + target.name + " is highlighted now."
+            : target.capital + " is the capital of " + target.name + ", highlighted now.");
+        } else {
+          const left = MAX_TRIES - round.tries;
+          setFeedback("Not quite, that's " + state.name + ". " + left + (left === 1 ? " guess" : " guesses") + " left.", "wrong");
+        }
+      }
+
+      function focusState(state) {
+        const [[x0, y0], [x1, y1]] = path.bounds(state);
+        const size = Math.max(x1 - x0, y1 - y0, 20);
+        const k = Math.min(4, Math.max(1, HEIGHT * 0.35 / size));
+        const cx = (x0 + x1) / 2;
+        const cy = (y0 + y1) / 2;
+        svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate(WIDTH / 2 - k * cx, HEIGHT / 2 - k * cy).scale(k));
+      }
+
+      function finishRound() {
+        round.target = null;
+        const total = round.total;
+        const timeMs = Date.now() - round.startedAt;
+        const accuracy = Math.round(round.score / total * 100);
+        const newBests = app.recordRound(round.key, { accuracy, bestStreak: round.bestStreak, timeMs }, round.previousBestStreak);
+        el("states-play-area").hidden = true;
+        el("states-results").hidden = false;
+        el("states-results-title").textContent = round.score + " / " + total;
+        el("states-results-text").textContent = accuracy + "% correct in " + app.formatDuration(timeMs) + ". " + (newBests.length ? newBests.join(" ") : "");
+        app.renderBestLine(el("states-results-best"), round.key);
+        el("states-count").textContent = "Finished";
+        resetZoom();
+        renderProgress();
+        renderOverlays();
+      }
+
+      el("states-show").addEventListener("click", () => {
+        if (!round || round.answered || !round.target) return;
+        markMissed(mode === "find" ? "Here's " + round.target.name + "."
+          : round.target.capital + " is the capital of " + round.target.name + ".");
+      });
+      el("states-skip").addEventListener("click", () => {
+        if (!round || round.answered || !round.target) return;
+        round.order.push(round.target);
+        round.streak = 0;
+        nextQuestion();
+        setFeedback("Skipped. It will come back later.");
+      });
+      el("states-next").addEventListener("click", () => {
+        if (!round || !round.answered) return;
+        resetZoom();
+        nextQuestion();
+      });
+      el("states-again").addEventListener("click", () => { resetZoom(); startRound(); });
+      el("states-region").addEventListener("change", event => {
+        const base = { learn: "#us-states-learn", find: "#us-states-quiz", capital: "#us-capitals-quiz", capfind: "#us-capitals-find" }[mode];
+        window.location.hash = base + (event.target.value === "all" ? "" : "-" + event.target.value);
+      });
+      document.addEventListener("keydown", event => {
+        if (view.hidden || mode !== "capital" || !round || round.answered || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (/^[1-4]$/.test(event.key)) {
+          const button = el("states-choices").children[Number(event.key) - 1];
+          if (button) { event.preventDefault(); button.click(); }
+        }
+      });
+
+      // ---------- routing ----------
+      function showMenu() {
+        mode = null;
+        round = null;
+        el("states-menu").hidden = false;
+        el("states-play").hidden = true;
+        el("states-title").textContent = "United States";
+        el("states-description").textContent = "Learn all 50 states and their capitals, then quiz yourself.";
+        view.querySelectorAll("[data-states-best]").forEach(line => app.renderBestLine(line, line.dataset.statesBest));
+      }
+
+      function open(nextMode, nextRegion) {
+        mode = nextMode;
+        region = nextRegion || "all";
+        selected = null;
+        round = null;
+        const info = MODES[mode];
+        el("states-menu").hidden = true;
+        el("states-play").hidden = false;
+        el("states-title").textContent = info.title + (region === "all" ? "" : " · " + REGIONS[region].name);
+        el("states-description").textContent = info.description;
+        el("states-mode-label").textContent = info.label;
+        el("states-region").value = region;
+        el("states-progress").hidden = mode === "learn";
+        el("states-details").hidden = true;
+        el("states-actions").hidden = mode === "learn";
+        el("states-results").hidden = true;
+        el("states-play-area").hidden = false;
+        el("states-choices").replaceChildren();
+        el("states-count").textContent = "";
+        el("states-map-title").textContent = region === "all" ? "United States map" : REGIONS[region].name + " map";
+        setPrompt(mode === "learn" ? "Choose a state" : "Loading", mode === "learn" ? "Click the map" : "…");
+        setFeedback(mode === "learn" ? "Click any state to learn about it." : "");
+        el("states-loading").hidden = false;
+        loadStates().then(() => {
+          if (mode !== nextMode) return;
+          drawMap();
+          if (mode !== "learn") startRound();
+        }).catch(error => {
+          console.error("US states could not load:", error);
+          el("states-loading").innerHTML = "<span>We couldn't load the map. Please check your connection and try again.</span>";
+        });
+      }
+
+      function routeStates() {
+        const match = window.GSH_ROUTE().match(/^#(us-states|us-states-learn|us-states-quiz|us-capitals-quiz|us-capitals-find)(?:-(northeast|midwest|south|west))?$/);
+        if (!match) { mode = null; round = null; return; }
+        if (match[1] === "us-states") { showMenu(); return; }
+        const nextMode = { "us-states-learn": "learn", "us-states-quiz": "find", "us-capitals-quiz": "capital", "us-capitals-find": "capfind" }[match[1]];
+        open(nextMode, match[2]);
+      }
+      window.addEventListener("hashchange", routeStates);
+      window.addEventListener("resize", sizeOverlays);
+      routeStates();
     })();
   </script>
   <dialog class="feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-title">
@@ -4730,7 +6403,7 @@
           from_name: "GeoStudyHub",
           type,
           message: text,
-          page: location.hash || "#home",
+          page: location.pathname + (location.hash || ""),
           botcheck: document.getElementById("feedback-botcheck").checked
         };
         if (email.value) { payload.email = email.value.trim(); payload.replyto = email.value.trim(); }
@@ -4752,6 +6425,83 @@
           setStatus(navigator.onLine === false ? "You seem to be offline. Please try again." : "Sorry, that didn't send. Please try again in a moment.", "error");
         }
       });
+    })();
+  </script>
+  <div class="consent-banner" id="consent-banner" role="region" aria-label="Cookie choice" hidden>
+    <p><strong>Can we count visits?</strong> We use Google Analytics cookies to see which quizzes people use, so we know what to improve. Nothing is sold. <a href="/privacy.html">Privacy</a></p>
+    <div class="consent-actions">
+      <button type="button" class="consent-decline" id="consent-decline">No thanks</button>
+      <button type="button" class="consent-accept" id="consent-accept">Allow</button>
+    </div>
+  </div>
+
+  <script>
+    // Google Analytics, counting each section (World map, Capitals, Flags…) as its own page.
+    // Visitors in Europe/UK are asked first; everyone can change their choice on /privacy.html.
+    (() => {
+      const GA_ID = "G-XXXXXXXXXX";
+      const CONSENT_KEY = "geostudyhub-analytics";
+      if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID) || GA_ID === "G-XXXXXXXXXX") return;
+      let choice = null;
+      try { choice = localStorage.getItem(CONSENT_KEY); } catch (error) { /* storage blocked */ }
+      const zone = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+      const askFirst = zone.startsWith("Europe/") || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(zone);
+      const banner = document.getElementById("consent-banner");
+
+      function remember(value) {
+        try { localStorage.setItem(CONSENT_KEY, value); } catch (error) { /* storage blocked */ }
+      }
+
+      function virtualPath() {
+        const route = window.GSH_ROUTE().replace(/^#/, "");
+        return !route || route === "home" ? "/" : "/" + route;
+      }
+
+      let started = false;
+      function start() {
+        if (started) return;
+        started = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function gtag() { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", GA_ID, {
+          send_page_view: false,
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false
+        });
+        const tag = document.createElement("script");
+        tag.async = true;
+        tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
+        document.head.appendChild(tag);
+        let lastPath = null;
+        const sendView = () => {
+          const path = virtualPath();
+          if (path === lastPath) return;
+          lastPath = path;
+          window.gtag("event", "page_view", {
+            page_path: path,
+            page_location: window.location.origin + path,
+            page_title: document.title
+          });
+        };
+        sendView();
+        window.addEventListener("hashchange", () => setTimeout(sendView, 0));
+      }
+
+      if (choice === "granted" || (!choice && !askFirst)) {
+        start();
+      } else if (!choice && banner) {
+        banner.hidden = false;
+        document.getElementById("consent-accept").addEventListener("click", () => {
+          remember("granted");
+          banner.hidden = true;
+          start();
+        });
+        document.getElementById("consent-decline").addEventListener("click", () => {
+          remember("denied");
+          banner.hidden = true;
+        });
+      }
     })();
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "89ffa6744c7741859c9367a3fbdc4aef"}'></script><!-- End Cloudflare Web Analytics -->

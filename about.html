@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About GeoStudyHub – Free Geography Quizzes for Everyone</title>
+  <meta name="description" content="GeoStudyHub is a free geography study site: interactive world map quizzes, capitals, flags, oceans, seas, lakes and rivers, plus a daily challenge. No sign-up, works on any device.">
+  <link rel="canonical" href="https://geostudyhub.com/about.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --paper: #eef3f4; --surface: #fff; --ink: #1d3442; --muted: #5f727c; --line: #dce6e8; --accent: #397c91; --accent-dark: #285d70; }
+    :root[data-theme="dark"] { color-scheme: dark; --paper: #10191f; --surface: #1b2a32; --ink: #e4edf0; --muted: #a4b4ba; --line: #354850; --accent: #5799a3; --accent-dark: #a6d0d9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    .page { width: min(760px, 100%); margin: 0 auto; padding: 28px 22px 60px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; text-decoration: none; }
+    .brand::before { content: "←"; color: var(--accent); }
+    h1 { margin: 26px 0 4px; font-family: Manrope, sans-serif; font-size: 34px; letter-spacing: -1px; line-height: 1.2; }
+    .updated { margin: 0 0 24px; color: var(--muted); font-size: 13px; }
+    .card { margin-bottom: 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    h2 { margin: 0 0 8px; font-family: Manrope, sans-serif; font-size: 18px; letter-spacing: -.3px; }
+    p, li { color: var(--muted); font-size: 15px; }
+    p { margin: 0 0 10px; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 0; padding-left: 20px; }
+    li + li { margin-top: 6px; }
+    strong { color: var(--ink); }
+    a { color: var(--accent-dark); font-weight: 600; }
+    .choice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+    .choice button { min-height: 38px; padding: 0 16px; border-radius: 9px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; }
+    #analytics-on { border: 0; background: var(--accent); color: #fff; }
+    #analytics-off { border: 1px solid var(--line); background: transparent; color: var(--muted); }
+    #analytics-status { width: 100%; margin: 4px 0 0; font-size: 13px; }
+  </style>
+  <script>
+    try {
+      const saved = localStorage.getItem("geostudyhub-theme");
+      const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.dataset.theme = "dark";
+    } catch (error) { /* storage blocked */ }
+  </script>
+</head>
+<body>
+  <main class="page">
+    <a class="brand" href="/">GeoStudyHub</a>
+    <h1>About GeoStudyHub</h1>
+    <p class="updated">Free geography practice for students, teachers, and the curious.</p>
+
+    <section class="card">
+      <h2>Why this site exists</h2>
+      <p>GeoStudyHub started with a simple idea: learning where places are should feel like a game, not a chore. Everything here is free, needs no account, and works on phones, tablets, and computers, so you can practice for five minutes on the bus or an hour before a test.</p>
+    </section>
+
+    <section class="card">
+      <h2>What you can study</h2>
+      <ul>
+        <li><strong>World map:</strong> find all 197 countries, or learn each country's name, capital, and flag by clicking the map.</li>
+        <li><strong>Continents:</strong> practice one region at a time, from Africa to Oceania, or find all seven continents.</li>
+        <li><strong>Capitals:</strong> learn every capital city on the map, then quiz yourself both ways.</li>
+        <li><strong>Flags:</strong> identify the flags of every country, or narrow it down by continent.</li>
+        <li><strong>Bodies of water:</strong> explore the oceans, major seas, lakes, and rivers.</li>
+        <li><strong>Quick quiz &amp; daily challenge:</strong> 10 mixed questions at Easy, Medium, or Hard, plus a new challenge every day that everyone shares.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>For teachers and parents</h2>
+      <p>There is nothing to install and no sign-up, so students can start straight from a link. Each quiz shows progress and a results summary at the end, and personal bests are saved on the student's own device. Ideas for classroom features are very welcome. Use the feedback link below.</p>
+    </section>
+
+    <section class="card">
+      <h2>Where the information comes from</h2>
+      <p>Map shapes for countries, oceans, seas, lakes, and rivers come from <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>, a free public-domain map dataset. Flag images are provided by <a href="https://flagcdn.com/" rel="noopener">flagcdn.com</a>. Country names and capitals have been checked by hand. Where a country has more than one capital, the quizzes use the main one and show the full official answer.</p>
+      <p>Borders and names can be sensitive. The maps follow common international usage, and a few disputed areas (such as Western Sahara) are shown but not quizzed.</p>
+    </section>
+
+    <section class="card">
+      <h2>Spotted a mistake? Have an idea?</h2>
+      <p>GeoStudyHub improves every week based on what visitors tell us. Use the <a href="/">Send feedback</a> link at the bottom of any page. Every message is read.</p>
+      <p>See also our <a href="/privacy.html">Privacy &amp; cookies</a> page.</p>
+    </section>
+  </main>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "89ffa6744c7741859c9367a3fbdc4aef"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

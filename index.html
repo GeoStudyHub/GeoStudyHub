@@ -695,6 +695,8 @@
 
     /* Land outside the continent being studied: faint context only. */
     .map-territory.map-neighbor { fill: #edf3f3; opacity: 1; }
+    .us-lake { fill: #cfe5eb; stroke: none; pointer-events: none; }
+    :root[data-theme="dark"] .us-lake { fill: #1f3d47; }
     .map-territory.is-info { pointer-events: auto; cursor: help; }
     :root[data-theme="dark"] .map-territory.map-neighbor { fill: #1d2d34; }
 
@@ -913,6 +915,14 @@
 
     /* Round progress, results and personal bests */
     .round-progress { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+    .round-size { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 14px; }
+    .round-size[hidden] { display: none; }
+    .round-size-label { margin-right: 2px; color: #82908c; font-size: 10px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; }
+    .round-size button { min-height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; }
+    .round-size button:hover { border-color: #aacbd0; color: var(--ink); }
+    .round-size button[aria-pressed="true"] { border-color: var(--game-green); background: var(--game-green); color: #fff; }
+    .flag-quiz-content > .round-size { margin: 0; padding: 10px 20px 0; }
+    :root[data-theme="dark"] .round-size-label { color: var(--muted); }
     .round-progress-track { flex: 1; height: 6px; overflow: hidden; border-radius: 99px; background: var(--blue-soft); }
     .round-progress-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--game-green); transition: width .35s ease; }
     .round-progress-text { color: var(--muted); font-size: 11px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -1527,6 +1537,7 @@
     .states-choices .quick-choice { min-height: 44px; font-size: 13px; }
     .states-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 0; }
     .states-details div { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+    .states-details .states-more { grid-column: 1 / -1; padding: 0; border: 0; }
     .states-details dt { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
     .states-details dd { margin: 2px 0 0; color: var(--ink); font-size: 14px; font-weight: 700; }
     .states-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
@@ -1613,6 +1624,16 @@
     .quick-dot { width: 11px; height: 11px; border-radius: 3px; background: var(--line); }
     .quick-dot.is-right { background: #55a6a0; }
     .quick-dot.is-wrong { background: #e39282; }
+    .quick-dot.is-hinted { background: #e2bd4f; }
+    .quick-buttons { display: flex; flex: none; align-items: center; gap: 8px; }
+    .quick-hint { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 4px 14px 4px 11px; border: 1.5px solid #e0b948; border-radius: 10px; background: #fdf6dc; color: #7a5c0c; cursor: pointer; font: inherit; font-size: 15px; font-weight: 800; line-height: 1.1; box-shadow: 0 2px 6px rgb(224 185 72 / 25%); }
+    .quick-hint:hover { background: #fbeec0; }
+    .quick-hint svg { width: 20px; height: 20px; flex: none; }
+    .quick-hint-text { display: grid; text-align: left; }
+    .quick-hint-label { font-size: 9px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; opacity: .8; }
+    .quick-hint[hidden] { display: none; }
+    .quick-choice.is-eliminated { opacity: .35; text-decoration: line-through; }
+    :root[data-theme="dark"] .quick-hint { border-color: #a88a35; background: #2f2a18; color: #f0d27a; box-shadow: none; }
     .quick-results .quick-card { text-align: center; }
     .quick-results-text { margin: 0 auto 8px; max-width: 520px; color: var(--muted); font-size: 14px; line-height: 1.6; }
     .quick-emoji { margin: 0 0 6px; font-size: 22px; letter-spacing: 2px; }
@@ -1809,6 +1830,7 @@
             <p class="subsection-label row-label row-learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/></svg>Learn</p>
             <ul class="subsection-list">
                 <li><a class="learn-link" href="#us-states-learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/></svg>States & capitals</a></li>
+                <li><a class="learn-link" href="/states/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/></svg>State facts</a></li>
             </ul>
           </article>
 
@@ -1876,6 +1898,7 @@
         <h2 id="explore-heading">Every quiz on GeoStudyHub</h2>
         <ul>
           <li><a href="/countries/">All 197 countries: facts, flags &amp; maps</a></li>
+          <li><a href="/states/">All 50 US states: capitals, flags &amp; maps</a></li>
           <li><a href="/world-map-quiz/">World map quiz</a></li>
           <li><a href="/world-capitals-quiz/">World capitals quiz</a></li>
           <li><a href="/flag-quiz/">Flag quiz</a></li>
@@ -2082,6 +2105,7 @@
                 <div class="round-progress-track" aria-hidden="true"><span class="round-progress-fill" id="round-progress-fill"></span></div>
                 <span class="round-progress-text" id="round-progress-text">0 found</span>
               </div>
+              <div class="round-size" id="map-round-size" hidden></div>
               <div class="round-results" id="round-results" hidden></div>
               <div id="quiz-play">
               <div class="country-prompt" aria-live="polite">
@@ -2133,6 +2157,7 @@
                 <div class="round-progress-track" aria-hidden="true"><span class="round-progress-fill" id="capital-progress-fill"></span></div>
                 <span class="round-progress-text" id="capital-progress-text">0 found</span>
               </div>
+              <div class="round-size" id="capital-round-size" hidden></div>
               <div class="round-results" id="capital-results" hidden></div>
               <div id="capital-play">
                 <label class="capital-scope">
@@ -2273,6 +2298,7 @@
                 <div class="round-progress-track" aria-hidden="true"><span class="round-progress-fill" id="flag-progress-fill"></span></div>
                 <span class="round-progress-text" id="flag-progress-text">0 found</span>
               </div>
+              <div class="round-size" id="flag-round-size" hidden></div>
               <div class="round-results" id="flag-results" hidden></div>
               <div class="flag-question-area" id="flag-play">
                 <p class="flag-question-label">Which country does this flag belong to?</p>
@@ -2525,6 +2551,7 @@
                 <div class="round-progress-track"><span class="round-progress-fill" id="states-progress-fill"></span></div>
                 <span class="round-progress-text" id="states-progress-text"></span>
               </div>
+              <div class="round-size" id="states-round-size" hidden></div>
               <label class="capital-scope">Region
                 <select id="states-region">
                   <option value="all">All 50 states</option>
@@ -2544,6 +2571,7 @@
                   <div><dt>Largest city</dt><dd id="states-detail-city"></dd></div>
                   <div><dt>Abbreviation</dt><dd id="states-detail-postal"></dd></div>
                   <div><dt>Region</dt><dd id="states-detail-region"></dd></div>
+                  <div class="states-more"><a class="learn-more" id="states-detail-more">Read more</a></div>
                 </dl>
                 <div class="quick-choices states-choices" id="states-choices"></div>
                 <p class="quick-feedback" id="states-feedback" role="status" aria-live="polite"></p>
@@ -2666,7 +2694,10 @@
               <p class="quick-feedback" id="quick-feedback" role="status" aria-live="polite"></p>
               <div class="quick-actions">
                 <ol class="quick-dots" id="quick-dots" aria-label="Your answers so far"></ol>
-                <button class="next-button" id="quick-next" type="button" hidden>Next question</button>
+                <div class="quick-buttons">
+                  <button class="quick-hint" id="quick-hint" type="button" title="Remove two wrong answers. A correct answer after a hint shows as yellow."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg><span class="quick-hint-text"><span class="quick-hint-label">Hint</span>50/50</span></button>
+                  <button class="next-button" id="quick-next" type="button" hidden>Next question</button>
+                </div>
               </div>
             </div>
           </div>
@@ -3467,6 +3498,69 @@
         document.getElementById(prefix + "-text").textContent = found + " / " + total + " " + noun + " found";
       }
 
+      // Round length: how many questions a quiz round asks. Saved on this device; new visitors start at 10.
+      const ROUND_SIZE_KEY = "geostudyhub-round-size";
+      const ROUND_SIZES = [10, 25, 50];
+      const CONTINENT_SIZES = { Africa: 54, Asia: 49, Europe: 45, "North America": 23, "South America": 12, Oceania: 14 };
+
+      function readRoundSize() {
+        try {
+          const saved = localStorage.getItem(ROUND_SIZE_KEY);
+          return saved === "all" || ROUND_SIZES.includes(Number(saved)) ? saved : "10";
+        } catch (error) {
+          return "10";
+        }
+      }
+
+      // Number of questions for a pool of `total`, or 0 when the round covers the whole pool.
+      function roundSize(total) {
+        const saved = readRoundSize();
+        return saved === "all" || Number(saved) >= total ? 0 : Number(saved);
+      }
+
+      // Personal bests are kept per length, so a 10-question time never competes with a full round.
+      function roundSuffix(total) {
+        const size = roundSize(total);
+        return size ? ":" + size : "";
+      }
+
+      function sampleIds(items, count) {
+        const copy = items.slice();
+        for (let index = copy.length - 1; index > 0; index -= 1) {
+          const other = Math.floor(Math.random() * (index + 1));
+          [copy[index], copy[other]] = [copy[other], copy[index]];
+        }
+        return new Set(copy.slice(0, count).map(item => item.id));
+      }
+
+      function renderRoundSize(container, total) {
+        if (!container) return;
+        const options = ROUND_SIZES.filter(size => size < total);
+        container.hidden = !total || !options.length;
+        if (container.hidden) return;
+        const current = roundSize(total) || "all";
+        const signature = total + "|" + current;
+        if (container.dataset.signature === signature) return;
+        container.dataset.signature = signature;
+        container.replaceChildren();
+        const label = document.createElement("span");
+        label.className = "round-size-label";
+        label.textContent = "Questions";
+        container.appendChild(label);
+        options.concat(["all"]).forEach(size => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = size === "all" ? "All " + total : String(size);
+          button.setAttribute("aria-pressed", String(String(current) === String(size)));
+          button.addEventListener("click", () => {
+            try { localStorage.setItem(ROUND_SIZE_KEY, String(size)); } catch (error) { /* storage blocked */ }
+            // Restart the current quiz with the new length.
+            window.dispatchEvent(new HashChangeEvent("hashchange"));
+          });
+          container.appendChild(button);
+        });
+      }
+
       // Country fact pages live at /country/<slug>/ (same rule as tools/build_countries.py).
       function countrySlug(name) {
         return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
@@ -3577,6 +3671,7 @@
           skipped: document.getElementById("flag-skipped")
         };
         let countryPool = [];
+        let fullPool = [];
         let currentCountry = null;
         let currentChoices = [];
         let previousCountryId = null;
@@ -3610,6 +3705,7 @@
           stats.streak.textContent = bestStreak;
           stats.skipped.textContent = skipped;
           renderProgress("flag-progress", solvedFlagIds.size, countryPool.length, "flags");
+          renderRoundSize(document.getElementById("flag-round-size"), fullPool.length);
           renderBestLine(flagBest, roundKey);
         }
 
@@ -3618,6 +3714,9 @@
         }
 
         function resetFlagRound() {
+          const size = roundSize(fullPool.length);
+          const ids = size ? sampleIds(fullPool, size) : null;
+          countryPool = ids ? fullPool.filter(country => ids.has(country.id)) : fullPool.slice();
           solvedFlagIds.clear();
           score = 0;
           streak = 0;
@@ -3641,10 +3740,14 @@
           flagPlay.hidden = true;
           questionNumber.textContent = "Complete";
           renderRoundResults(flagResults, {
-            summary: "You named all " + countryPool.length + " " + (activeContinent ? activeContinent + " " : "") + "flags.",
+            summary: countryPool.length < fullPool.length
+              ? "You named all " + countryPool.length + " flags in this " + (activeContinent ? activeContinent + " " : "") + "round."
+              : "You named all " + countryPool.length + " " + (activeContinent ? activeContinent + " " : "") + "flags.",
             stats: [["Correct", score], ["Accuracy", accuracy + "%"], ["Best streak", bestStreak], ["Skipped", skipped]],
             newBests,
-            shareText: "I named all " + countryPool.length + " " + (activeContinent ? activeContinent + " " : "") + "flags with " + accuracy +
+            shareText: (countryPool.length < fullPool.length
+              ? "I named " + countryPool.length + " random " + (activeContinent ? activeContinent + " " : "") + "flags with "
+              : "I named all " + countryPool.length + " " + (activeContinent ? activeContinent + " " : "") + "flags with ") + accuracy +
               "% accuracy (best streak " + bestStreak + ") on GeoStudyHub 🏳️\n" + shareUrl(),
             onPlayAgain: () => {
               resetFlagRound();
@@ -3713,7 +3816,7 @@
         }
 
         function renderChoices() {
-          const distractors = shuffle(countryPool.filter(country => country.id !== currentCountry.id)).slice(0, 3);
+          const distractors = shuffle(fullPool.filter(country => country.id !== currentCountry.id)).slice(0, 3);
           currentChoices = shuffle([currentCountry].concat(distractors));
           choicesElement.replaceChildren();
           currentChoices.forEach(country => {
@@ -3830,6 +3933,7 @@
           previousCountryId = null;
           if (continentMode && !activeContinent) {
             countryPool = [];
+            fullPool = [];
             roundKey = null;
             flagResults.hidden = true;
             flagPlay.hidden = false;
@@ -3839,13 +3943,13 @@
             return;
           }
 
-          countryPool = activeContinent
+          fullPool = activeContinent
             ? allCountries.filter(country => country.continent === activeContinent)
             : allCountries.slice();
           continentCount.textContent = activeContinent
-            ? countryPool.length + " country flags in " + activeContinent + "."
+            ? fullPool.length + " country flags in " + activeContinent + "."
             : "";
-          if (countryPool.length < 4) {
+          if (fullPool.length < 4) {
             showEmptyState("Not enough flags for this quiz", "Choose another continent or practice all countries.");
             return;
           }
@@ -3854,7 +3958,7 @@
           errorMessage.hidden = true;
           loading.hidden = true;
           quizContent.hidden = false;
-          const key = "flags:" + (activeContinent || "all");
+          const key = "flags:" + (activeContinent || "all") + roundSuffix(fullPool.length);
           if (key !== roundKey) {
             roundKey = key;
             resetFlagRound();
@@ -4021,6 +4125,8 @@
         const mapBest = document.getElementById("map-best");
         let missed = 0;
         let roundKey = null;
+        // The countries picked for a shorter round (null = every country on the map).
+        let roundIds = null;
         let roundFinished = false;
         let roundStartBestStreak = 0;
 
@@ -4088,7 +4194,13 @@
         }
 
         function quizTargets() {
-          return continentsQuiz ? continentTargets : countries;
+          if (continentsQuiz) return continentTargets;
+          return roundIds ? countries.filter(country => roundIds.has(country.id)) : countries;
+        }
+
+        // How many countries the current map (or capitals) quiz covers in full.
+        function mapPoolSize() {
+          return activeContinent ? CONTINENT_SIZES[activeContinent] || 0 : COUNTRY_CODES.size;
         }
 
         function targetNoun() {
@@ -4283,11 +4395,12 @@
           const targets = quizTargets();
           renderProgress("round-progress", targets.filter(target => solvedCountryIds.has(target.id)).length,
             targets.length, continentsQuiz ? "continents" : "countries");
+          renderRoundSize(document.getElementById("map-round-size"), continentsQuiz ? 0 : mapPoolSize());
           renderBestLine(mapBest, roundKey);
         }
 
         function currentRoundKey() {
-          return "map:" + (continentsQuiz ? "continents" : activeContinent || "world");
+          return "map:" + (continentsQuiz ? "continents" : (activeContinent || "world") + roundSuffix(mapPoolSize()));
         }
 
         function allTargetsSolved() {
@@ -4305,6 +4418,7 @@
           missed = 0;
           questionCount = 0;
           currentCountry = null;
+          roundIds = null;
           roundFinished = false;
           roundStartBestStreak = readBest(roundKey).bestStreak || 0;
           resetTimer();
@@ -4330,7 +4444,9 @@
           renderRoundResults(roundResults, {
             summary: continentsQuiz
               ? "You found all seven continents."
-              : "You found all " + total + " countries" + (activeContinent ? " in " + activeContinent : "") + ".",
+              : roundIds
+                ? "You found all " + total + " countries in this " + (activeContinent || "world") + " round."
+                : "You found all " + total + " countries" + (activeContinent ? " in " + activeContinent : "") + ".",
             stats: [
               ["Accuracy", accuracy + "%"],
               ["Best streak", bestStreak],
@@ -4339,7 +4455,8 @@
             ],
             newBests,
             shareText: (continentsQuiz ? "I found all 7 continents"
-              : "I found all " + total + " countries" + (activeContinent ? " in " + activeContinent : " on the world map")) +
+              : (roundIds ? "I found " + total + " random countries" : "I found all " + total + " countries") +
+                (activeContinent ? " in " + activeContinent : " on the world map")) +
               " with " + accuracy + "% accuracy" + (timeMs > 0 ? " in " + formatDuration(timeMs) : "") + " on GeoStudyHub 🌍\n" + shareUrl(),
             onPlayAgain: () => {
               resetRoundState();
@@ -4505,6 +4622,14 @@
           if (correctAdvanceTimeout) {
             window.clearTimeout(correctAdvanceTimeout);
             correctAdvanceTimeout = null;
+          }
+          // Pick this round's countries once the map for it is drawn.
+          if (!continentsQuiz && !roundIds && questionCount === 0) {
+            const size = roundSize(countries.length);
+            if (size) {
+              roundIds = sampleIds(countries, size);
+              updateStats();
+            }
           }
           clearCountryStyles();
           roundComplete = false;
@@ -4769,7 +4894,8 @@
         }
 
         function capitalPool() {
-          return countries.filter(country => CAPITALS[country.id]);
+          const all = countries.filter(country => CAPITALS[country.id]);
+          return capitalQuiz.ids ? all.filter(country => capitalQuiz.ids.has(country.id)) : all;
         }
 
         function capitalAllSolved() {
@@ -4794,6 +4920,7 @@
           const pool = capitalPool();
           renderProgress("capital-progress", pool.filter(country => capitalQuiz.solved.has(country.id)).length,
             pool.length, capitalsMode.ask === "capital" ? "capitals" : "countries");
+          renderRoundSize(document.getElementById("capital-round-size"), mapPoolSize());
           renderBestLine(mapBest, capitalQuiz.key);
         }
 
@@ -4810,7 +4937,7 @@
 
         function capitalReset() {
           Object.assign(capitalQuiz, {
-            solved: new Set(), revealed: new Set(), current: null, previousId: null, wrong: 0, questionCount: 0,
+            solved: new Set(), revealed: new Set(), current: null, previousId: null, wrong: 0, questionCount: 0, ids: null,
             score: 0, streak: 0, bestStreak: 0, skipped: 0, missed: 0, answered: false, finished: false
           });
           capitalQuiz.startBestStreak = readBest(capitalQuiz.key).bestStreak || 0;
@@ -4820,7 +4947,7 @@
 
         // Called before the map is drawn, so solved countries are coloured correctly.
         function prepareCapitalRound() {
-          const key = "capitals:" + capitalsMode.ask + ":" + (activeContinent || "world");
+          const key = "capitals:" + capitalsMode.ask + ":" + (activeContinent || "world") + roundSuffix(mapPoolSize());
           if (key !== capitalQuiz.key) {
             capitalQuiz.key = key;
             capitalReset();
@@ -4870,6 +4997,14 @@
         }
 
         function capitalNext() {
+          if (!capitalQuiz.ids && capitalQuiz.questionCount === 0) {
+            const all = countries.filter(country => CAPITALS[country.id]);
+            const size = roundSize(all.length);
+            if (size) {
+              capitalQuiz.ids = sampleIds(all, size);
+              capitalUpdateStats();
+            }
+          }
           if (capitalAllSolved()) {
             capitalFinish();
             return;
@@ -4981,10 +5116,13 @@
           renderRoundResults(capitalCard.results, {
             summary: (capitalsMode.ask === "capital"
               ? "You named all " + total + " capitals"
-              : "You matched all " + total + " capitals to their countries") + (activeContinent ? " in " + activeContinent : "") + ".",
+              : "You matched all " + total + " capitals to their countries") +
+              (capitalQuiz.ids ? " in this " + (activeContinent || "world") + " round." : (activeContinent ? " in " + activeContinent : "") + "."),
             stats: [["Correct", capitalQuiz.score], ["Accuracy", accuracy + "%"], ["Best streak", capitalQuiz.bestStreak], ["Skipped", capitalQuiz.skipped]],
             newBests,
-            shareText: (capitalsMode.ask === "capital" ? "I named all " + total + " capitals" : "I matched all " + total + " capitals to their countries") +
+            shareText: (capitalQuiz.ids
+              ? (capitalsMode.ask === "capital" ? "I named " + total + " random capitals" : "I matched " + total + " random capitals to their countries")
+              : (capitalsMode.ask === "capital" ? "I named all " + total + " capitals" : "I matched all " + total + " capitals to their countries")) +
               (activeContinent ? " in " + activeContinent : "") + " with " + accuracy + "% accuracy on GeoStudyHub 🏛️\n" + shareUrl(),
             onPlayAgain: () => {
               capitalReset();
@@ -5287,7 +5425,8 @@
       // Shared helpers for the Quick Quiz script below.
       window.GeoStudyHub = {
         loadD3, loadCountryData, COUNTRY_CODES, CAPITALS, quizCapital, countryName, countryContinent,
-        readBest, recordRound, renderBestLine, formatDuration, learnLink, shareOrCopy, shareUrl
+        readBest, recordRound, renderBestLine, formatDuration, learnLink, shareOrCopy, shareUrl,
+        roundSize, roundSuffix, renderRoundSize
       };
       window.addEventListener("hashchange", route);
       route();
@@ -5374,6 +5513,7 @@
       const choicesEl = el("quick-choices");
       const feedback = el("quick-feedback");
       const nextButton = el("quick-next");
+      const hintButton = el("quick-hint");
       const dots = el("quick-dots");
 
       let countriesPromise = null;
@@ -5713,7 +5853,7 @@
           const questions = buildQuestions(tiers, topics, rng);
           state = {
             mode, level, daily, dateKey, number: dailyNumber(), questions,
-            index: 0, score: 0, streak: 0, bestStreak: 0, marks: [], picks: [], startedAt: Date.now(),
+            index: 0, score: 0, streak: 0, bestStreak: 0, marks: [], picks: [], hints: [], startedAt: Date.now(),
             previousBestStreak: daily ? 0 : (app.readBest("quick:" + level).bestStreak || 0)
           };
           loading.hidden = true;
@@ -5762,6 +5902,8 @@
         feedback.textContent = "";
         feedback.dataset.state = "idle";
         nextButton.hidden = true;
+        state.hintUsed = false;
+        hintButton.hidden = question.choices.length < 4;
         choicesEl.replaceChildren();
         choicesEl.classList.toggle("is-flags", question.type === "pickflag");
         question.choices.forEach((choice, index) => {
@@ -5790,13 +5932,35 @@
         });
       }
 
+      // 50/50: grey out two wrong answers. The question then counts as "hinted" (yellow) if answered right.
+      function useHint() {
+        if (!state || state.answered || state.hintUsed) return;
+        const question = state.questions[state.index];
+        const wrong = [...choicesEl.querySelectorAll(".quick-choice")].filter(button => button.dataset.key !== question.answerKey);
+        for (let index = wrong.length - 1; index > 0; index -= 1) {
+          const other = Math.floor(Math.random() * (index + 1));
+          [wrong[index], wrong[other]] = [wrong[other], wrong[index]];
+        }
+        wrong.slice(0, 2).forEach(button => {
+          button.disabled = true;
+          button.classList.add("is-eliminated");
+        });
+        state.hintUsed = true;
+        hintButton.hidden = true;
+        feedback.dataset.state = "idle";
+        feedback.textContent = "Two wrong answers removed. A right answer now shows as 🟨.";
+      }
+      hintButton.addEventListener("click", useHint);
+
       function answer(key) {
         if (!state || state.answered) return;
         state.answered = true;
+        hintButton.hidden = true;
         const question = state.questions[state.index];
         const correct = key === question.answerKey;
         const picked = question.choices.find(choice => choice.key === key);
         state.marks.push(correct);
+        state.hints.push(Boolean(state.hintUsed));
         state.picks.push(picked ? picked.label : "");
         if (correct) {
           state.score += 1;
@@ -5824,7 +5988,7 @@
         feedback.textContent = correct ? question.right : question.wrong;
         const dot = dots.children[state.index];
         if (dot) {
-          dot.classList.add(correct ? "is-right" : "is-wrong");
+          dot.classList.add(correct ? (state.hintUsed ? "is-hinted" : "is-right") : "is-wrong");
           dot.setAttribute("aria-label", "Question " + (state.index + 1) + ": " + (correct ? "correct" : "wrong"));
         }
         updateHeader();
@@ -5850,9 +6014,11 @@
           score: state.score,
           total: state.questions.length,
           marks: state.marks,
+          hints: state.hints,
           timeMs,
           review: state.questions.map((question, index) => ({
             ok: state.marks[index],
+            hinted: Boolean(state.hints[index]),
             text: question.review,
             picked: state.marks[index] ? "" : state.picks[index],
             country: question.type === "water" ? "" : question.target.name
@@ -5874,15 +6040,21 @@
         showResults(result, false);
       }
 
-      function emojiLine(marks) {
-        return marks.map(ok => ok ? "🟩" : "🟥").join("");
+      // 🟩 right, 🟨 right with a 50/50 hint, 🟥 wrong.
+      function emojiLine(marks, hints) {
+        return marks.map((ok, index) => !ok ? "🟥" : hints && hints[index] ? "🟨" : "🟩").join("");
+      }
+
+      function hintNote(result) {
+        const used = (result.hints || []).filter(Boolean).length;
+        return used ? " (" + used + (used === 1 ? " hint)" : " hints)") : "";
       }
 
       function shareText(result) {
         return result.daily
-          ? "GeoStudyHub Daily #" + result.number + " 🌍\n" + emojiLine(result.marks) + " " + result.score + "/" + result.total + "\nhttps://geostudyhub.com/#daily"
-          : "I scored " + result.score + "/" + result.total + " on the " + LEVELS[result.level].label + " GeoStudyHub Quick Quiz 🌍\n" +
-            emojiLine(result.marks) + "\nhttps://geostudyhub.com/#quick-" + result.level;
+          ? "GeoStudyHub Daily #" + result.number + " 🌍\n" + emojiLine(result.marks, result.hints) + " " + result.score + "/" + result.total + hintNote(result) + "\nhttps://geostudyhub.com/#daily"
+          : "I scored " + result.score + "/" + result.total + hintNote(result) + " on the " + LEVELS[result.level].label + " GeoStudyHub Quick Quiz 🌍\n" +
+            emojiLine(result.marks, result.hints) + "\nhttps://geostudyhub.com/#quick-" + result.level;
       }
 
       function showResults(result, alreadyPlayed) {
@@ -5892,7 +6064,8 @@
         el("quick-results-icon").textContent = ratio === 1 ? "🏆" : ratio >= 0.7 ? "🌟" : ratio >= 0.4 ? "🧭" : "🌱";
         el("quick-results-title").textContent = result.score + " / " + result.total;
         const praise = ratio === 1 ? "Perfect score!" : ratio >= 0.7 ? "Great job!" : ratio >= 0.4 ? "Nice work, keep exploring!" : "Every expert started somewhere!";
-        let text = praise + " Time: " + app.formatDuration(result.timeMs) + ".";
+        const hintsUsed = (result.hints || []).filter(Boolean).length;
+        let text = praise + " Time: " + app.formatDuration(result.timeMs) + "." + (hintsUsed ? " 50/50 hints used: " + hintsUsed + "." : "");
         if (result.daily) {
           const saved = readJson(DAILY_KEY, {});
           if (saved.streak > 1) text += " Daily streak: " + saved.streak + " days 🔥";
@@ -5900,7 +6073,7 @@
         }
         if (result.newBests && result.newBests.length) text += " " + result.newBests.join(" ");
         el("quick-results-text").textContent = text;
-        el("quick-emoji").textContent = emojiLine(result.marks);
+        el("quick-emoji").textContent = emojiLine(result.marks, result.hints);
         const best = el("quick-results-best");
         if (result.daily) best.hidden = true;
         else app.renderBestLine(best, "quick:" + result.level);
@@ -5919,7 +6092,7 @@
           mark.setAttribute("aria-label", item.ok ? "Correct" : "Wrong");
           mark.textContent = item.ok ? "✓" : "✗";
           const label = document.createElement("span");
-          label.textContent = item.text + (item.picked ? " (you said " + item.picked + ")" : "");
+          label.textContent = item.text + (item.picked ? " (you said " + item.picked + ")" : "") + (item.hinted ? " · 50/50" : "");
           row.append(mark, label);
           if (!item.ok && item.country) row.append(" ", app.learnLink(item.country));
           review.appendChild(row);
@@ -5976,7 +6149,7 @@
         const playedToday = saved.last && saved.last.date === todayKey();
         el("daily-action").textContent = playedToday ? "See today's result" : "Play today's challenge";
         el("daily-blurb").textContent = playedToday
-          ? "Done for today: " + saved.last.score + "/" + saved.last.total + " " + emojiLine(saved.last.marks) + ". " + nextDailyText()
+          ? "Done for today: " + saved.last.score + "/" + saved.last.total + " " + emojiLine(saved.last.marks, saved.last.hints) + ". " + nextDailyText()
           : "The same questions for everyone, all day, from easy to hard. One try, then share your score.";
         const streakLine = el("daily-streak");
         const activeStreak = saved.last && (playedToday || saved.last.date === todayKey(new Date(Date.now() - 86400000))) ? saved.streak : 0;
@@ -6069,6 +6242,7 @@
       const svgNode = el("states-map");
       let statesPromise = null;
       let states = null;
+      let lakes = [];
       let d3 = null;
       let svg = null;
       let scene = null;
@@ -6102,6 +6276,7 @@
               const facts = STATE_FACTS[code];
               return { ...feature, id: code, name: feature.properties.name, capital: facts[0], city: facts[1], capitalPoint: [facts[2], facts[3]], region: REGION_OF[code] };
             });
+            lakes = geo.features.filter(feature => feature.properties.lake);
             setupMap();
           }).catch(error => { statesPromise = null; throw error; });
         }
@@ -6140,6 +6315,8 @@
         scene = svg.append("g");
         scene.append("g").selectAll("path").data(states.filter(state => !shownIds.has(state.id))).join("path")
           .attr("class", "map-territory map-neighbor").attr("d", path);
+        scene.append("g").attr("aria-hidden", "true").selectAll("path").data(lakes).join("path")
+          .attr("class", "us-lake").attr("d", path);
         scene.append("g").selectAll("path").data(shown).join("path")
           .attr("class", "country state-shape")
           .attr("data-state", state => state.id)
@@ -6236,14 +6413,21 @@
         el("states-detail-city").textContent = state.city + (state.city === state.capital ? " (also the capital)" : "");
         el("states-detail-postal").textContent = state.id;
         el("states-detail-region").textContent = REGIONS[state.region].name;
+        const more = el("states-detail-more");
+        more.href = "/state/" + state.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "/";
+        more.textContent = "Read more about " + state.name + " →";
         renderOverlays();
       }
 
       // ---------- quiz rounds ----------
       function startRound() {
         const pool = regionStates();
-        round = { order: shuffle(pool), total: pool.length, index: -1, done: new Set(), missed: 0, score: 0, tries: 0, startedAt: Date.now(), streak: 0, bestStreak: 0,
-          key: "us:" + mode + ":" + region, previousBestStreak: app.readBest("us:" + mode + ":" + region).bestStreak || 0 };
+        const size = app.roundSize(pool.length);
+        const order = shuffle(pool).slice(0, size || pool.length);
+        const key = "us:" + mode + ":" + region + app.roundSuffix(pool.length);
+        round = { order, total: order.length, index: -1, done: new Set(), missed: 0, score: 0, tries: 0, startedAt: Date.now(), streak: 0, bestStreak: 0,
+          key, previousBestStreak: app.readBest(key).bestStreak || 0 };
+        app.renderRoundSize(el("states-round-size"), pool.length);
         svg.selectAll(".state-shape").classed("is-solved", false).classed("is-revealed", false);
         el("states-results").hidden = true;
         el("states-play-area").hidden = false;
@@ -6462,6 +6646,7 @@
         el("states-mode-label").textContent = info.label;
         el("states-region").value = region;
         el("states-progress").hidden = mode === "learn";
+        el("states-round-size").hidden = true;
         el("states-details").hidden = true;
         el("states-actions").hidden = mode === "learn";
         el("states-results").hidden = true;

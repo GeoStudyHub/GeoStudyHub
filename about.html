@@ -20,8 +20,8 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
     .page { width: min(760px, 100%); margin: 0 auto; padding: 28px 22px 60px; }
-    .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; text-decoration: none; }
-    .brand::before { content: "←"; color: var(--accent); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -.55px; text-decoration: none; }
+    .brand img { display: block; width: 29px; height: 44px; }
     h1 { margin: 26px 0 4px; font-family: Manrope, sans-serif; font-size: 34px; letter-spacing: -1px; line-height: 1.2; }
     .updated { margin: 0 0 24px; color: var(--muted); font-size: 13px; }
     .card { margin-bottom: 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
@@ -49,7 +49,7 @@
 </head>
 <body>
   <main class="page">
-    <a class="brand" href="/">GeoStudyHub</a>
+    <a class="brand" href="/"><img src="/logo-mark.png" alt="" width="29" height="44">GeoStudyHub</a>
     <h1>About GeoStudyHub</h1>
     <p class="updated">Free geography practice for students, teachers, and the curious.</p>
 
@@ -65,7 +65,7 @@
         <li><strong>Continents:</strong> practice one region at a time, from Africa to Oceania, or find all seven continents.</li>
         <li><strong>Capitals:</strong> learn every capital city on the map, then quiz yourself both ways.</li>
         <li><strong>Flags:</strong> identify the flags of every country, or narrow it down by continent.</li>
-        <li><strong>Country pages:</strong> a fact page for <a href="/countries/">every country</a>, with its flag, capital, population, languages, currency, neighbors, and a locator map.</li>
+        <li><strong>Country and state pages:</strong> a fact page for <a href="/countries/">every country</a> and <a href="/states/">every US state</a>, with its flag, capital, population, neighbors, and a locator map.</li>
         <li><strong>Bodies of water:</strong> explore the oceans, major seas, lakes, and rivers.</li>
         <li><strong>Quick quiz &amp; daily challenge:</strong> 10 mixed questions at Easy, Medium, or Hard, plus a new challenge every day that everyone shares.</li>
       </ul>

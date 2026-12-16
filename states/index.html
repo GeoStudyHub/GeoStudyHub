@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All 50 US States: Capitals, Maps &amp; Facts | GeoStudyHub</title>
+  <meta name="description" content="Browse all 50 US states by region. Each state page has its flag, capital, largest city, population, area, statehood date, neighbors and a locator map.">
+  <link rel="canonical" href="https://geostudyhub.com/states/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GeoStudyHub">
+  <meta property="og:title" content="All 50 US States: Capitals, Maps &amp; Facts | GeoStudyHub">
+  <meta property="og:description" content="Browse all 50 US states by region. Each state page has its flag, capital, largest city, population, area, statehood date, neighbors and a locator map.">
+  <meta property="og:url" content="https://geostudyhub.com/states/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#eef3f4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --paper: #eef3f4; --surface: #fff; --ink: #1d3442; --muted: #5f727c; --line: #dce6e8; --accent: #397c91; --accent-dark: #285d70; --sea: #dcebef; --land: #f7f9f9; --near: #d6e2e5; --here: #397c91; --edge: #b9cacf; }
+    :root[data-theme="dark"] { color-scheme: dark; --paper: #10191f; --surface: #1b2a32; --ink: #e4edf0; --muted: #a4b4ba; --line: #354850; --accent: #5799a3; --accent-dark: #a6d0d9; --sea: #142229; --land: #2a3c44; --near: #34484f; --here: #6fb3c0; --edge: #10191f; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    .page { width: min(860px, 100%); margin: 0 auto; padding: 24px 22px 60px; }
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -.55px; text-decoration: none; }
+    .brand img { display: block; width: 29px; height: 44px; }
+    .crumbs { margin: 0; color: var(--muted); font-size: 13px; }
+    .crumbs a { color: var(--muted); font-weight: 500; }
+    h1 { margin: 22px 0 2px; font-family: Manrope, sans-serif; font-size: 36px; letter-spacing: -1px; line-height: 1.15; }
+    .official { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+    .card { margin-bottom: 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    h2 { margin: 0 0 10px; font-family: Manrope, sans-serif; font-size: 19px; letter-spacing: -.3px; }
+    p, li, td, th { font-size: 15px; }
+    p { margin: 0 0 10px; color: var(--muted); }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--ink); }
+    a { color: var(--accent-dark); font-weight: 600; }
+    .hero { display: grid; align-items: start; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+    .hero .card { margin: 0; }
+    .map-card { padding: 0; overflow: hidden; }
+    .locator { display: block; width: 100%; height: auto; }
+    .locator .sea { fill: var(--sea); }
+    .locator .land, .locator .near, .locator .here { stroke: var(--edge); stroke-width: .6; stroke-linejoin: round; }
+    .locator .land { fill: var(--land); }
+    .locator .near { fill: var(--near); }
+    .locator .here { fill: var(--here); stroke: var(--surface); }
+    .locator .dot { fill: var(--here); stroke: var(--surface); stroke-width: 1.5; }
+    .locator .ring { fill: none; stroke: var(--here); stroke-width: 2.5; }
+    .locator .cap { fill: #fff; stroke: #1d3442; stroke-width: 2; }
+    .map-key { margin: 0; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 13px; }
+    .flag-card { display: grid; align-content: start; gap: 12px; }
+    .flag-card img { display: block; width: auto; max-width: 100%; max-height: 190px; height: auto; justify-self: start; border: 1px solid var(--line); border-radius: 8px; }
+    .flag-card p { font-size: 13px; }
+    .key-facts { display: grid; gap: 8px; margin: 0; }
+    .key-facts div { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 14px; }
+    .key-facts dt { color: var(--muted); }
+    .key-facts dd { margin: 0; color: var(--ink); font-weight: 600; text-align: right; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 9px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+    tr:first-child th, tr:first-child td { border-top: 0; }
+    th { width: 34%; padding-right: 14px; color: var(--muted); font-weight: 500; }
+    td { color: var(--ink); }
+    td small { color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .chips a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 12px 4px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+    .chips a:hover { border-color: var(--accent); }
+    .chips img { width: 26px; height: 18px; object-fit: contain; border-radius: 3px; }
+    .quiz-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .quiz-links a { display: block; padding: 12px 14px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 14px; text-decoration: none; }
+    .quiz-links a span { display: block; opacity: .8; font-size: 12px; font-weight: 500; }
+    .quiz-links a:hover { background: var(--accent-dark); }
+    :root[data-theme="dark"] .quiz-links a:hover { color: #10191f; }
+    .pager { display: flex; justify-content: space-between; gap: 12px; margin: 22px 0 0; font-size: 14px; }
+    .sources { margin-top: 26px; color: var(--muted); font-size: 12px; }
+    .sources a { color: var(--muted); font-weight: 500; }
+    footer { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; font-size: 13px; }
+    .search { width: 100%; min-height: 44px; margin: 0 0 18px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+    .continent h2 a { color: inherit; text-decoration: none; }
+    .count { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .consent-banner { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: grid; gap: 12px; width: min(380px, calc(100% - 32px)); padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 18px 50px rgb(0 0 0 / 18%); font-size: 13px; line-height: 1.5; }
+    .consent-banner[hidden] { display: none; }
+    .consent-banner p { font-size: 13px; }
+    .consent-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .consent-actions button { min-height: 36px; padding: 0 14px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; }
+    .consent-decline { border: 1px solid var(--line); background: transparent; color: var(--muted); }
+    .consent-accept { border: 0; background: var(--accent); color: #fff; }
+    @media (max-width: 680px) {
+      h1 { font-size: 30px; }
+      .hero { grid-template-columns: 1fr; }
+      .flag-card img { max-width: 260px; }
+      th { width: 40%; }
+    }
+  </style>
+  <script>
+    try {
+      const saved = localStorage.getItem("geostudyhub-theme");
+      const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.dataset.theme = "dark";
+    } catch (error) { /* storage blocked */ }
+  </script>
+</head>
+<body>
+  <main class="page">
+    <div class="top">
+      <a class="brand" href="/"><img src="/logo-mark.png" alt="" width="29" height="44">GeoStudyHub</a>
+      <p class="crumbs"><a href="/">Home</a> / US States</p>
+    </div>
+    <h1>The 50 US states</h1>
+    <p class="official">Grouped by Census Bureau region. Pick a state for its capital, map, flag and key facts.</p>
+    <input class="search" id="country-search" type="search" placeholder="Search by state, capital or abbreviation…" aria-label="Search states">
+    <section class="card continent" id="northeast">
+      <h2>Northeast <span class="count">9 states · <a href="/#us-states-quiz-northeast">map quiz</a></span></h2>
+      <ul class="chips"><li data-name="connecticut hartford ct"><a href="/state/connecticut/"><img src="https://flagcdn.com/w40/us-ct.png" alt="" width="26" height="18" loading="lazy">Connecticut</a></li><li data-name="maine augusta me"><a href="/state/maine/"><img src="https://flagcdn.com/w40/us-me.png" alt="" width="26" height="18" loading="lazy">Maine</a></li><li data-name="massachusetts boston ma"><a href="/state/massachusetts/"><img src="https://flagcdn.com/w40/us-ma.png" alt="" width="26" height="18" loading="lazy">Massachusetts</a></li><li data-name="new hampshire concord nh"><a href="/state/new-hampshire/"><img src="https://flagcdn.com/w40/us-nh.png" alt="" width="26" height="18" loading="lazy">New Hampshire</a></li><li data-name="new jersey trenton nj"><a href="/state/new-jersey/"><img src="https://flagcdn.com/w40/us-nj.png" alt="" width="26" height="18" loading="lazy">New Jersey</a></li><li data-name="new york albany ny"><a href="/state/new-york/"><img src="https://flagcdn.com/w40/us-ny.png" alt="" width="26" height="18" loading="lazy">New York</a></li><li data-name="pennsylvania harrisburg pa"><a href="/state/pennsylvania/"><img src="https://flagcdn.com/w40/us-pa.png" alt="" width="26" height="18" loading="lazy">Pennsylvania</a></li><li data-name="rhode island providence ri"><a href="/state/rhode-island/"><img src="https://flagcdn.com/w40/us-ri.png" alt="" width="26" height="18" loading="lazy">Rhode Island</a></li><li data-name="vermont montpelier vt"><a href="/state/vermont/"><img src="https://flagcdn.com/w40/us-vt.png" alt="" width="26" height="18" loading="lazy">Vermont</a></li></ul>
+    </section>
+    <section class="card continent" id="midwest">
+      <h2>Midwest <span class="count">12 states · <a href="/#us-states-quiz-midwest">map quiz</a></span></h2>
+      <ul class="chips"><li data-name="illinois springfield il"><a href="/state/illinois/"><img src="https://flagcdn.com/w40/us-il.png" alt="" width="26" height="18" loading="lazy">Illinois</a></li><li data-name="indiana indianapolis in"><a href="/state/indiana/"><img src="https://flagcdn.com/w40/us-in.png" alt="" width="26" height="18" loading="lazy">Indiana</a></li><li data-name="iowa des moines ia"><a href="/state/iowa/"><img src="https://flagcdn.com/w40/us-ia.png" alt="" width="26" height="18" loading="lazy">Iowa</a></li><li data-name="kansas topeka ks"><a href="/state/kansas/"><img src="https://flagcdn.com/w40/us-ks.png" alt="" width="26" height="18" loading="lazy">Kansas</a></li><li data-name="michigan lansing mi"><a href="/state/michigan/"><img src="https://flagcdn.com/w40/us-mi.png" alt="" width="26" height="18" loading="lazy">Michigan</a></li><li data-name="minnesota saint paul mn"><a href="/state/minnesota/"><img src="https://flagcdn.com/w40/us-mn.png" alt="" width="26" height="18" loading="lazy">Minnesota</a></li><li data-name="missouri jefferson city mo"><a href="/state/missouri/"><img src="https://flagcdn.com/w40/us-mo.png" alt="" width="26" height="18" loading="lazy">Missouri</a></li><li data-name="nebraska lincoln ne"><a href="/state/nebraska/"><img src="https://flagcdn.com/w40/us-ne.png" alt="" width="26" height="18" loading="lazy">Nebraska</a></li><li data-name="north dakota bismarck nd"><a href="/state/north-dakota/"><img src="https://flagcdn.com/w40/us-nd.png" alt="" width="26" height="18" loading="lazy">North Dakota</a></li><li data-name="ohio columbus oh"><a href="/state/ohio/"><img src="https://flagcdn.com/w40/us-oh.png" alt="" width="26" height="18" loading="lazy">Ohio</a></li><li data-name="south dakota pierre sd"><a href="/state/south-dakota/"><img src="https://flagcdn.com/w40/us-sd.png" alt="" width="26" height="18" loading="lazy">South Dakota</a></li><li data-name="wisconsin madison wi"><a href="/state/wisconsin/"><img src="https://flagcdn.com/w40/us-wi.png" alt="" width="26" height="18" loading="lazy">Wisconsin</a></li></ul>
+    </section>
+    <section class="card continent" id="south">
+      <h2>South <span class="count">16 states · <a href="/#us-states-quiz-south">map quiz</a></span></h2>
+      <ul class="chips"><li data-name="alabama montgomery al"><a href="/state/alabama/"><img src="https://flagcdn.com/w40/us-al.png" alt="" width="26" height="18" loading="lazy">Alabama</a></li><li data-name="arkansas little rock ar"><a href="/state/arkansas/"><img src="https://flagcdn.com/w40/us-ar.png" alt="" width="26" height="18" loading="lazy">Arkansas</a></li><li data-name="delaware dover de"><a href="/state/delaware/"><img src="https://flagcdn.com/w40/us-de.png" alt="" width="26" height="18" loading="lazy">Delaware</a></li><li data-name="florida tallahassee fl"><a href="/state/florida/"><img src="https://flagcdn.com/w40/us-fl.png" alt="" width="26" height="18" loading="lazy">Florida</a></li><li data-name="georgia atlanta ga"><a href="/state/georgia/"><img src="https://flagcdn.com/w40/us-ga.png" alt="" width="26" height="18" loading="lazy">Georgia</a></li><li data-name="kentucky frankfort ky"><a href="/state/kentucky/"><img src="https://flagcdn.com/w40/us-ky.png" alt="" width="26" height="18" loading="lazy">Kentucky</a></li><li data-name="louisiana baton rouge la"><a href="/state/louisiana/"><img src="https://flagcdn.com/w40/us-la.png" alt="" width="26" height="18" loading="lazy">Louisiana</a></li><li data-name="maryland annapolis md"><a href="/state/maryland/"><img src="https://flagcdn.com/w40/us-md.png" alt="" width="26" height="18" loading="lazy">Maryland</a></li><li data-name="mississippi jackson ms"><a href="/state/mississippi/"><img src="https://flagcdn.com/w40/us-ms.png" alt="" width="26" height="18" loading="lazy">Mississippi</a></li><li data-name="north carolina raleigh nc"><a href="/state/north-carolina/"><img src="https://flagcdn.com/w40/us-nc.png" alt="" width="26" height="18" loading="lazy">North Carolina</a></li><li data-name="oklahoma oklahoma city ok"><a href="/state/oklahoma/"><img src="https://flagcdn.com/w40/us-ok.png" alt="" width="26" height="18" loading="lazy">Oklahoma</a></li><li data-name="south carolina columbia sc"><a href="/state/south-carolina/"><img src="https://flagcdn.com/w40/us-sc.png" alt="" width="26" height="18" loading="lazy">South Carolina</a></li><li data-name="tennessee nashville tn"><a href="/state/tennessee/"><img src="https://flagcdn.com/w40/us-tn.png" alt="" width="26" height="18" loading="lazy">Tennessee</a></li><li data-name="texas austin tx"><a href="/state/texas/"><img src="https://flagcdn.com/w40/us-tx.png" alt="" width="26" height="18" loading="lazy">Texas</a></li><li data-name="virginia richmond va"><a href="/state/virginia/"><img src="https://flagcdn.com/w40/us-va.png" alt="" width="26" height="18" loading="lazy">Virginia</a></li><li data-name="west virginia charleston wv"><a href="/state/west-virginia/"><img src="https://flagcdn.com/w40/us-wv.png" alt="" width="26" height="18" loading="lazy">West Virginia</a></li></ul>
+    </section>
+    <section class="card continent" id="west">
+      <h2>West <span class="count">13 states · <a href="/#us-states-quiz-west">map quiz</a></span></h2>
+      <ul class="chips"><li data-name="alaska juneau ak"><a href="/state/alaska/"><img src="https://flagcdn.com/w40/us-ak.png" alt="" width="26" height="18" loading="lazy">Alaska</a></li><li data-name="arizona phoenix az"><a href="/state/arizona/"><img src="https://flagcdn.com/w40/us-az.png" alt="" width="26" height="18" loading="lazy">Arizona</a></li><li data-name="california sacramento ca"><a href="/state/california/"><img src="https://flagcdn.com/w40/us-ca.png" alt="" width="26" height="18" loading="lazy">California</a></li><li data-name="colorado denver co"><a href="/state/colorado/"><img src="https://flagcdn.com/w40/us-co.png" alt="" width="26" height="18" loading="lazy">Colorado</a></li><li data-name="hawaii honolulu hi"><a href="/state/hawaii/"><img src="https://flagcdn.com/w40/us-hi.png" alt="" width="26" height="18" loading="lazy">Hawaii</a></li><li data-name="idaho boise id"><a href="/state/idaho/"><img src="https://flagcdn.com/w40/us-id.png" alt="" width="26" height="18" loading="lazy">Idaho</a></li><li data-name="montana helena mt"><a href="/state/montana/"><img src="https://flagcdn.com/w40/us-mt.png" alt="" width="26" height="18" loading="lazy">Montana</a></li><li data-name="nevada carson city nv"><a href="/state/nevada/"><img src="https://flagcdn.com/w40/us-nv.png" alt="" width="26" height="18" loading="lazy">Nevada</a></li><li data-name="new mexico santa fe nm"><a href="/state/new-mexico/"><img src="https://flagcdn.com/w40/us-nm.png" alt="" width="26" height="18" loading="lazy">New Mexico</a></li><li data-name="oregon salem or"><a href="/state/oregon/"><img src="https://flagcdn.com/w40/us-or.png" alt="" width="26" height="18" loading="lazy">Oregon</a></li><li data-name="utah salt lake city ut"><a href="/state/utah/"><img src="https://flagcdn.com/w40/us-ut.png" alt="" width="26" height="18" loading="lazy">Utah</a></li><li data-name="washington olympia wa"><a href="/state/washington/"><img src="https://flagcdn.com/w40/us-wa.png" alt="" width="26" height="18" loading="lazy">Washington</a></li><li data-name="wyoming cheyenne wy"><a href="/state/wyoming/"><img src="https://flagcdn.com/w40/us-wy.png" alt="" width="26" height="18" loading="lazy">Wyoming</a></li></ul>
+    </section>
+    <p class="sources">Population from the U.S. Census Bureau (Vintage 2024 estimates); area from the Census Bureau's 2024 Gazetteer; maps from Natural Earth; flags from flagcdn.com.</p>
+    <footer>
+      <a href="/">Home</a>
+      <a href="/countries/">All countries</a>
+      <a href="/states/">US states</a>
+      <a href="/geography-quiz/">Quick quiz</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+    </footer>
+  </main>
+  <script>
+    document.getElementById("country-search").addEventListener("input", (event) => {
+      const query = event.target.value.trim().toLowerCase();
+      document.querySelectorAll(".continent").forEach((section) => {
+        let shown = 0;
+        section.querySelectorAll("li").forEach((item) => {
+          const match = !query || item.dataset.name.includes(query);
+          item.hidden = !match;
+          if (match) shown += 1;
+        });
+        section.hidden = shown === 0;
+      });
+    });
+  </script>
+  <div class="consent-banner" id="consent-banner" role="region" aria-label="Cookie choice" hidden>
+    <p><strong>Can we count visits?</strong> We use Google Analytics cookies to see which pages people use, so we know what to improve. Nothing is sold. <a href="/privacy.html">Privacy</a></p>
+    <div class="consent-actions">
+      <button type="button" class="consent-decline" id="consent-decline">No thanks</button>
+      <button type="button" class="consent-accept" id="consent-accept">Allow</button>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const GA_ID = "G-24T7BZT72Z";
+      const KEY = "geostudyhub-analytics";
+      let choice = null;
+      try { choice = localStorage.getItem(KEY); } catch (error) { /* storage blocked */ }
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      const askFirst = zone.startsWith("Europe/") || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(zone);
+      const remember = (value) => { try { localStorage.setItem(KEY, value); } catch (error) { /* storage blocked */ } };
+      function start() {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function gtag() { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+        const tag = document.createElement("script");
+        tag.async = true;
+        tag.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+        document.head.appendChild(tag);
+      }
+      const banner = document.getElementById("consent-banner");
+      if (choice === "granted" || (!choice && !askFirst)) {
+        start();
+      } else if (!choice) {
+        banner.hidden = false;
+        document.getElementById("consent-accept").addEventListener("click", () => { remember("granted"); banner.hidden = true; start(); });
+        document.getElementById("consent-decline").addEventListener("click", () => { remember("denied"); banner.hidden = true; });
+      }
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "89ffa6744c7741859c9367a3fbdc4aef"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -19,7 +19,8 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     .page { width: min(640px, 100%); margin: 0 auto; padding: 28px 22px 60px; }
-    .brand { color: var(--ink); font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; text-decoration: none; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -.55px; text-decoration: none; }
+    .brand img { display: block; width: 29px; height: 44px; }
     .globe { margin: 44px 0 8px; font-size: 56px; line-height: 1; }
     h1 { margin: 0 0 8px; font-family: Manrope, sans-serif; font-size: 32px; letter-spacing: -1px; line-height: 1.2; }
     p { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
@@ -44,7 +45,7 @@
 </head>
 <body>
   <main class="page">
-    <a class="brand" href="/">GeoStudyHub</a>
+    <a class="brand" href="/"><img src="/logo-mark.png" alt="" width="29" height="44">GeoStudyHub</a>
     <div class="globe" aria-hidden="true">🧭</div>
     <h1>We couldn't find that page</h1>
     <p>Looks like this spot isn't on our map. The link may be old or mistyped.</p>

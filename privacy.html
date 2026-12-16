@@ -20,8 +20,8 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.65; -webkit-font-smoothing: antialiased; }
     .page { width: min(760px, 100%); margin: 0 auto; padding: 28px 22px 60px; }
-    .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; text-decoration: none; }
-    .brand::before { content: "←"; color: var(--accent); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -.55px; text-decoration: none; }
+    .brand img { display: block; width: 29px; height: 44px; }
     h1 { margin: 26px 0 4px; font-family: Manrope, sans-serif; font-size: 34px; letter-spacing: -1px; line-height: 1.2; }
     .updated { margin: 0 0 24px; color: var(--muted); font-size: 13px; }
     .card { margin-bottom: 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
@@ -49,7 +49,7 @@
 </head>
 <body>
   <main class="page">
-    <a class="brand" href="/">GeoStudyHub</a>
+    <a class="brand" href="/"><img src="/logo-mark.png" alt="" width="29" height="44">GeoStudyHub</a>
     <h1>Privacy &amp; cookies</h1>
     <p class="updated">Last updated: December 15, 2026</p>
 

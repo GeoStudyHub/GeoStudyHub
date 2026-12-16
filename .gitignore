@@ -1,0 +1,8 @@
+# Private working files: never publish these
+tools/
+videos/
+preview.bat
+captions.csv
+generate_country_videos.py
+requirements-video.txt
+GeoStudyHub_Logo*.png

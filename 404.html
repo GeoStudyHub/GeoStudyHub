@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | GeoStudyHub</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#eef3f4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --paper: #eef3f4; --surface: #fff; --ink: #1d3442; --muted: #5f727c; --line: #dce6e8; --accent: #397c91; --accent-dark: #285d70; }
+    :root[data-theme="dark"] { color-scheme: dark; --paper: #10191f; --surface: #1b2a32; --ink: #e4edf0; --muted: #a4b4ba; --line: #354850; --accent: #5799a3; --accent-dark: #a6d0d9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .page { width: min(640px, 100%); margin: 0 auto; padding: 28px 22px 60px; }
+    .brand { color: var(--ink); font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; text-decoration: none; }
+    .globe { margin: 44px 0 8px; font-size: 56px; line-height: 1; }
+    h1 { margin: 0 0 8px; font-family: Manrope, sans-serif; font-size: 32px; letter-spacing: -1px; line-height: 1.2; }
+    p { margin: 0 0 18px; color: var(--muted); font-size: 16px; }
+    .hint { padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .hint a { color: var(--accent-dark); font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 30px; }
+    .actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+    .primary { background: var(--accent); color: #fff; }
+    .secondary { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+    h2 { margin: 0 0 10px; font-family: Manrope, sans-serif; font-size: 16px; }
+    ul { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
+    li a { color: var(--accent-dark); font-size: 14px; font-weight: 600; text-decoration: none; }
+    li a:hover { text-decoration: underline; }
+  </style>
+  <script>
+    try {
+      const saved = localStorage.getItem("geostudyhub-theme");
+      const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.dataset.theme = "dark";
+    } catch (error) { /* storage blocked */ }
+  </script>
+</head>
+<body>
+  <main class="page">
+    <a class="brand" href="/">GeoStudyHub</a>
+    <div class="globe" aria-hidden="true">🧭</div>
+    <h1>We couldn't find that page</h1>
+    <p>Looks like this spot isn't on our map. The link may be old or mistyped.</p>
+    <p class="hint" id="country-hint" hidden>Looking for a country? <a href="/countries/">See the list of all 197 countries</a>.</p>
+    <div class="actions">
+      <a class="primary" href="/">Go to the home page</a>
+      <a class="secondary" href="/daily-geography-challenge/">Play today's challenge</a>
+    </div>
+    <h2>Popular quizzes</h2>
+    <ul>
+      <li><a href="/world-map-quiz/">World map quiz</a></li>
+      <li><a href="/world-capitals-quiz/">World capitals quiz</a></li>
+      <li><a href="/flag-quiz/">Flag quiz</a></li>
+      <li><a href="/continents-quiz/">Continents quiz</a></li>
+      <li><a href="/us-states-quiz/">US states quiz</a></li>
+      <li><a href="/geography-quiz/">Geography quiz</a></li>
+      <li><a href="/countries/">All countries</a></li>
+    </ul>
+  </main>
+  <script>
+    if (/^\/countr/.test(location.pathname)) document.getElementById("country-hint").hidden = false;
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "89ffa6744c7741859c9367a3fbdc4aef"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

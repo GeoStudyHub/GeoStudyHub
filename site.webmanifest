@@ -1,0 +1,15 @@
+{
+  "name": "GeoStudyHub: Geography Quizzes",
+  "short_name": "GeoStudyHub",
+  "description": "Free geography quizzes: world map, capitals, flags, US states, oceans and a daily challenge.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eef3f4",
+  "theme_color": "#eef3f4",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

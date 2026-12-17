@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-route="#map-start">
+<html lang="en" data-route="#map-game">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -824,6 +824,43 @@
     .try-dots { display: inline-flex; gap: 5px; }
     .try-dot { width: 8px; height: 8px; border: 1px solid #e3e1da; border-radius: 50%; }
     .try-dot.used { border-color: #d88475; background: #d88475; }
+
+    /* Phones: the question rides along on top of the map, so nobody has to scroll between the two. */
+    .map-question { display: none; }
+    @media (max-width: 520px) {
+      .map-question:not([hidden]) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 4px 10px;
+        padding: 9px 12px 9px 14px;
+        border-bottom: 1px solid #e8eff0;
+        background: #f3f8f8;
+      }
+      .mq-text { display: grid; min-width: 0; }
+      .mq-caption { color: #87918f; font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+      #mq-target, .mq-target-text { color: var(--ink); font-size: 19px; line-height: 1.2; }
+      /* Mode tabs stay on one line and scroll sideways if there are many. */
+      .flags-tabs.mode-tabs { flex-wrap: nowrap; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+      .flags-tabs.mode-tabs a { flex: 1 0 auto; justify-content: center; padding: 0 9px; font-size: 11.5px; white-space: nowrap; }
+      .flags-tabs.mode-tabs a:not([aria-current]) svg { display: none; }
+      .mountains-view.is-quiz .states-prompt { display: none; }
+      #mountains-map { height: auto; min-height: 0; }
+      .mq-dots { display: flex; gap: 4px; }
+      .mq-dot { width: 8px; height: 8px; border: 1px solid #d5dcdc; border-radius: 50%; }
+      .mq-dot.used { border-color: #d88475; background: #d88475; }
+      .mq-button { min-height: 36px; padding: 0 12px; border: 1px solid #d5e2e4; border-radius: 9px; background: #fff; color: #536e79; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+      .mq-next { border-color: var(--game-green); background: var(--game-green); color: #fff; }
+      .mq-feedback { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.35; }
+      .mq-feedback[data-state="wrong"] { color: #b55e4d; }
+      .mq-feedback[data-state="right"], .mq-feedback[data-state="revealed"] { color: var(--game-green-dark); }
+      /* The question is already above the map, so the card below skips its big prompt box. */
+      #quiz-card .country-prompt { display: none; }
+      .map-card .map-label span { display: none; }
+      .game-view .map-card { min-height: 0; }
+      .game-view .map-stage { display: block; flex: none; }
+      #world-map { height: auto; min-height: 0; aspect-ratio: 960 / 510; }
+    }
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 
     .next-button, .show-me-button, .skip-button, .hint-button, .timer-button, .timer-reset {
@@ -892,6 +929,11 @@
     .round-size button { min-height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; }
     .round-size button:hover { border-color: #aacbd0; color: var(--ink); }
     .round-size button[aria-pressed="true"] { border-color: var(--game-green); background: var(--game-green); color: #fff; }
+    .round-size .practice-button { border-color: #e0b948; background: #fdf6dc; color: #7a5c0c; }
+    .round-size .practice-button:hover { border-color: #c99a1e; color: #5c4408; }
+    .round-size .practice-button[aria-pressed="true"] { border-color: #c99a1e; background: #e0b948; color: #3d2d05; }
+    .practice-action { border-color: #e0b948 !important; background: #fdf6dc !important; color: #7a5c0c !important; }
+    :root[data-theme="dark"] .round-size .practice-button, :root[data-theme="dark"] .practice-action { border-color: #a88a35 !important; background: #2f2a18 !important; color: #f0d27a !important; }
     .flag-quiz-content > .round-size { margin: 0; padding: 10px 20px 0; }
     :root[data-theme="dark"] .round-size-label { color: var(--muted); }
     .round-progress-track { flex: 1; height: 6px; overflow: hidden; border-radius: 99px; background: var(--blue-soft); }
@@ -998,6 +1040,10 @@
     .flags-tabs a:hover { color: var(--blue-dark); }
     .flags-tabs a[aria-current="page"] { background: #fff; color: var(--blue-dark); box-shadow: 0 2px 6px rgb(28 54 68 / 8%); }
     .flags-tabs a:focus-visible { outline: 3px solid #9dcbd0; outline-offset: 2px; }
+    .mode-tabs { margin: 12px 0 0; flex-wrap: wrap; }
+    .mode-tabs a { gap: 6px; }
+    .mode-tabs svg { width: 14px; height: 14px; flex: none; }
+    .game-view .mode-tabs { margin: 0 0 0 auto; align-self: center; }
 
     .flags-layout {
       display: grid;
@@ -1191,13 +1237,46 @@
     #water-map { display: block; width: 100%; height: 100%; min-height: 510px; cursor: grab; touch-action: none; }
     #water-map:active { cursor: grabbing; }
     .water-land { fill: var(--map-land); stroke: var(--map-stroke); stroke-width: .7px; stroke-linejoin: round; pointer-events: none; vector-effect: non-scaling-stroke; }
-    .water-feature { fill: #72b5c1; fill-opacity: .68; stroke: #327f90; stroke-width: 1.1px; stroke-linejoin: round; cursor: pointer; vector-effect: non-scaling-stroke; }
-    .water-feature--river { fill: none; stroke: #267f98; stroke-width: 1.7px; stroke-linecap: round; stroke-linejoin: round; }
-    .water-feature:hover { fill: #3e94a3; fill-opacity: .85; stroke: #205e6c; }
-    .water-feature--river:hover { fill: none; stroke: #145d77; stroke-width: 2.8px; }
+    .mtn-land { fill: var(--map-land); stroke: var(--map-stroke); stroke-width: .6px; stroke-linejoin: round; pointer-events: none; vector-effect: non-scaling-stroke; }
+    .mtn-range { fill: #c9a679; fill-opacity: .55; stroke: #a5804f; stroke-width: .8px; stroke-linejoin: round; cursor: pointer; vector-effect: non-scaling-stroke; transition: fill .15s; }
+    .mtn-range:hover { fill: #b98d55; fill-opacity: .75; }
+    .mtn-range:focus { outline: none; }
+    .mtn-ranges.is-muted .mtn-range { fill-opacity: .28; stroke-opacity: .4; cursor: default; pointer-events: none; }
+    .mtn-peak { cursor: pointer; }
+    .mtn-peak:focus { outline: none; }
+    .mtn-peak-hit { fill: transparent; }
+    .mtn-peak-mark { fill: #6d4a26; stroke: #fff; stroke-width: 1.6px; stroke-linejoin: round; paint-order: stroke; }
+    .mtn-peak:hover .mtn-peak-mark, .mtn-peak:focus-visible .mtn-peak-mark { fill: #2f7e90; }
+    .mtn-range.is-selected, .mtn-range:focus-visible { fill: #3e94a3; fill-opacity: .8; stroke: #205e6c; }
+    .mtn-peak.is-selected .mtn-peak-mark { fill: #2f7e90; }
+    .mtn-range.is-solved { fill: #5aa37a; fill-opacity: .8; stroke: #2f7a50; }
+    .mtn-peak.is-solved .mtn-peak-mark { fill: #3d9466; }
+    .mtn-range.is-wrong { fill: #d88475; fill-opacity: .8; stroke: #b55e4d; }
+    .mtn-peak.is-wrong .mtn-peak-mark { fill: #d0604b; }
+    .mtn-range.is-revealed { fill: #eab65a; fill-opacity: .9; stroke: #b47a1f; }
+    .mtn-peak.is-revealed .mtn-peak-mark { fill: #e0a332; }
+    .mtn-label { pointer-events: none; }
+    .states-details .mountains-fact { grid-column: 1 / -1; padding: 2px 2px 0; border: 0; }
+    .states-details .mountains-fact dd { margin: 0; color: var(--muted); font-size: 13px; font-weight: 500; line-height: 1.5; }
+    .mountains-jump { margin-top: 12px; }
+    .mountains-view .mode-tabs a { white-space: nowrap; }
+    .mountains-view.is-region .map-stage { background: #e3f0f3; }
+    :root[data-theme="dark"] .mountains-view.is-region .map-stage { background: #17303a; }
+    :root[data-theme="dark"] .mtn-land { fill: #344a50; stroke: #1a2a31; }
+    :root[data-theme="dark"] .mtn-range { fill: #8a6b45; stroke: #b08c5c; }
+    :root[data-theme="dark"] .mtn-peak-mark { fill: #e6c48f; stroke: #142128; }
+    .water-ocean { fill: #e3f0f3; stroke: #c9dfe4; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+    .water-graticule { fill: none; stroke: #cfe3e8; stroke-width: .5px; pointer-events: none; vector-effect: non-scaling-stroke; }
+    .water-feature { fill: var(--tint, #8cc6d1); stroke: #6aaebc; stroke-width: .6px; stroke-linejoin: round; cursor: pointer; vector-effect: non-scaling-stroke; transition: fill .15s; }
+    /* A thick outline in the lake's own colour keeps small lakes visible and easy to tap at world zoom. */
+    .water-feature--lake { fill: #3f93a8; stroke: #3f93a8; stroke-width: 1.8px; }
+    .water-feature--lake:hover { fill: #1f6f8c; stroke: #1f6f8c; stroke-width: 2.6px; }
+    .water-feature--river { fill: none; stroke: #4a9bb8; stroke-width: 1.1px; stroke-linecap: round; stroke-linejoin: round; }
+    .water-feature:hover { fill: #5aa7b8; stroke: #2f7e90; }
+    .water-feature--river:hover { fill: none; stroke: #1f6f8c; stroke-width: 2.4px; }
     .water-feature:focus { outline: none; }
-    .water-feature:focus-visible, .water-feature.is-selected { fill: #e5aa4b; fill-opacity: .9; stroke: #925f15; stroke-width: 1.8px; }
-    .water-feature--river:focus-visible, .water-feature--river.is-selected { fill: none; stroke: #d18425; stroke-width: 3.2px; }
+    .water-feature:focus-visible, .water-feature.is-selected { fill: #eab65a; stroke: #b47a1f; stroke-width: 1.4px; }
+    .water-feature--river:focus-visible, .water-feature--river.is-selected { fill: none; stroke: #d88a1f; stroke-width: 3px; }
     .water-map-loading { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 12px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; }
     .water-map-loading[hidden], .water-map-error[hidden] { display: none; }
     .water-map-error { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 18px; border-top: 1px solid var(--line); color: #a44f40; font-size: 12px; }
@@ -1280,7 +1359,7 @@
       .map-hint { font-size: 10px; }
       .map-hint { display: none; }
       .map-toolbar { justify-content: space-between; }
-      #world-map { min-height: 272px; }
+      #world-map { min-height: 0; }
       .side-column { display: flex; }
       .quiz-card { padding: 19px; }
       .country-prompt { min-height: 106px; }
@@ -1311,8 +1390,9 @@
       .water-map-card { min-height: 305px; }
       .water-map-toolbar { min-height: 52px; gap: 7px; padding: 0 10px 0 13px; }
       .water-map-hint { display: none; }
-      .water-map-stage { min-height: 250px; }
-      #water-map { min-height: 250px; }
+      .water-map-card { min-height: 0; }
+      .water-map-stage { min-height: 0; flex: none; display: block; }
+      #water-map { min-height: 0; height: auto; aspect-ratio: 960 / 510; }
       .water-info { padding: 18px; }
       .topbar-tools { gap: 8px; }
       .top-note, .game-view .topbar-note, .flags-view .topbar-note, .water-view .topbar-note { display: none; }
@@ -1375,11 +1455,16 @@
     :root[data-theme="dark"] .map-label,
     :root[data-theme="dark"] .flag-question-label { color: var(--ink); }
     :root[data-theme="dark"] .map-stage { background: #142128; }
+    :root[data-theme="dark"] .map-question:not([hidden]) { border-color: var(--line); background: #1b2b32; }
+    :root[data-theme="dark"] .mq-button:not(.mq-next) { border-color: var(--line); background: #22343b; color: #c9dde0; }
     :root[data-theme="dark"] .water-map-stage { background: #142128; }
     :root[data-theme="dark"] .water-land { fill: #344a50; stroke: #1a2a31; }
-    :root[data-theme="dark"] .water-feature { fill: #5da8b4; stroke: #8bcbd5; }
+    :root[data-theme="dark"] .water-ocean { fill: #17303a; stroke: #24414b; }
+    :root[data-theme="dark"] .water-graticule { stroke: #22404a; }
+    :root[data-theme="dark"] .water-feature { fill: #2f6b78; stroke: #4d8f9c; }
+    :root[data-theme="dark"] .water-feature--lake { fill: #72c0d0; stroke: #72c0d0; }
     :root[data-theme="dark"] .water-feature--river { fill: none; stroke: #72c0d0; }
-    :root[data-theme="dark"] .water-feature:hover { fill: #78c1cc; stroke: #b0e1e6; }
+    :root[data-theme="dark"] .water-feature:hover { fill: #4f97a5; stroke: #8fcad4; }
     :root[data-theme="dark"] .water-feature--river:hover { fill: none; stroke: #a4dbe3; }
     :root[data-theme="dark"] .water-feature:focus-visible,
     :root[data-theme="dark"] .water-feature.is-selected { fill: #d29a45; stroke: #f0c77e; }
@@ -1518,6 +1603,8 @@
     .states-view .how-to { margin-top: 12px; }
     .state-hit { fill: var(--game-green); fill-opacity: .55; stroke: #fff; stroke-width: 1px; vector-effect: non-scaling-stroke; cursor: pointer; }
     .state-label { font-size: 11px; }
+    @media (min-width: 1001px) { .study-grid > .study-card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; } }
+    @media (max-width: 1000px) and (min-width: 621px) { .study-grid > .study-card:last-child:nth-child(odd) { grid-column: 1 / -1; } }
     @media (max-width: 1000px) { .study-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 620px) { .study-grid { grid-template-columns: 1fr; } }
 
@@ -1692,7 +1779,7 @@
       <section class="hero" aria-labelledby="page-title">
         <p class="eyebrow">Free geography quizzes &amp; games</p>
         <h1 id="page-title">Where would you like to explore?</h1>
-        <p class="hero-copy">Learn the countries of the world on an interactive map, test yourself on flags, and explore oceans, seas, lakes, and rivers. Free to play, no sign-up needed.</p>
+        <p class="hero-copy">Learn the countries of the world on an interactive map, test yourself on flags, and explore oceans, rivers, and mountains. Free to play, no sign-up needed.</p>
       </section>
 
       <section class="quick-banner" aria-labelledby="quick-banner-title">
@@ -1700,7 +1787,7 @@
           <p class="eyebrow">New · Daily challenge</p>
           <h2 id="quick-banner-title">10 questions: flags, capitals &amp; water</h2>
           <p>Take today's challenge (the same for everyone) or a quick quiz at Easy, Medium, or Hard.</p>
-          <p class="quiz-roster"><strong>19 quizzes:</strong> world map · capitals · flags · continents · US states · oceans, seas, lakes &amp; rivers</p>
+          <p class="quiz-roster"><strong>21 quizzes:</strong> world map · capitals · flags · continents · US states · mountains · oceans, seas, lakes &amp; rivers</p>
         </div>
         <div class="quick-banner-actions">
           <a class="map-mode-action" href="#daily">Today's challenge</a>
@@ -1830,6 +1917,28 @@
           </article>
 
           <article class="study-card">
+            <span class="card-count">70 peaks · 38 ranges</span>
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 6.5-11 4 6.5 2.5-4L21 20z"></path><path d="m8 11.5 1.5-2.5 1.6 2.6"></path></svg>
+              </span>
+              <div>
+                <h2 class="card-title">Mountains</h2>
+                <p class="card-description">Famous peaks and the ranges they belong to.</p>
+              </div>
+            </div>
+            <p class="subsection-label row-label row-quiz"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Quiz</p>
+            <ul class="subsection-list">
+                <li><a class="quiz-link" href="#mountains-peaks"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Find the peak</a></li>
+                <li><a class="quiz-link" href="#mountains-ranges"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Find the range</a></li>
+            </ul>
+            <p class="subsection-label row-label row-learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/></svg>Learn</p>
+            <ul class="subsection-list">
+                <li><a class="learn-link" href="#mountains-learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/></svg>Mountains map</a></li>
+            </ul>
+          </article>
+
+          <article class="study-card">
             <span class="card-count">10 questions</span>
             <div class="card-top">
               <span class="card-icon" aria-hidden="true">
@@ -1862,6 +1971,7 @@
           <li><strong>Quick quiz &amp; daily challenge:</strong> 10 mixed questions on flags, capitals, and bodies of water at Easy, Medium, or Hard, plus a new shared challenge every day.</li>
           <li><strong>United States:</strong> learn all 50 states and their capitals on the map, then quiz yourself by region or the whole country.</li>
           <li><strong>Bodies of water:</strong> explore the five oceans, plus the world's major seas, lakes, and rivers.</li>
+          <li><strong>Mountains:</strong> find famous peaks like Everest and Kilimanjaro, and ranges like the Andes and the Alps, on the map.</li>
         </ul>
       </section>
 
@@ -1871,6 +1981,8 @@
           <li><a href="/countries/">All 197 countries: facts, flags &amp; maps</a></li>
           <li><a href="/states/">All 50 US states: capitals, flags &amp; maps</a></li>
           <li><a href="/world-map-quiz/">World map quiz</a></li>
+          <li><a href="/mountains-quiz/">Mountains quiz</a></li>
+          <li><a href="/mountain-ranges-quiz/">Mountain ranges quiz</a></li>
           <li><a href="/world-capitals-quiz/">World capitals quiz</a></li>
           <li><a href="/flag-quiz/">Flag quiz</a></li>
           <li><a href="/continents-quiz/">Continents quiz</a></li>
@@ -2040,6 +2152,7 @@
             <h1 id="game-title">World Explorer</h1>
             <p class="intro-copy" id="game-description">Find each country, one click at a time.</p>
           </div>
+          <nav class="flags-tabs mode-tabs" id="game-mode-tabs" aria-label="Switch mode" hidden></nav>
         </section>
 
         <section class="game-layout" id="game-layout" aria-label="World country quiz">
@@ -2056,6 +2169,13 @@
                 <button class="zoom-button" id="zoom-in" type="button" aria-label="Zoom in">+</button>
                 <button class="zoom-button reset-zoom" id="zoom-reset" type="button" aria-label="Reset map zoom">Reset</button>
               </div>
+            </div>
+            <div class="map-question" id="map-question" hidden>
+              <div class="mq-text" aria-hidden="true"><span class="mq-caption" id="mq-caption">Find this country</span><strong id="mq-target"></strong></div>
+              <span class="mq-dots" id="mq-dots" aria-hidden="true"><span class="mq-dot"></span><span class="mq-dot"></span><span class="mq-dot"></span></span>
+              <button class="mq-button" id="mq-skip" type="button">Skip</button>
+              <button class="mq-button mq-next" id="mq-next" type="button" hidden>Next →</button>
+              <p class="mq-feedback" id="mq-feedback" aria-hidden="true" hidden></p>
             </div>
             <div class="map-stage">
               <svg id="world-map" role="img" aria-label="Interactive world map. Select a country to answer the quiz."></svg>
@@ -2461,6 +2581,7 @@
             <h1 id="states-title">United States</h1>
             <p class="intro-copy" id="states-description">Learn all 50 states and their capitals, then quiz yourself.</p>
           </div>
+          <nav class="flags-tabs mode-tabs" id="states-mode-tabs" aria-label="Switch mode" hidden></nav>
         </section>
 
         <section class="map-mode-grid states-mode-grid" id="states-menu" aria-label="Choose a US States mode">
@@ -2567,6 +2688,127 @@
               </div>
             </div>
             <p class="how-to" id="states-how-to">Zoom with the + and − buttons or your mouse wheel. Tiny states like Rhode Island and Delaware have a dot you can tap.</p>
+          </div>
+        </section>
+
+        <p class="footer-note"><a class="back-home" href="/">← Back to study menu</a> <span class="footer-sep" aria-hidden="true">·</span> <button type="button" class="feedback-open">Send feedback</button> <span class="footer-sep" aria-hidden="true">·</span> <a class="privacy-link" href="/privacy.html">Privacy</a></p>
+      </main>
+    </div>
+  </div>
+
+  <div class="game-view states-view mountains-view" id="mountains-view" hidden>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Back to GeoStudyHub menu">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"></path></svg>
+          </span>
+          GeoStudyHub
+        </a>
+        <div class="topbar-tools">
+          <div class="topbar-note"><span class="online-dot" aria-hidden="true"></span>Mountains</div>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+            <span class="theme-label">Dark mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="mountains-title">
+          <div>
+            <h1 id="mountains-title">Mountains</h1>
+            <p class="intro-copy" id="mountains-description">Explore the world's famous peaks and mountain ranges.</p>
+          </div>
+          <nav class="flags-tabs mode-tabs" id="mountains-mode-tabs" aria-label="Switch mode"></nav>
+        </section>
+
+        <section class="game-layout states-layout" aria-label="Mountains map">
+          <div class="map-card">
+            <div class="map-toolbar">
+              <div class="map-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 20 6.5-11 4 6.5 2.5-4L21 20z"></path><path d="m8 11.5 1.5-2.5 1.6 2.6"></path></svg>
+                <span id="mountains-map-title">World map</span>
+              </div>
+              <div class="zoom-controls">
+                <button class="zoom-button" id="mountains-zoom-out" type="button" aria-label="Zoom out">−</button>
+                <button class="zoom-button" id="mountains-zoom-in" type="button" aria-label="Zoom in">+</button>
+                <button class="zoom-button reset-zoom" id="mountains-zoom-reset" type="button">Reset</button>
+              </div>
+            </div>
+            <div class="map-question" id="mtn-strip" hidden>
+              <div class="mq-text" aria-hidden="true"><span class="mq-caption" id="mtn-strip-caption"></span><strong class="mq-target-text" id="mtn-strip-target"></strong></div>
+              <span class="mq-dots" aria-hidden="true"><span class="mq-dot"></span><span class="mq-dot"></span><span class="mq-dot"></span></span>
+              <button class="mq-button" id="mtn-strip-skip" type="button">Skip</button>
+              <button class="mq-button mq-next" id="mtn-strip-next" type="button" hidden>Next →</button>
+              <p class="mq-feedback" id="mtn-strip-feedback" aria-hidden="true" hidden></p>
+            </div>
+            <div class="map-stage">
+              <svg id="mountains-map" role="img" aria-label="World map of mountains"></svg>
+              <div class="map-loading" id="mountains-loading" role="status"><span class="spinner" aria-hidden="true"></span><span>Getting the map ready…</span></div>
+            </div>
+          </div>
+
+          <div class="side-column">
+            <div class="quick-card states-card">
+              <div class="quick-head">
+                <span id="mountains-mode-label">Learn</span>
+                <span id="mountains-count"></span>
+              </div>
+              <div class="round-progress" id="mountains-progress">
+                <div class="round-progress-track"><span class="round-progress-fill" id="mountains-progress-fill"></span></div>
+                <span class="round-progress-text" id="mountains-progress-text"></span>
+              </div>
+              <div class="round-size" id="mountains-round-size" hidden></div>
+              <label class="capital-scope">Region
+                <select id="mountains-region">
+                  <option value="all">Whole world</option>
+                  <option value="africa">Africa</option>
+                  <option value="asia">Asia</option>
+                  <option value="europe">Europe</option>
+                  <option value="north-america">North America</option>
+                  <option value="south-america">South America</option>
+                  <option value="oceania">Oceania</option>
+                  <option value="antarctica">Antarctica</option>
+                </select>
+              </label>
+              <div id="mountains-play-area">
+                <div class="quick-stage is-text states-prompt">
+                  <span class="quick-stage-caption" id="mountains-caption">Choose a mountain</span>
+                  <strong id="mountains-target">Click the map</strong>
+                </div>
+                <dl class="states-details" id="mountains-details" hidden>
+                  <div><dt id="mountains-detail-height-label">Height</dt><dd id="mountains-detail-height"></dd></div>
+                  <div><dt id="mountains-detail-where-label">Country</dt><dd id="mountains-detail-where"></dd></div>
+                  <div><dt id="mountains-detail-range-label">Range</dt><dd id="mountains-detail-range"></dd></div>
+                  <div class="mountains-fact"><dd id="mountains-detail-fact"></dd></div>
+                </dl>
+                <label class="capital-scope mountains-jump" id="mountains-jump-label">Find by name
+                  <select id="mountains-jump"></select>
+                </label>
+                <p class="quick-feedback" id="mountains-feedback" role="status" aria-live="polite"></p>
+                <div class="states-actions" id="mountains-actions">
+                  <span class="states-tries" id="mountains-tries" aria-label="Guesses used"></span>
+                  <button class="show-me-button" id="mountains-show" type="button">Show me</button>
+                  <button class="skip-button" id="mountains-skip" type="button">Skip</button>
+                  <button class="next-button" id="mountains-next" type="button" hidden>Next</button>
+                </div>
+              </div>
+              <div class="states-results" id="mountains-results" hidden>
+                <div class="results-icon" aria-hidden="true">🏔️</div>
+                <h2 class="results-title" id="mountains-results-title"></h2>
+                <p class="quick-results-text" id="mountains-results-text"></p>
+                <p class="best-line" id="mountains-results-best" hidden></p>
+                <div class="quick-result-actions">
+                  <button class="map-mode-action" id="mountains-again" type="button">Play again</button>
+                  <button class="quick-secondary" id="mountains-share" type="button">Share result</button>
+                  <a class="quick-secondary" href="#mountains-learn">Explore the map</a>
+                </div>
+                <p class="quick-share-status" id="mountains-share-status" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+            <p class="how-to" id="mountains-how-to">Zoom with the + and − buttons, your mouse wheel, or two fingers. Peaks that sit close together, like those in the Alps or Himalayas, are easier to pick when zoomed in.</p>
           </div>
         </section>
 
@@ -3053,6 +3295,7 @@
       const waterView = document.getElementById("water-view");
       const quickView = document.getElementById("quick-view");
       const statesView = document.getElementById("states-view");
+      const mountainsView = document.getElementById("mountains-view");
       const themeButtons = document.querySelectorAll("[data-theme-toggle]");
       const themeColor = document.querySelector('meta[name="theme-color"]');
       let d3LoadPromise = null;
@@ -3177,8 +3420,71 @@
         return learnMode;
       }
 
+      // Mirror the country quiz question into the strip above the map (shown on phones only).
+      (function mirrorMapQuestion() {
+        const strip = document.getElementById("map-question");
+        const card = document.getElementById("quiz-card");
+        const play = document.getElementById("quiz-play");
+        const label = document.getElementById("question-label");
+        const target = document.getElementById("target-name");
+        const feedback = document.getElementById("feedback");
+        const next = document.getElementById("next-button");
+        const skip = document.getElementById("skip-button");
+        const stripFeedback = document.getElementById("mq-feedback");
+        const stripNext = document.getElementById("mq-next");
+        const stripSkip = document.getElementById("mq-skip");
+        if (!strip || !card) return;
+        let queued = false;
+        function sync() {
+          queued = false;
+          strip.hidden = card.hidden || play.hidden || !target.textContent.trim() || target.textContent === "Loading…";
+          if (strip.hidden) return;
+          document.getElementById("mq-caption").textContent = label.textContent;
+          document.getElementById("mq-target").textContent = target.textContent;
+          const state = feedback.dataset.state || "idle";
+          stripFeedback.hidden = state === "idle";
+          stripFeedback.dataset.state = state;
+          stripFeedback.textContent = feedback.textContent.replace(/\s+/g, " ").trim();
+          const used = card.querySelectorAll(".try-dot.used").length;
+          strip.querySelectorAll(".mq-dot").forEach((dot, index) => dot.classList.toggle("used", index < used));
+          stripNext.hidden = next.hidden;
+          stripSkip.hidden = !next.hidden || skip.hidden || skip.disabled;
+        }
+        function queue() {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(sync);
+        }
+        new MutationObserver(queue).observe(card, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden", "class", "data-state", "disabled"] });
+        stripNext.addEventListener("click", () => next.click());
+        stripSkip.addEventListener("click", () => skip.click());
+        queue();
+      })();
+
+      // Quiz pages open straight into a quiz; these tabs switch to the other modes of the same topic.
+      const TAB_QUIZ = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+      const TAB_LEARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/></svg>';
+      const GAME_MODE_TABS = [
+        [["#map-game", "Quiz", TAB_QUIZ], ["#map-learn", "Learn", TAB_LEARN]],
+        [["#capital-quiz", "Name the capital", TAB_QUIZ], ["#capital-country-quiz", "Name the country", TAB_QUIZ], ["#capitals-learn", "Learn", TAB_LEARN]]
+      ];
+      const STATES_MODE_TABS = [
+        [["#us-states-quiz", "Find the state", TAB_QUIZ], ["#us-capitals-quiz", "Name the capital", TAB_QUIZ],
+          ["#us-capitals-find", "Capital → state", TAB_QUIZ], ["#us-states-learn", "Learn", TAB_LEARN]]
+      ];
+
+      function renderModeTabs(nav, hash, groups) {
+        if (!nav) return;
+        const group = groups.find(tabs => tabs.some(tab => tab[0] === hash));
+        nav.hidden = !group;
+        if (!group) return;
+        nav.innerHTML = group.map(([href, label, icon]) =>
+          '<a href="' + href + '"' + (href === hash ? ' aria-current="page"' : "") + ">" + icon + label + "</a>").join("");
+      }
+
       function route() {
         const hash = window.GSH_ROUTE();
+        if (practice && practice.hash !== hash) practice = null;
         const continentSlug = hash.indexOf("#continent-") === 0 ? hash.slice("#continent-".length) : "";
         requestedContinent = hash === "#continents" || continentSlug === "antarctica"
           ? ALL_CONTINENTS
@@ -3204,6 +3510,8 @@
         const showQuick = Boolean(quickMatch);
         const statesMatch = hash.match(/^#(us-states|us-states-learn|us-states-quiz|us-capitals-quiz|us-capitals-find)(?:-(northeast|midwest|south|west))?$/);
         const showStates = Boolean(statesMatch);
+        const mountainsMatch = hash.match(/^#mountains(?:-(learn|peaks|ranges))?(?:-(africa|asia|europe|north-america|south-america|oceania|antarctica))?$/);
+        const showMountains = Boolean(mountainsMatch);
         const capitalsRegion = requestedCapitals && requestedCapitals.continent ? requestedCapitals.continent + " " : "";
         const sectionTitle = showCapitalsMode ? "World Capitals: Learn or Quiz"
           : requestedCapitals && requestedCapitals.kind === "learn" ? "Learn World Capitals"
@@ -3219,13 +3527,15 @@
           : hash === "#daily" ? "Daily Geography Challenge"
           : quickMatch && quickMatch[1] ? quickMatch[1].charAt(0).toUpperCase() + quickMatch[1].slice(1) + " Geography Quiz: Flags, Capitals & Water"
           : showQuick ? "Quick Geography Quiz: Flags, Capitals & Water"
+          : mountainsMatch ? ({ peaks: "Mountains Quiz: Find the Peak", ranges: "Mountain Ranges Quiz" })[mountainsMatch[1]] || "Mountains of the World"
           : statesMatch ? ({ "us-states": "US States: Learn & Quiz", "us-states-learn": "Learn the 50 US States", "us-states-quiz": "US States Map Quiz",
               "us-capitals-quiz": "US State Capitals Quiz", "us-capitals-find": "US State Capitals: Find the State" })[statesMatch[1]]
           : "";
         // A section page (e.g. /flag-quiz/) keeps its own search-friendly title on its landing view.
         const onLandingPage = !window.location.hash && document.documentElement.hasAttribute("data-route");
         document.title = onLandingPage || !sectionTitle ? HOME_TITLE : sectionTitle + " | GeoStudyHub";
-        homeView.hidden = showMapMode || showCapitalsMode || showGame || showFlags || showWater || showQuick || showStates;
+        homeView.hidden = showMapMode || showCapitalsMode || showGame || showFlags || showWater || showQuick || showStates || showMountains;
+        mountainsView.hidden = !showMountains;
         quickView.hidden = !showQuick;
         statesView.hidden = !showStates;
         mapModeView.hidden = !showMapMode;
@@ -3264,6 +3574,8 @@
           if (waterMap) waterMap.setMode(waterMode);
           else initializeWaterMap(waterMode);
         }
+        renderModeTabs(document.getElementById("game-mode-tabs"), hash, GAME_MODE_TABS);
+        renderModeTabs(document.getElementById("states-mode-tabs"), hash, STATES_MODE_TABS);
         if (!showGame && game) game.pauseTimer();
         window.scrollTo(0, 0);
       }
@@ -3469,29 +3781,78 @@
         document.getElementById(prefix + "-text").textContent = found + " / " + total + " " + noun + " found";
       }
 
-      // Round length: how many questions a quiz round asks. Saved on this device; new visitors start at 10.
+      // Round length: how many questions a quiz round asks. Saved on this device. World-sized quizzes
+      // start at 10 questions; a single continent is short enough to start with every country.
       const ROUND_SIZE_KEY = "geostudyhub-round-size";
       const ROUND_SIZES = [10, 25, 50];
       const CONTINENT_SIZES = { Africa: 54, Asia: 49, Europe: 45, "North America": 23, "South America": 12, Oceania: 14 };
 
-      function readRoundSize() {
+      function roundSizeKey(regional) {
+        return regional ? ROUND_SIZE_KEY + "-continent" : ROUND_SIZE_KEY;
+      }
+
+      function readRoundSize(regional) {
+        const fallback = regional ? "all" : "10";
         try {
-          const saved = localStorage.getItem(ROUND_SIZE_KEY);
-          return saved === "all" || ROUND_SIZES.includes(Number(saved)) ? saved : "10";
+          const saved = localStorage.getItem(roundSizeKey(regional));
+          return saved === "all" || ROUND_SIZES.includes(Number(saved)) ? saved : fallback;
         } catch (error) {
-          return "10";
+          return fallback;
         }
       }
 
       // Number of questions for a pool of `total`, or 0 when the round covers the whole pool.
-      function roundSize(total) {
-        const saved = readRoundSize();
+      function roundSize(total, regional) {
+        const saved = readRoundSize(regional);
         return saved === "all" || Number(saved) >= total ? 0 : Number(saved);
       }
 
+      // Weak spots: what this device keeps missing, per quiz kind ("map", "flag", "capital").
+      // A miss adds a mark (up to 3); a first-try correct answer removes one.
+      const WEAK_KEY = "geostudyhub-weak";
+      let practice = null; // { kind, hash } while a "practice your misses" round is running
+
+      function readWeak() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(WEAK_KEY));
+          return saved && typeof saved === "object" ? saved : {};
+        } catch (error) {
+          return {};
+        }
+      }
+
+      function noteResult(kind, id, ok) {
+        if (id == null) return;
+        const all = readWeak();
+        const list = all[kind] || (all[kind] = {});
+        if (ok) {
+          if (!list[id]) return;
+          list[id] -= 1;
+          if (list[id] <= 0) delete list[id];
+        } else {
+          list[id] = Math.min(3, (list[id] || 0) + 1);
+        }
+        try { localStorage.setItem(WEAK_KEY, JSON.stringify(all)); } catch (error) { /* storage blocked */ }
+      }
+
+      function weakIn(kind, pool) {
+        const list = readWeak()[kind] || {};
+        return pool.filter(item => list[item.id]);
+      }
+
+      function practicing(kind) {
+        return Boolean(practice && (!kind || practice.kind === kind) && practice.hash === window.GSH_ROUTE());
+      }
+
+      function startPractice(kind) {
+        practice = { kind, hash: window.GSH_ROUTE() };
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      }
+
       // Personal bests are kept per length, so a 10-question time never competes with a full round.
-      function roundSuffix(total) {
-        const size = roundSize(total);
+      function roundSuffix(total, regional) {
+        if (practicing()) return ":practice";
+        const size = roundSize(total, regional);
         return size ? ":" + size : "";
       }
 
@@ -3504,13 +3865,15 @@
         return new Set(copy.slice(0, count).map(item => item.id));
       }
 
-      function renderRoundSize(container, total) {
+      function renderRoundSize(container, total, regional, weak) {
         if (!container) return;
         const options = ROUND_SIZES.filter(size => size < total);
-        container.hidden = !total || !options.length;
+        const weakCount = weak ? weak.count : 0;
+        const inPractice = Boolean(weak && practicing(weak.kind));
+        container.hidden = !total || (!options.length && !weakCount && !inPractice);
         if (container.hidden) return;
-        const current = roundSize(total) || "all";
-        const signature = total + "|" + current;
+        const current = inPractice ? "practice" : roundSize(total, regional) || "all";
+        const signature = total + "|" + current + "|" + weakCount;
         if (container.dataset.signature === signature) return;
         container.dataset.signature = signature;
         container.replaceChildren();
@@ -3524,12 +3887,23 @@
           button.textContent = size === "all" ? "All " + total : String(size);
           button.setAttribute("aria-pressed", String(String(current) === String(size)));
           button.addEventListener("click", () => {
-            try { localStorage.setItem(ROUND_SIZE_KEY, String(size)); } catch (error) { /* storage blocked */ }
+            practice = null;
+            try { localStorage.setItem(roundSizeKey(regional), String(size)); } catch (error) { /* storage blocked */ }
             // Restart the current quiz with the new length.
             window.dispatchEvent(new HashChangeEvent("hashchange"));
           });
           container.appendChild(button);
         });
+        if (weakCount || inPractice) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "practice-button";
+          button.textContent = "Practice misses · " + weakCount;
+          button.title = "A round of just the ones you have missed before";
+          button.setAttribute("aria-pressed", String(inPractice));
+          button.addEventListener("click", () => startPractice(weak.kind));
+          container.appendChild(button);
+        }
       }
 
       // Country fact pages live at /country/<slug>/ (same rule as tools/build_countries.py).
@@ -3602,6 +3976,13 @@
         const again = add("button", "flag-action primary", "Play again", actions);
         again.type = "button";
         again.addEventListener("click", options.onPlayAgain);
+        if (options.practice && options.practice.count) {
+          const count = options.practice.count;
+          const practiceButton = add("button", "flag-action secondary practice-action",
+            "Practice your " + count + " " + (count === 1 ? options.practice.noun : options.practice.nouns), actions);
+          practiceButton.type = "button";
+          practiceButton.addEventListener("click", () => startPractice(options.practice.kind));
+        }
         let shareStatus = null;
         if (options.shareText) {
           const shareButton = add("button", "flag-action secondary", "Share result", actions);
@@ -3676,7 +4057,8 @@
           stats.streak.textContent = bestStreak;
           stats.skipped.textContent = skipped;
           renderProgress("flag-progress", solvedFlagIds.size, countryPool.length, "flags");
-          renderRoundSize(document.getElementById("flag-round-size"), fullPool.length);
+          renderRoundSize(document.getElementById("flag-round-size"), fullPool.length, !!activeContinent,
+            { kind: "flag", count: weakIn("flag", fullPool).length });
           renderBestLine(flagBest, roundKey);
         }
 
@@ -3685,8 +4067,9 @@
         }
 
         function resetFlagRound() {
-          const size = roundSize(fullPool.length);
-          const ids = size ? sampleIds(fullPool, size) : null;
+          const weak = practicing("flag") ? weakIn("flag", fullPool) : [];
+          const size = roundSize(fullPool.length, !!activeContinent);
+          const ids = weak.length ? new Set(weak.map(country => country.id)) : size ? sampleIds(fullPool, size) : null;
           countryPool = ids ? fullPool.filter(country => ids.has(country.id)) : fullPool.slice();
           solvedFlagIds.clear();
           score = 0;
@@ -3720,6 +4103,7 @@
               ? "I named " + countryPool.length + " random " + (activeContinent ? activeContinent + " " : "") + "flags with "
               : "I named all " + countryPool.length + " " + (activeContinent ? activeContinent + " " : "") + "flags with ") + accuracy +
               "% accuracy (best streak " + bestStreak + ") on GeoStudyHub 🏳️\n" + shareUrl(),
+            practice: { kind: "flag", count: weakIn("flag", fullPool).length, noun: "missed flag", nouns: "missed flags" },
             onPlayAgain: () => {
               resetFlagRound();
               chooseNextFlag();
@@ -3839,6 +4223,7 @@
           if (roundComplete || button.disabled) return;
           if (country.id === currentCountry.id) {
             markAnswer();
+            noteResult("flag", currentCountry.id, wrongGuesses === 0);
             solvedFlagIds.add(currentCountry.id);
             score += 1;
             streak += 1;
@@ -3855,6 +4240,7 @@
           updateGuessDots();
           if (wrongGuesses >= MAX_WRONG_GUESSES) {
             markAnswer();
+            noteResult("flag", currentCountry.id, false);
             streak = 0;
             missed += 1;
             updateStats();
@@ -3868,6 +4254,7 @@
         function showAnswer() {
           if (roundComplete || !currentCountry) return;
           markAnswer();
+          noteResult("flag", currentCountry.id, false);
           streak = 0;
           missed += 1;
           updateStats();
@@ -3876,6 +4263,7 @@
 
         function skipFlag() {
           if (roundComplete || !currentCountry) return;
+          noteResult("flag", currentCountry.id, false);
           const skippedName = currentCountry.name;
           skipped += 1;
           streak = 0;
@@ -3929,7 +4317,7 @@
           errorMessage.hidden = true;
           loading.hidden = true;
           quizContent.hidden = false;
-          const key = "flags:" + (activeContinent || "all") + roundSuffix(fullPool.length);
+          const key = "flags:" + (activeContinent || "all") + roundSuffix(fullPool.length, !!activeContinent);
           if (key !== roundKey) {
             roundKey = key;
             resetFlagRound();
@@ -4260,7 +4648,16 @@
           const projection = d3.geoNaturalEarth1();
           // Oceania straddles the 180° line; centre the map on the Pacific so it stays in one piece.
           if (activeContinent === "Oceania") projection.rotate([-160, 0]);
-          projection.fitExtent([[18, 30], [width - 18, height - 23]], CONTINENT_FRAMES[activeContinent] || { type: "FeatureCollection", features: countries });
+          const frame = CONTINENT_FRAMES[activeContinent] || { type: "FeatureCollection", features: countries };
+          // On phones a tall continent (Africa, the Americas) gets a taller map, so it fills the screen width.
+          height = 510;
+          if (activeContinent && !continentsQuiz && window.matchMedia("(max-width: 520px)").matches) {
+            projection.fitWidth(width - 36, frame);
+            const bounds = d3.geoPath(projection).bounds(frame);
+            height = Math.round(Math.min(900, Math.max(510, bounds[1][1] - bounds[0][1] + 53)));
+          }
+          svg.attr("viewBox", "0 0 " + width + " " + height).style("aspect-ratio", width + " / " + height);
+          projection.fitExtent([[18, 30], [width - 18, height - 23]], frame);
           path = d3.geoPath(projection).digits(1);
           countryNodes.clear();
           markerSizes.clear();
@@ -4366,12 +4763,13 @@
           const targets = quizTargets();
           renderProgress("round-progress", targets.filter(target => solvedCountryIds.has(target.id)).length,
             targets.length, continentsQuiz ? "continents" : "countries");
-          renderRoundSize(document.getElementById("map-round-size"), continentsQuiz ? 0 : mapPoolSize());
+          renderRoundSize(document.getElementById("map-round-size"), continentsQuiz ? 0 : mapPoolSize(), !!activeContinent,
+            continentsQuiz ? null : { kind: "map", count: weakIn("map", countries).length });
           renderBestLine(mapBest, roundKey);
         }
 
         function currentRoundKey() {
-          return "map:" + (continentsQuiz ? "continents" : (activeContinent || "world") + roundSuffix(mapPoolSize()));
+          return "map:" + (continentsQuiz ? "continents" : (activeContinent || "world") + roundSuffix(mapPoolSize(), !!activeContinent));
         }
 
         function allTargetsSolved() {
@@ -4429,6 +4827,7 @@
               : (roundIds ? "I found " + total + " random countries" : "I found all " + total + " countries") +
                 (activeContinent ? " in " + activeContinent : " on the world map")) +
               " with " + accuracy + "% accuracy" + (timeMs > 0 ? " in " + formatDuration(timeMs) : "") + " on GeoStudyHub 🌍\n" + shareUrl(),
+            practice: continentsQuiz ? null : { kind: "map", count: weakIn("map", countries).length, noun: "missed country", nouns: "missed countries" },
             onPlayAgain: () => {
               resetRoundState();
               renderMap();
@@ -4596,9 +4995,10 @@
           }
           // Pick this round's countries once the map for it is drawn.
           if (!continentsQuiz && !roundIds && questionCount === 0) {
-            const size = roundSize(countries.length);
-            if (size) {
-              roundIds = sampleIds(countries, size);
+            const weak = practicing("map") ? weakIn("map", countries) : [];
+            const size = roundSize(countries.length, !!activeContinent);
+            if (weak.length || size) {
+              roundIds = weak.length ? new Set(weak.map(country => country.id)) : sampleIds(countries, size);
               updateStats();
             }
           }
@@ -4661,6 +5061,7 @@
         function guess(country) {
           if (roundComplete || !currentCountry) return;
           if (isCorrectGuess(country, currentCountry)) {
+            if (!continentsQuiz) noteResult("map", currentCountry.id, wrongGuesses === 0);
             markTarget(currentCountry, "is-solved");
             solvedCountryIds.add(currentCountry.id);
             if (!continentsQuiz) {
@@ -4680,6 +5081,7 @@
           setCountryClass(country.id, "is-wrong");
           updateGuessDots();
           if (wrongGuesses >= MAX_WRONG_GUESSES) {
+            if (!continentsQuiz) noteResult("map", currentCountry.id, false);
             revealTarget();
             streak = 0;
             missed += 1;
@@ -4694,6 +5096,7 @@
         function skipRound() {
           if (roundComplete || !currentCountry) return;
           const skippedName = currentCountry.name;
+          if (!continentsQuiz) noteResult("map", currentCountry.id, false);
           skipped += 1;
           streak = 0;
           updateStats();
@@ -4703,6 +5106,7 @@
 
         function showCurrentCountry() {
           if (roundComplete || !currentCountry) return;
+          if (!continentsQuiz) noteResult("map", currentCountry.id, false);
           revealTarget();
           streak = 0;
           missed += 1;
@@ -4800,7 +5204,7 @@
         }
 
         const width = 960;
-        const height = 510;
+        let height = 510;
         svg.attr("viewBox", "0 0 " + width + " " + height);
         const zoom = d3.zoom()
           .scaleExtent([1, 8])
@@ -4891,7 +5295,8 @@
           const pool = capitalPool();
           renderProgress("capital-progress", pool.filter(country => capitalQuiz.solved.has(country.id)).length,
             pool.length, capitalsMode.ask === "capital" ? "capitals" : "countries");
-          renderRoundSize(document.getElementById("capital-round-size"), mapPoolSize());
+          renderRoundSize(document.getElementById("capital-round-size"), mapPoolSize(), !!activeContinent,
+            { kind: "capital", count: weakIn("capital", countries.filter(country => CAPITALS[country.id])).length });
           renderBestLine(mapBest, capitalQuiz.key);
         }
 
@@ -4918,7 +5323,7 @@
 
         // Called before the map is drawn, so solved countries are coloured correctly.
         function prepareCapitalRound() {
-          const key = "capitals:" + capitalsMode.ask + ":" + (activeContinent || "world") + roundSuffix(mapPoolSize());
+          const key = "capitals:" + capitalsMode.ask + ":" + (activeContinent || "world") + roundSuffix(mapPoolSize(), !!activeContinent);
           if (key !== capitalQuiz.key) {
             capitalQuiz.key = key;
             capitalReset();
@@ -4970,9 +5375,10 @@
         function capitalNext() {
           if (!capitalQuiz.ids && capitalQuiz.questionCount === 0) {
             const all = countries.filter(country => CAPITALS[country.id]);
-            const size = roundSize(all.length);
-            if (size) {
-              capitalQuiz.ids = sampleIds(all, size);
+            const weak = practicing("capital") ? weakIn("capital", all) : [];
+            const size = roundSize(all.length, !!activeContinent);
+            if (weak.length || size) {
+              capitalQuiz.ids = weak.length ? new Set(weak.map(country => country.id)) : sampleIds(all, size);
               capitalUpdateStats();
             }
           }
@@ -5018,6 +5424,7 @@
         }
 
         function capitalReveal(correct) {
+          if (capitalQuiz.current) noteResult("capital", capitalQuiz.current.id, correct && capitalQuiz.wrong === 0);
           const target = capitalQuiz.current;
           capitalQuiz.answered = true;
           capitalQuiz.revealed.add(target.id);
@@ -5095,6 +5502,7 @@
               ? (capitalsMode.ask === "capital" ? "I named " + total + " random capitals" : "I matched " + total + " random capitals to their countries")
               : (capitalsMode.ask === "capital" ? "I named all " + total + " capitals" : "I matched all " + total + " capitals to their countries")) +
               (activeContinent ? " in " + activeContinent : "") + " with " + accuracy + "% accuracy on GeoStudyHub 🏛️\n" + shareUrl(),
+            practice: { kind: "capital", count: weakIn("capital", countries.filter(country => CAPITALS[country.id])).length, noun: "missed capital", nouns: "missed capitals" },
             onPlayAgain: () => {
               capitalReset();
               renderMap();
@@ -5117,6 +5525,7 @@
         capitalCard.skip.addEventListener("click", () => {
           if (capitalQuiz.answered || !capitalQuiz.current) return;
           const skippedName = capitalsMode.ask === "capital" ? capitalQuiz.current.name : quizCapital(capitalQuiz.current.id);
+          if (capitalQuiz.current) noteResult("capital", capitalQuiz.current.id, false);
           capitalQuiz.skipped += 1;
           capitalQuiz.streak = 0;
           capitalUpdateStats();
@@ -5211,8 +5620,14 @@
           .fitExtent([[18, 24], [width - 18, height - 20]], worldGeojson);
         const path = d3.geoPath(projection).digits(1);
         const scene = svg.append("g").attr("class", "water-map-scene");
+        // Layers, bottom to top: open ocean, grid lines, seas and oceans, land, then lakes and rivers.
+        // Seas sit under the land so the coastline, not the rough sea outline, draws the shore.
+        scene.append("path").attr("class", "water-ocean").attr("d", path({ type: "Sphere" }));
+        scene.append("path").attr("class", "water-graticule").attr("d", path(d3.geoGraticule10()));
+        const marineLayer = scene.append("g").attr("class", "water-map-features");
         const landLayer = scene.append("g").attr("class", "water-map-land");
-        const featureLayer = scene.append("g").attr("class", "water-map-features");
+        const inlandLayer = scene.append("g").attr("class", "water-map-features");
+        let featureLayer = marineLayer;
         let activeMode = null;
         let bodies = [];
         let selectedBody = null;
@@ -5258,6 +5673,17 @@
           if (shouldZoom) zoomToBody(body);
         }
 
+        const MARINE_MODES = new Set(["oceans", "seas"]);
+        const OCEAN_TINTS = ["#9fcdd8", "#b3d8e1", "#8fc3cf", "#a8d2dc", "#bcdde5"];
+
+        // Ocean and sea shapes have holes where islands or smaller seas sit. Land is drawn on top,
+        // so filling the holes only removes white gaps (like the Sargasso Sea in the Atlantic).
+        function withoutHoles(geometry) {
+          if (geometry.type === "Polygon") return { type: "Polygon", coordinates: geometry.coordinates.slice(0, 1) };
+          if (geometry.type === "MultiPolygon") return { type: "MultiPolygon", coordinates: geometry.coordinates.map(polygon => polygon.slice(0, 1)) };
+          return geometry;
+        }
+
         function makeBodies(geojson, mode) {
           const config = WATER_MODES[mode];
           const groups = new Map();
@@ -5269,7 +5695,7 @@
             if (mode === "rivers" && /\bcanal\b/i.test(name)) return;
             const key = name.toLocaleLowerCase();
             if (!groups.has(key)) groups.set(key, { name, geometries: [] });
-            groups.get(key).geometries.push(feature.geometry);
+            groups.get(key).geometries.push(MARINE_MODES.has(mode) ? withoutHoles(feature.geometry) : feature.geometry);
           });
 
           return Array.from(groups.values())
@@ -5292,6 +5718,8 @@
             .join("path")
             .attr("class", "water-feature")
             .classed("water-feature--river", mode === "rivers")
+            .classed("water-feature--lake", mode === "lakes")
+            .style("--tint", (body, index) => mode === "oceans" ? OCEAN_TINTS[index % OCEAN_TINTS.length] : null)
             .attr("d", body => path(body.feature))
             .attr("tabindex", -1)
             .attr("role", "button")
@@ -5345,7 +5773,9 @@
           loadingOption.value = "";
           loadingOption.textContent = "Loading map features…";
           featureSelect.appendChild(loadingOption);
-          featureLayer.selectAll("*").remove();
+          marineLayer.selectAll("*").remove();
+          inlandLayer.selectAll("*").remove();
+          featureLayer = MARINE_MODES.has(mode) ? marineLayer : inlandLayer;
           loading.hidden = false;
           errorMessage.hidden = true;
           resetZoom();
@@ -6648,6 +7078,510 @@
       window.addEventListener("hashchange", routeStates);
       window.addEventListener("resize", sizeOverlays);
       routeStates();
+    })();
+  </script>
+  <script>
+    // Mountains: a learn map of famous peaks and ranges, plus two map quizzes (find the peak, find the range).
+    (() => {
+      const app = window.GeoStudyHub;
+      const view = document.getElementById("mountains-view");
+      if (!app || !view) return;
+
+      const DATA_URL = "/data/mountains.json";
+      const MODES = {
+        learn: { label: "Learn", tab: "Learn", hash: "#mountains-learn", title: "Mountains of the World",
+          description: "Click a peak or a mountain range to see how high it is, where it is, and one thing worth knowing." },
+        peaks: { label: "Find the peak", tab: "Find the peak", hash: "#mountains-peaks", title: "Mountains Quiz: Find the Peak",
+          description: "We name a famous mountain. Find it on the map, with up to 3 guesses." },
+        ranges: { label: "Find the range", tab: "Find the range", hash: "#mountains-ranges", title: "Mountain Ranges Quiz",
+          description: "We name a mountain range. Click it on the map, with up to 3 guesses." }
+      };
+      const REGION_NAMES = { africa: "Africa", asia: "Asia", europe: "Europe", "north-america": "North America",
+        "south-america": "South America", oceania: "Oceania", antarctica: "Antarctica" };
+      const TAB_ICONS = {
+        quiz: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+        learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/></svg>'
+      };
+      const MAX_TRIES = 3;
+      const WIDTH = 960;
+      let height = 500;
+
+      const el = id => document.getElementById(id);
+      const svgNode = el("mountains-map");
+      let loadPromise = null;
+      let d3 = null;
+      let world = null;
+      let peaks = [];
+      let ranges = [];
+      let svg = null;
+      let scene = null;
+      let zoom = null;
+      let path = null;
+      let projection = null;
+      let zoomK = 1;
+      let mode = null;
+      let region = "all";
+      let round = null;
+      let selected = null;
+
+      const shuffle = list => {
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+      const isPhone = () => window.matchMedia("(max-width: 520px)").matches;
+      // "the Alps", "the Andes"; peaks keep their own names ("Mount Everest", "K2").
+      const called = item => (item.kind === "range" ? "the " : "") + item.name;
+      const formatHeight = item => (item.approx ? "About " : "") + item.m.toLocaleString("en-US") + " m (" +
+        Math.round(item.m * 3.28084).toLocaleString("en-US") + " ft)";
+
+      function load() {
+        if (!loadPromise) {
+          loadPromise = Promise.all([app.loadD3(), app.loadCountryData(), fetch(DATA_URL).then(response => {
+            if (!response.ok) throw new Error("Mountain data request failed.");
+            return response.json();
+          })]).then(([, worldGeojson, data]) => {
+            d3 = window.d3;
+            world = worldGeojson;
+            peaks = data.peaks.map(peak => ({ ...peak, kind: "peak", point: [peak.lon, peak.lat] }));
+            ranges = data.ranges.features.map(feature => ({ ...feature, kind: "range", id: feature.properties.id,
+              name: feature.properties.name, continent: feature.properties.continent }));
+            setupMap();
+          }).catch(error => { loadPromise = null; throw error; });
+        }
+        return loadPromise;
+      }
+
+      function setupMap() {
+        svg = d3.select(svgNode);
+        zoom = d3.zoom().scaleExtent([1, 12]).on("zoom", event => {
+          zoomK = event.transform.k;
+          if (scene) scene.attr("transform", event.transform);
+          sizeOverlays();
+        });
+        svg.call(zoom);
+        el("mountains-zoom-in").addEventListener("click", () => svg.transition().duration(180).call(zoom.scaleBy, 1.5));
+        el("mountains-zoom-out").addEventListener("click", () => svg.transition().duration(180).call(zoom.scaleBy, 1 / 1.5));
+        el("mountains-zoom-reset").addEventListener("click", resetZoom);
+      }
+
+      function resetZoom() {
+        if (svg) svg.transition().duration(250).call(zoom.transform, d3.zoomIdentity);
+      }
+
+      const inRegion = item => region === "all" || item.continent === REGION_NAMES[region];
+      const shownPeaks = () => peaks.filter(inRegion);
+      const shownRanges = () => ranges.filter(inRegion);
+      const quizPool = () => mode === "ranges" ? shownRanges() : shownPeaks();
+
+      function drawMap() {
+        const visiblePeaks = shownPeaks();
+        const visibleRanges = shownRanges();
+        projection = d3.geoNaturalEarth1();
+        if (region === "oceania") projection.rotate([-160, 0]);
+        const frame = region === "all" ? { type: "Sphere" } : {
+          type: "FeatureCollection",
+          features: visibleRanges.concat(visiblePeaks.map(peak => ({ type: "Feature", geometry: { type: "Point", coordinates: peak.point } })))
+        };
+        // Phones get a taller map for tall regions, so the region fills the screen width.
+        height = region === "all" ? 500 : 520;
+        if (region !== "all" && isPhone()) {
+          projection.fitWidth(WIDTH - 80, frame);
+          const bounds = d3.geoPath(projection).bounds(frame);
+          height = Math.round(Math.min(900, Math.max(520, bounds[1][1] - bounds[0][1] + 110)));
+        }
+        const pad = region === "all" ? 10 : 50;
+        projection.fitExtent([[pad, pad], [WIDTH - pad, height - pad]], frame);
+        path = d3.geoPath(projection);
+        svg.attr("viewBox", "0 0 " + WIDTH + " " + height).style("aspect-ratio", WIDTH + " / " + height);
+        svg.selectAll("*").remove();
+        svg.call(zoom.transform, d3.zoomIdentity);
+        zoomK = 1;
+        scene = svg.append("g");
+        scene.append("path").attr("class", "water-ocean").attr("d", path({ type: "Sphere" }));
+        scene.append("path").attr("class", "water-graticule").attr("d", path(d3.geoGraticule10()));
+        scene.append("g").selectAll("path").data(world.features).join("path").attr("class", "mtn-land").attr("d", path);
+
+        const rangesInteractive = mode !== "peaks";
+        scene.append("g").attr("class", "mtn-ranges" + (rangesInteractive ? "" : " is-muted"))
+          .selectAll("path").data(mode === "peaks" ? visibleRanges : visibleRanges).join("path")
+          .attr("class", "mtn-range")
+          .attr("data-id", range => range.id)
+          .attr("d", path)
+          .attr("tabindex", rangesInteractive ? 0 : null)
+          .attr("role", rangesInteractive ? "button" : null)
+          .attr("aria-label", range => range.name + ", mountain range")
+          .on("click", (event, range) => { if (rangesInteractive) choose(range); })
+          .on("keydown", (event, range) => {
+            if (rangesInteractive && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); choose(range); }
+          });
+
+        if (mode !== "ranges") {
+          const triangle = d3.symbol(d3.symbolTriangle, 120)();
+          const peakNodes = scene.append("g").attr("class", "mtn-peaks")
+            .selectAll("g").data(visiblePeaks).join("g")
+            .attr("class", "mtn-peak")
+            .attr("data-id", peak => peak.id)
+            .attr("transform", peak => {
+              const [x, y] = projection(peak.point);
+              return "translate(" + x + "," + y + ")";
+            })
+            .attr("tabindex", 0)
+            .attr("role", "button")
+            .attr("aria-label", peak => mode === "learn" ? peak.name : "Mountain")
+            .on("click", (event, peak) => choose(peak))
+            .on("keydown", (event, peak) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); choose(peak); } });
+          const icon = peakNodes.append("g").attr("class", "mtn-peak-icon");
+          icon.append("circle").attr("class", "mtn-peak-hit").attr("r", 11);
+          icon.append("path").attr("class", "mtn-peak-mark").attr("d", triangle);
+        }
+        scene.append("g").attr("class", "mtn-labels");
+        el("mountains-loading").hidden = true;
+        renderLabels();
+      }
+
+      function node(item) {
+        return svg.select((item.kind === "peak" ? ".mtn-peak" : ".mtn-range") + '[data-id="' + item.id + '"]');
+      }
+
+      function labelPoint(item) {
+        return item.kind === "peak" ? projection(item.point) : path.centroid(item);
+      }
+
+      function renderLabels() {
+        if (!scene) return;
+        let items = [];
+        if (mode === "learn") items = selected ? [selected] : [];
+        else if (round) items = Array.from(new Set(round.order)).filter(item => round.done.has(item.id) || (round.revealed && round.target && item.id === round.target.id));
+        scene.select(".mtn-labels").selectAll("text").data(items, item => item.id).join("text")
+          .attr("class", "country-label mtn-label")
+          .attr("x", item => labelPoint(item)[0])
+          .attr("y", item => labelPoint(item)[1])
+          .text(item => item.name);
+        sizeOverlays();
+      }
+
+      function sizeOverlays() {
+        if (!scene) return;
+        const box = svgNode.getBoundingClientRect();
+        const px = box.width ? WIDTH / box.width : 1;
+        const unit = px / zoomK;
+        // Peaks keep the same on-screen size at every zoom level: about 10 px, a little bigger on phones.
+        scene.selectAll(".mtn-peak-icon").attr("transform", "scale(" + (unit * (isPhone() ? 0.72 : 0.85)) + ")");
+        scene.selectAll(".mtn-label").style("font-size", (11.5 * unit) + "px").style("stroke-width", (2.8 * unit) + "px")
+          .attr("dy", item => item.kind === "peak" ? -13 * unit : 0);
+      }
+
+      // ---------- side card ----------
+      function setPrompt(caption, text) {
+        el("mountains-caption").textContent = caption;
+        el("mountains-target").textContent = text;
+        el("mtn-strip-caption").textContent = caption;
+        el("mtn-strip-target").textContent = text;
+      }
+
+      function setFeedback(text, kind) {
+        const feedback = el("mountains-feedback");
+        feedback.textContent = text;
+        feedback.dataset.state = kind || "idle";
+        const strip = el("mtn-strip-feedback");
+        strip.textContent = text;
+        strip.dataset.state = kind || "idle";
+        strip.hidden = !text || !kind || kind === "idle";
+      }
+
+      function renderTries() {
+        const used = round ? round.tries : 0;
+        el("mountains-tries").textContent = mode === "learn" ? "" : "●".repeat(used) + "○".repeat(Math.max(0, MAX_TRIES - used));
+        el("mtn-strip").querySelectorAll(".mq-dot").forEach((dot, index) => dot.classList.toggle("used", index < used));
+      }
+
+      function renderProgress() {
+        if (!round) return;
+        const total = round.total;
+        const doneCount = round.done.size + round.missed;
+        el("mountains-progress-fill").style.width = (total ? doneCount / total * 100 : 0) + "%";
+        el("mountains-progress-text").textContent = round.score + " / " + total + " correct";
+        const current = round.answered ? doneCount : doneCount + 1;
+        el("mountains-count").textContent = round.target ? (mode === "ranges" ? "Range " : "Peak ") + Math.min(current, total) + " of " + total : "";
+      }
+
+      function clearMarks() {
+        if (!svg) return;
+        svg.selectAll(".mtn-peak, .mtn-range").classed("is-wrong", false).classed("is-selected", false);
+      }
+
+      function showDetails(item) {
+        selected = item;
+        clearMarks();
+        node(item).classed("is-selected", true).raise();
+        el("mountains-details").hidden = false;
+        if (item.kind === "peak") {
+          setPrompt(item.volcano ? "Volcano" : "Mountain", item.name);
+          el("mountains-detail-height-label").textContent = "Height";
+          el("mountains-detail-height").textContent = formatHeight(item);
+          el("mountains-detail-where-label").textContent = item.countries.includes("/") ? "Countries" : "Country";
+          el("mountains-detail-where").textContent = item.countries.replace(/ \/ /g, ", ");
+          el("mountains-detail-range-label").textContent = "Range";
+          el("mountains-detail-range").textContent = item.range || "Stands on its own";
+          el("mountains-detail-fact").textContent = item.fact;
+        } else {
+          const props = item.properties;
+          setPrompt("Mountain range", item.name);
+          el("mountains-detail-height-label").textContent = "Highest point";
+          const top = props.highestIsPeak ? peaks.find(peak => peak.name === props.highest) : null;
+          el("mountains-detail-height").textContent = props.highest ? props.highest + (top ? ", " + formatHeight(top).replace(/^About/, "about") : "") : "—";
+          el("mountains-detail-where-label").textContent = props.countries.includes(",") ? "Countries" : "Country";
+          el("mountains-detail-where").textContent = props.countries;
+          el("mountains-detail-range-label").textContent = "Continent";
+          el("mountains-detail-range").textContent = item.continent;
+          el("mountains-detail-fact").textContent = props.fact;
+        }
+        el("mountains-jump").value = item.kind + ":" + item.id;
+        renderLabels();
+      }
+
+      function focusOn(item) {
+        let cx, cy, size;
+        if (item.kind === "peak") {
+          [cx, cy] = projection(item.point);
+          size = 60;
+        } else {
+          const [[x0, y0], [x1, y1]] = path.bounds(item);
+          cx = (x0 + x1) / 2;
+          cy = (y0 + y1) / 2;
+          size = Math.max(x1 - x0, y1 - y0, 40);
+        }
+        const k = Math.min(6, Math.max(1, height * 0.45 / size));
+        svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate(WIDTH / 2 - k * cx, height / 2 - k * cy).scale(k));
+      }
+
+      function fillJumpList() {
+        const select = el("mountains-jump");
+        select.replaceChildren();
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Choose a peak or range";
+        select.appendChild(placeholder);
+        [["Peaks", shownPeaks()], ["Ranges", shownRanges()]].forEach(([label, items]) => {
+          if (!items.length) return;
+          const group = document.createElement("optgroup");
+          group.label = label;
+          items.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(item => {
+            const option = document.createElement("option");
+            option.value = item.kind + ":" + item.id;
+            option.textContent = item.name;
+            group.appendChild(option);
+          });
+          select.appendChild(group);
+        });
+      }
+
+      // ---------- quiz rounds ----------
+      function startRound() {
+        const pool = quizPool();
+        const regional = region !== "all";
+        const size = app.roundSize(pool.length, regional);
+        const order = shuffle(pool).slice(0, size || pool.length);
+        const key = "mtn:" + mode + ":" + region + app.roundSuffix(pool.length, regional);
+        round = { order, total: order.length, index: -1, done: new Set(), missed: 0, score: 0, tries: 0, startedAt: Date.now(),
+          streak: 0, bestStreak: 0, key, previousBestStreak: app.readBest(key).bestStreak || 0 };
+        app.renderRoundSize(el("mountains-round-size"), pool.length, regional);
+        svg.selectAll(".mtn-peak, .mtn-range").classed("is-solved", false).classed("is-revealed", false);
+        el("mountains-results").hidden = true;
+        el("mountains-play-area").hidden = false;
+        el("mtn-strip").hidden = false;
+        nextQuestion();
+      }
+
+      function nextQuestion() {
+        round.index += 1;
+        round.tries = 0;
+        round.answered = false;
+        round.revealed = false;
+        clearMarks();
+        el("mountains-next").hidden = true;
+        el("mtn-strip-next").hidden = true;
+        el("mountains-show").hidden = false;
+        el("mountains-skip").hidden = false;
+        el("mtn-strip-skip").hidden = false;
+        if (round.index >= round.order.length) { finishRound(); return; }
+        round.target = round.order[round.index];
+        setPrompt(mode === "ranges" ? "Find this range" : "Find this mountain", round.target.name);
+        setFeedback("Click it on the map.");
+        renderTries();
+        renderProgress();
+        renderLabels();
+      }
+
+      function markRight(message) {
+        const target = round.target;
+        round.answered = true;
+        round.done.add(target.id);
+        round.score += 1;
+        round.streak += 1;
+        round.bestStreak = Math.max(round.bestStreak, round.streak);
+        node(target).classed("is-solved", true).raise();
+        setFeedback(message, "right");
+        afterAnswer();
+      }
+
+      function markMissed(message) {
+        const target = round.target;
+        round.answered = true;
+        round.revealed = true;
+        round.missed += 1;
+        round.streak = 0;
+        node(target).classed("is-revealed", true).raise();
+        setFeedback(message, "wrong");
+        focusOn(target);
+        afterAnswer();
+      }
+
+      function afterAnswer() {
+        el("mountains-show").hidden = true;
+        el("mountains-skip").hidden = true;
+        el("mtn-strip-skip").hidden = true;
+        const last = round.index + 1 >= round.order.length;
+        ["mountains-next", "mtn-strip-next"].forEach(id => {
+          el(id).hidden = false;
+          el(id).textContent = last ? "See results" : "Next →";
+        });
+        renderProgress();
+        renderLabels();
+      }
+
+      function choose(item) {
+        if (mode === "learn") { showDetails(item); return; }
+        if (!round || round.answered || !round.target) return;
+        const target = round.target;
+        const fact = target.kind === "peak" ? " " + target.fact : "";
+        if (item.id === target.id) {
+          markRight("Correct! That's " + called(target) + "." + fact);
+          return;
+        }
+        round.tries += 1;
+        node(item).classed("is-wrong", true);
+        renderTries();
+        if (round.tries >= MAX_TRIES) {
+          markMissed("That was " + called(item) + ". " + target.name + " is highlighted now." + fact);
+        } else {
+          const left = MAX_TRIES - round.tries;
+          setFeedback("Not quite, that's " + called(item) + ". " + left + (left === 1 ? " guess" : " guesses") + " left.", "wrong");
+        }
+      }
+
+      function finishRound() {
+        round.target = null;
+        const total = round.total;
+        const timeMs = Date.now() - round.startedAt;
+        const accuracy = Math.round(round.score / total * 100);
+        const newBests = app.recordRound(round.key, { accuracy, bestStreak: round.bestStreak, timeMs }, round.previousBestStreak);
+        el("mountains-play-area").hidden = true;
+        el("mtn-strip").hidden = true;
+        el("mountains-results").hidden = false;
+        el("mountains-results-title").textContent = round.score + " / " + total;
+        el("mountains-results-text").textContent = accuracy + "% correct in " + app.formatDuration(timeMs) + ". " + (newBests.length ? newBests.join(" ") : "");
+        app.renderBestLine(el("mountains-results-best"), round.key);
+        const where = region === "all" ? "" : " in " + REGION_NAMES[region];
+        const noun = mode === "ranges" ? (total === 1 ? "mountain range" : "mountain ranges") : (total === 1 ? "famous mountain" : "famous mountains");
+        const shareText = "I found " + round.score + " of " + total + " " + noun + where + " on the map in " +
+          app.formatDuration(timeMs) + " on GeoStudyHub 🏔️\n" + app.shareUrl();
+        el("mountains-share-status").textContent = "";
+        el("mountains-share").onclick = () => app.shareOrCopy(shareText, el("mountains-share-status"));
+        el("mountains-count").textContent = "Finished";
+        resetZoom();
+        renderProgress();
+        renderLabels();
+      }
+
+      el("mountains-show").addEventListener("click", () => {
+        if (!round || round.answered || !round.target) return;
+        const fact = round.target.kind === "peak" ? " " + round.target.fact : "";
+        markMissed("Here's " + called(round.target) + "." + fact);
+      });
+      const skip = () => {
+        if (!round || round.answered || !round.target) return;
+        round.order.push(round.target);
+        round.streak = 0;
+        nextQuestion();
+        setFeedback("Skipped. It will come back later.");
+      };
+      const next = () => {
+        if (!round || !round.answered) return;
+        resetZoom();
+        nextQuestion();
+      };
+      el("mountains-skip").addEventListener("click", skip);
+      el("mtn-strip-skip").addEventListener("click", skip);
+      el("mountains-next").addEventListener("click", next);
+      el("mtn-strip-next").addEventListener("click", next);
+      el("mountains-again").addEventListener("click", () => { resetZoom(); startRound(); });
+      el("mountains-region").addEventListener("change", event => {
+        window.location.hash = MODES[mode || "learn"].hash + (event.target.value === "all" ? "" : "-" + event.target.value);
+      });
+      el("mountains-jump").addEventListener("change", event => {
+        const [kind, id] = event.target.value.split(":");
+        const item = (kind === "peak" ? peaks : ranges).find(entry => entry.id === id);
+        if (item) { showDetails(item); focusOn(item); }
+      });
+
+      // ---------- routing ----------
+      function renderTabs() {
+        const suffix = region === "all" ? "" : "-" + region;
+        el("mountains-mode-tabs").innerHTML = Object.entries(MODES).map(([key, info]) =>
+          '<a href="' + info.hash + suffix + '"' + (key === mode ? ' aria-current="page"' : "") + ">" +
+          (key === "learn" ? TAB_ICONS.learn : TAB_ICONS.quiz) + info.tab + "</a>").join("");
+      }
+
+      function open(nextMode, nextRegion) {
+        mode = nextMode;
+        region = nextRegion || "all";
+        selected = null;
+        round = null;
+        const info = MODES[mode];
+        view.classList.toggle("is-quiz", mode !== "learn");
+        view.classList.toggle("is-region", (nextRegion || "all") !== "all");
+        el("mountains-title").textContent = info.title + (region === "all" ? "" : " · " + REGION_NAMES[region]);
+        el("mountains-description").textContent = info.description;
+        el("mountains-mode-label").textContent = info.label;
+        el("mountains-region").value = region;
+        el("mountains-progress").hidden = mode === "learn";
+        el("mountains-round-size").hidden = true;
+        el("mountains-details").hidden = true;
+        el("mountains-jump-label").hidden = mode !== "learn";
+        el("mountains-actions").hidden = mode === "learn";
+        el("mountains-results").hidden = true;
+        el("mountains-play-area").hidden = false;
+        el("mtn-strip").hidden = true;
+        el("mountains-count").textContent = "";
+        el("mountains-map-title").textContent = region === "all" ? "World map" : REGION_NAMES[region] + " map";
+        renderTabs();
+        setPrompt(mode === "learn" ? "Choose a peak or range" : "Loading", mode === "learn" ? "Click the map" : "…");
+        setFeedback(mode === "learn" ? "Triangles are peaks; shaded areas are mountain ranges." : "");
+        el("mountains-loading").hidden = false;
+        load().then(() => {
+          if (mode !== nextMode) return;
+          drawMap();
+          fillJumpList();
+          if (mode !== "learn") startRound();
+        }).catch(error => {
+          console.error("Mountains could not load:", error);
+          el("mountains-loading").innerHTML = "<span>We couldn't load the map. Please check your connection and try again.</span>";
+        });
+      }
+
+      function routeMountains() {
+        const match = window.GSH_ROUTE().match(/^#mountains(?:-(learn|peaks|ranges))?(?:-(africa|asia|europe|north-america|south-america|oceania|antarctica))?$/);
+        if (!match) { mode = null; round = null; return; }
+        open(match[1] || "learn", match[2]);
+      }
+      window.addEventListener("hashchange", routeMountains);
+      window.addEventListener("resize", sizeOverlays);
+      routeMountains();
     })();
   </script>
   <dialog class="feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-title">

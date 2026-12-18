@@ -3088,7 +3088,7 @@
         "ECU": "Quito",
         "EGY": "Cairo",
         "SLV": "San Salvador",
-        "GNQ": "Malabo",
+        "GNQ": "Ciudad de la Paz (official since January 2026, government still moving from Malabo)",
         "ERI": "Asmara",
         "EST": "Tallinn",
         "SWZ": "Mbabane (executive); Lobamba (legislative)",
@@ -3242,7 +3242,7 @@
         CAN: [-75.7, 45.42], CAF: [18.56, 4.37], TCD: [15.05, 12.12], CHL: [-70.65, -33.44], CHN: [116.39, 39.9], COL: [-74.09, 4.6],
         COM: [43.24, -11.7], COG: [15.28, -4.26], CRI: [-84.08, 9.93], CIV: [-5.28, 6.82], HRV: [16.0, 45.8], CUB: [-82.37, 23.13],
         CYP: [33.37, 35.17], CZE: [14.42, 50.09], PRK: [125.75, 39.02], COD: [15.31, -4.33], DNK: [12.56, 55.68], DJI: [43.15, 11.6],
-        DMA: [-61.39, 15.3], DOM: [-69.93, 18.47], ECU: [-78.5, -0.21], EGY: [31.25, 30.05], SLV: [-89.22, 13.7], GNQ: [8.78, 3.75],
+        DMA: [-61.39, 15.3], DOM: [-69.93, 18.47], ECU: [-78.5, -0.21], EGY: [31.25, 30.05], SLV: [-89.22, 13.7], GNQ: [10.82, 1.59],
         ERI: [38.93, 15.33], EST: [24.73, 59.43], SWZ: [31.13, -26.32], ETH: [38.7, 9.04], FJI: [178.44, -18.13], FIN: [24.93, 60.16],
         FRA: [2.35, 48.86], GAB: [9.46, 0.39], GMB: [-16.59, 13.45], GEO: [44.79, 41.73], DEU: [13.4, 52.52], GHA: [-0.22, 5.55],
         GRC: [23.73, 37.99], GRD: [-61.74, 12.05], GTM: [-90.53, 14.62], GIN: [-13.68, 9.53], GNB: [-15.6, 11.87], GUY: [-58.17, 6.8],
@@ -5958,7 +5958,7 @@
       const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1);
       const listWords = words => words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + (words.length > 2 ? "," : "") + " and " + words[words.length - 1];
       // "the United Kingdom", "the Philippines"… for use inside sentences.
-      const THE_NAMES = /^(United |Netherlands|Philippines|Bahamas|Gambia|Maldives|Marshall Islands|Solomon Islands|Central African Republic|Dominican Republic|Democratic Republic|Republic of|Czech Republic|Comoros|Seychelles|Federated States|Vatican)/;
+      const THE_NAMES = /^(United |Netherlands|Philippines|Bahamas|Gambia|Maldives|Marshall Islands|Solomon Islands|Central African Republic|Dominican Republic|Democratic Republic|Republic of|Czech Republic|Comoros|Seychelles|Federated States)/;
       const inSentence = name => THE_NAMES.test(name) ? "the " + name : name;
       const waterInSentence = label => /^Lake /.test(label) ? label : "the " + label;
       function flagUrl(code, width) { return "https://flagcdn.com/w" + width + "/" + code + ".png"; }

@@ -3809,22 +3809,18 @@
 
       // Weak spots: what this device keeps missing, per quiz kind ("map", "flag", "capital").
       // A miss adds a mark (up to 3); a first-try correct answer removes one.
-      const WEAK_KEY = "geostudyhub-weak";
+      // Misses live only in memory, so a page refresh starts fresh.
+      try { localStorage.removeItem("geostudyhub-weak"); } catch (error) { /* storage blocked */ }
+      const weakSpots = {};
       let practice = null; // { kind, hash } while a "practice your misses" round is running
 
       function readWeak() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(WEAK_KEY));
-          return saved && typeof saved === "object" ? saved : {};
-        } catch (error) {
-          return {};
-        }
+        return weakSpots;
       }
 
       function noteResult(kind, id, ok) {
         if (id == null) return;
-        const all = readWeak();
-        const list = all[kind] || (all[kind] = {});
+        const list = weakSpots[kind] || (weakSpots[kind] = {});
         if (ok) {
           if (!list[id]) return;
           list[id] -= 1;
@@ -3832,7 +3828,6 @@
         } else {
           list[id] = Math.min(3, (list[id] || 0) + 1);
         }
-        try { localStorage.setItem(WEAK_KEY, JSON.stringify(all)); } catch (error) { /* storage blocked */ }
       }
 
       function weakIn(kind, pool) {

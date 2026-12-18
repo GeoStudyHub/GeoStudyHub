@@ -2399,12 +2399,6 @@
                 </div>
                 <div class="flag-choices" id="flag-choices" role="group" aria-label="Country choices"></div>
                 <p class="flag-feedback" id="flag-feedback" data-state="idle" role="status" aria-live="polite">Choose the country whose flag is shown.</p>
-                <div class="flag-tries">
-                  <span>Up to 3 guesses</span>
-                  <span class="try-dots" id="flag-try-dots" aria-hidden="true">
-                    <span class="try-dot"></span><span class="try-dot"></span><span class="try-dot"></span>
-                  </span>
-                </div>
                 <div class="flag-actions">
                   <button class="flag-action primary" id="flag-next" type="button" hidden>Next flag</button>
                   <button class="flag-action primary" id="flag-show" type="button">Show me</button>
@@ -4032,8 +4026,9 @@
         let skipped = 0;
         let roundComplete = false;
         let imageRequestId = 0;
-        // A "round" = every flag in the current pool answered correctly once.
+        // A "round" = every flag in the current pool shown once; one guess each.
         const solvedFlagIds = new Set();
+        const doneFlagIds = new Set();
         const flagPlay = document.getElementById("flag-play");
         const flagResults = document.getElementById("flag-results");
         const flagBest = document.getElementById("flag-best");
@@ -4051,14 +4046,16 @@
           stats.score.textContent = score;
           stats.streak.textContent = bestStreak;
           stats.skipped.textContent = skipped;
-          renderProgress("flag-progress", solvedFlagIds.size, countryPool.length, "flags");
+          renderProgress("flag-progress", doneFlagIds.size, countryPool.length, "flags");
+          document.getElementById("flag-progress-text").textContent =
+            doneFlagIds.size + " / " + countryPool.length + " flags · " + score + " right";
           renderRoundSize(document.getElementById("flag-round-size"), fullPool.length, !!activeContinent,
             { kind: "flag", count: weakIn("flag", fullPool).length });
           renderBestLine(flagBest, roundKey);
         }
 
         function allFlagsSolved() {
-          return countryPool.length > 0 && countryPool.every(country => solvedFlagIds.has(country.id));
+          return countryPool.length > 0 && countryPool.every(country => doneFlagIds.has(country.id));
         }
 
         function resetFlagRound() {
@@ -4067,6 +4064,7 @@
           const ids = weak.length ? new Set(weak.map(country => country.id)) : size ? sampleIds(fullPool, size) : null;
           countryPool = ids ? fullPool.filter(country => ids.has(country.id)) : fullPool.slice();
           solvedFlagIds.clear();
+          doneFlagIds.clear();
           score = 0;
           streak = 0;
           bestStreak = 0;
@@ -4089,15 +4087,12 @@
           flagPlay.hidden = true;
           questionNumber.textContent = "Complete";
           renderRoundResults(flagResults, {
-            summary: countryPool.length < fullPool.length
-              ? "You named all " + countryPool.length + " flags in this " + (activeContinent ? activeContinent + " " : "") + "round."
-              : "You named all " + countryPool.length + " " + (activeContinent ? activeContinent + " " : "") + "flags.",
-            stats: [["Correct", score], ["Accuracy", accuracy + "%"], ["Best streak", bestStreak], ["Skipped", skipped]],
+            summary: "You got " + score + " of " + countryPool.length + " " + (activeContinent ? activeContinent + " " : "") +
+              "flags right" + (score === countryPool.length ? " — a perfect round!" : "."),
+            stats: [["Correct", score + " / " + countryPool.length], ["Accuracy", accuracy + "%"], ["Best streak", bestStreak], ["Missed", missed + skipped]],
             newBests,
-            shareText: (countryPool.length < fullPool.length
-              ? "I named " + countryPool.length + " random " + (activeContinent ? activeContinent + " " : "") + "flags with "
-              : "I named all " + countryPool.length + " " + (activeContinent ? activeContinent + " " : "") + "flags with ") + accuracy +
-              "% accuracy (best streak " + bestStreak + ") on GeoStudyHub 🏳️\n" + shareUrl(),
+            shareText: "I got " + score + "/" + countryPool.length + " " + (countryPool.length < fullPool.length ? "random " : "") +
+              (activeContinent ? activeContinent + " " : "") + "flags right (best streak " + bestStreak + ") on GeoStudyHub 🏳️\n" + shareUrl(),
             practice: { kind: "flag", count: weakIn("flag", fullPool).length, noun: "missed flag", nouns: "missed flags" },
             onPlayAgain: () => {
               resetFlagRound();
@@ -4181,7 +4176,7 @@
         }
 
         function chooseNextFlag() {
-          const unsolved = countryPool.filter(country => !solvedFlagIds.has(country.id));
+          const unsolved = countryPool.filter(country => !doneFlagIds.has(country.id));
           const pool = unsolved.length ? unsolved : countryPool;
           const alternatives = pool.filter(country => country.id !== previousCountryId);
           const choices = alternatives.length ? alternatives : pool;
@@ -4220,6 +4215,7 @@
             markAnswer();
             noteResult("flag", currentCountry.id, wrongGuesses === 0);
             solvedFlagIds.add(currentCountry.id);
+            doneFlagIds.add(currentCountry.id);
             score += 1;
             streak += 1;
             bestStreak = Math.max(bestStreak, streak);
@@ -4230,26 +4226,21 @@
           }
 
           button.classList.add("is-wrong");
-          button.disabled = true;
           wrongGuesses += 1;
-          updateGuessDots();
-          if (wrongGuesses >= MAX_WRONG_GUESSES) {
-            markAnswer();
-            noteResult("flag", currentCountry.id, false);
-            streak = 0;
-            missed += 1;
-            updateStats();
-            completeRound("The correct answer is " + currentCountry.name + ".", "revealed");
-          } else {
-            const guessesLeft = MAX_WRONG_GUESSES - wrongGuesses;
-            setFeedback("Not quite — " + guessesLeft + (guessesLeft === 1 ? " guess" : " guesses") + " left.", "wrong");
-          }
+          markAnswer();
+          noteResult("flag", currentCountry.id, false);
+          doneFlagIds.add(currentCountry.id);
+          streak = 0;
+          missed += 1;
+          updateStats();
+          completeRound("Not quite — that's " + country.name + ". The answer is " + currentCountry.name + ".", "revealed");
         }
 
         function showAnswer() {
           if (roundComplete || !currentCountry) return;
           markAnswer();
           noteResult("flag", currentCountry.id, false);
+          doneFlagIds.add(currentCountry.id);
           streak = 0;
           missed += 1;
           updateStats();
@@ -4259,10 +4250,12 @@
         function skipFlag() {
           if (roundComplete || !currentCountry) return;
           noteResult("flag", currentCountry.id, false);
+          doneFlagIds.add(currentCountry.id);
           const skippedName = currentCountry.name;
           skipped += 1;
           streak = 0;
           updateStats();
+          if (allFlagsSolved()) { finishFlagRound(); return; }
           chooseNextFlag();
           setFeedback("Skipped " + skippedName + ". Try the next flag.", "idle");
         }

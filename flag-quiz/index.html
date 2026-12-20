@@ -1647,13 +1647,13 @@
     .quick-stage.is-map { padding: 0; }
     .quick-map { display: block; width: 100%; height: auto; }
     .quick-map-water { fill: #cfe5ec; }
-    .quick-map-land { fill: #eef2ef; stroke: #fff; stroke-width: .5px; }
+    .quick-map-land { fill: #eef2ef; stroke: #a9b9b6; stroke-width: .7px; }
     .quick-map-target { fill: #e8a33d; stroke: #a8691a; stroke-width: 1px; }
     .quick-map-river { fill: none; stroke: #e0861d; stroke-width: 3.2px; stroke-linecap: round; stroke-linejoin: round; }
     .quick-map-ocean { stroke: none; }
     .quick-map-ring { fill: none; stroke: #a8691a; stroke-width: 2px; stroke-dasharray: 4 3; }
     :root[data-theme="dark"] .quick-map-water { fill: #17323c; }
-    :root[data-theme="dark"] .quick-map-land { fill: #2f4148; stroke: #1b2a32; }
+    :root[data-theme="dark"] .quick-map-land { fill: #2f4148; stroke: #60777f; }
     :root[data-theme="dark"] .quick-map-target { fill: #f0b34a; stroke: #f6d08a; }
     :root[data-theme="dark"] .quick-map-river { fill: none; stroke: #f0b34a; }
     :root[data-theme="dark"] .quick-map-ring { stroke: #f6d08a; }
@@ -6148,11 +6148,19 @@
           const center = d3.geoCentroid(target);
           projection = d3.geoNaturalEarth1().rotate([-center[0], 0])
             .fitExtent([[width * 0.3, height * 0.22], [width * 0.7, height * 0.78]], target);
-          const maxScale = 2600;
+          // Never zoom in past about 60 degrees of longitude, so nearby countries and coastlines stay in view.
+          const maxScale = 600;
           if (projection.scale() > maxScale) {
             projection.scale(maxScale).translate([width / 2, height / 2]);
             const [x, y] = projection(center);
             projection.translate([width / 2 - (x - width / 2), height / 2 - (y - height / 2)]);
+          }
+          // Near the poles, slide the map so no blank strip shows past its edge.
+          const edge = d3.geoPath(projection).bounds({ type: "Sphere" });
+          const slide = edge[0][1] > 0 ? -edge[0][1] : edge[1][1] < height ? height - edge[1][1] : 0;
+          if (slide) {
+            const [tx, ty] = projection.translate();
+            projection.translate([tx, ty + slide]);
           }
         }
         const path = d3.geoPath(projection);

@@ -379,8 +379,6 @@
     .row-label svg { width: 10px; height: 10px; flex: none; }
     .row-quiz { color: var(--game-green); }
     .row-learn { color: #6f8f96; }
-    .hero .quiz-roster { grid-column: 1 / -1; grid-row: 4; margin: 8px 0 0; color: var(--muted); font-size: 12px; }
-    .quiz-roster strong { color: var(--ink); }
 
     .subsection-list .coming-soon {
       border-style: dashed;
@@ -1639,28 +1637,28 @@
     @media (max-width: 620px) { .study-grid { grid-template-columns: 1fr; } }
 
     /* ---------- Quick quiz & daily challenge ---------- */
-    .daily-hero { display: flex; align-items: center; justify-content: space-between; gap: 44px; margin: 0 0 30px; padding: 36px 40px; border-radius: 22px; background: #1d3442; color: #fff; box-shadow: var(--shadow); }
-    .daily-hero-text { display: grid; gap: 12px; max-width: 540px; }
-    .daily-hero-kicker { margin: 0; color: #f0c77e; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
-    .daily-hero h2 { margin: 0; color: #fff; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -1.3px; line-height: 1.12; }
-    .daily-hero-copy { margin: 0; color: #c4d3d8; font-size: 15px; line-height: 1.55; }
-    .daily-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 6px; }
-    .daily-hero-play { display: inline-flex; min-height: 50px; align-items: center; padding: 0 26px; border: 0; border-radius: 12px; background: #f0c77e; color: #1d3442; cursor: pointer; font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; }
+    .daily-hero { display: flex; align-items: center; justify-content: space-between; gap: 36px; margin: 0 0 28px; padding: 24px 32px; border-radius: 18px; background: #1d3442; color: #fff; box-shadow: var(--shadow); }
+    .daily-hero-text { display: grid; gap: 8px; max-width: 640px; }
+    .daily-hero-kicker { margin: 0; color: #f0c77e; font-size: 14px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+    .daily-hero h2 { margin: 0; color: #fff; font-size: clamp(22px, 2.4vw, 27px); letter-spacing: -.9px; line-height: 1.15; }
+    .daily-hero-copy { margin: 0; color: #c4d3d8; font-size: 14px; line-height: 1.5; }
+    .daily-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 4px; }
+    .daily-hero-play { display: inline-flex; min-height: 44px; align-items: center; padding: 0 22px; border: 0; border-radius: 10px; background: #f0c77e; color: #1d3442; cursor: pointer; font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; }
     .daily-hero-play:hover { background: #f5d699; }
     .daily-hero-play[hidden], .daily-hero-link[hidden] { display: none; }
     .daily-hero-link { color: #c4d3d8; font-size: 14px; }
     .daily-hero-link:hover { color: #fff; }
     .daily-hero-status { min-height: 1em; margin: 0; color: #f0c77e; font-size: 13px; font-weight: 700; }
     .daily-hero-status:empty { display: none; }
-    .daily-hero-preview { display: grid; flex: none; justify-items: end; gap: 10px; margin: 0; }
-    .daily-bubble { width: 310px; box-sizing: border-box; padding: 17px 19px; border-radius: 18px 18px 4px 18px; background: #fff; color: #1d3442; box-shadow: 0 10px 28px rgb(0 0 0 / 25%); }
-    .daily-bubble-title { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
-    .daily-squares { display: flex; gap: 5px; }
-    .daily-squares span { width: 24px; height: 24px; border-radius: 4px; background: #dfe8ea; }
+    .daily-hero-preview { display: grid; flex: none; justify-items: end; gap: 7px; margin: 0; }
+    .daily-bubble { width: 268px; box-sizing: border-box; padding: 13px 16px; border-radius: 18px 18px 4px 18px; background: #fff; color: #1d3442; box-shadow: 0 10px 28px rgb(0 0 0 / 25%); }
+    .daily-bubble-title { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+    .daily-squares { display: flex; gap: 4px; }
+    .daily-squares span { width: 20px; height: 20px; border-radius: 4px; background: #dfe8ea; }
     .daily-squares .is-right { background: #3f8f63; }
     .daily-squares .is-hint { background: #d9a93c; }
     .daily-squares .is-wrong { background: #c9524a; }
-    .daily-bubble-link { margin: 10px 0 0; color: #397c91; font-size: 13px; }
+    .daily-bubble-link { margin: 8px 0 0; color: #397c91; font-size: 12px; }
     .daily-hero-preview figcaption { color: #9fb3ba; font-size: 12px; }
     .quick-secondary { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 0 17px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--game-green-dark); cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; text-decoration: none; }
     .quick-secondary:hover { background: var(--blue-soft); }
@@ -1767,7 +1765,8 @@
     }
     @media (max-width: 700px) {
       .daily-hero, .daily-card { flex-direction: column; align-items: flex-start; }
-      .daily-hero { gap: 26px; padding: 26px 22px; }
+      .daily-hero { gap: 16px; padding: 20px 18px; }
+      .daily-hero-preview figcaption { display: none; }
       .daily-hero-preview { justify-items: start; }
       .daily-card-side { justify-items: start; }
     }
@@ -1777,8 +1776,8 @@
       .quick-choices.is-flags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .quick-choices.is-flags .quick-choice { min-height: 96px; }
       .quick-question { font-size: 16px; }
-      .daily-bubble { width: 100%; max-width: 310px; }
-      .daily-squares span { width: 21px; height: 21px; }
+      .daily-bubble { width: 100%; max-width: 268px; padding: 11px 14px; }
+      .daily-squares span { width: 18px; height: 18px; }
     }
   </style>
   <script>
@@ -1830,7 +1829,6 @@
         <p class="eyebrow">Free geography quizzes &amp; games</p>
         <h1 id="page-title">Where would you like to explore?</h1>
         <p class="hero-copy">Learn the countries of the world on an interactive map, test yourself on flags, and explore oceans, rivers, and mountains. Free to play, no sign-up needed.</p>
-        <p class="quiz-roster"><strong>21 quizzes:</strong> world map · capitals · flags · continents · US states · mountains · oceans, seas, lakes &amp; rivers</p>
       </section>
 
       <section class="daily-hero" aria-labelledby="daily-hero-title">
